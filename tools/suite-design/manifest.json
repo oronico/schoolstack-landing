@@ -1,0 +1,9 @@
+{
+  "name": "schoolstack-suite-tokens",
+  "version": "0.1.0",
+  "sourceSha256": "57ec52250b5111c59db3d083ea7e5b669d99d2f00205f34a777384cddeb5b048",
+  "files": {
+    "tokens.css": "387de0013a908c2282ef946cc1973af314fb31c24f5c2db34656c12b15cc207c",
+    "tailwind-preset.cjs": "c62dd63d2fce3a3fdda071ba675735e512b67622fe2a588a5d77298cce188017"
+  }
+}
