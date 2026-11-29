@@ -712,7 +712,7 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
 .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.6fr; gap: var(--sp-5); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line-on-ink); }
 .footer-brand > img { height: var(--logo-h); width: auto; display: block; margin-bottom: var(--sp-2); }
 .footer-text { font-size: var(--step--2); line-height: 1.625; color: var(--text-on-ink); }
-.footer-brand > .footer-text { max-width: 15rem; }
+.footer-brand > .footer-text { max-width: 17rem; }
 .footer-social { list-style: none; display: flex; gap: var(--sp-1); margin-top: var(--sp-2); margin-left: calc((44px - var(--sp-5)) / -2); }
 .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--link-on-ink); }
 .footer-col h2 { font-family: var(--font-body); font-weight: 700; font-size: var(--step--3); line-height: 1.34; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-on-ink); margin-bottom: var(--sp-2); }

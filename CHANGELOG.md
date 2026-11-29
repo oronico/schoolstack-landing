@@ -3,6 +3,17 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-11-29: The footer tagline breaks between its two sentences
+- At 1024px and wider the tagline broke as "The back office small schools
+  run / on. Built by a founder, for founders.", leaving "on." alone at the
+  start of the second line. Seen on the live site after the suite footer
+  went out; the owner asked for the fix.
+- The tagline now breaks after "run on." on all seven pages, and its box
+  goes from 15rem to 17rem so the first sentence (247px) fits one line.
+- `verify-render` fails a footer tagline sentence that runs over more than
+  one line (`tools/lib/tagline-audit.mjs`). On the old pages it reported
+  18 faults: six pages at three widths.
+
 ## 2026-11-29: Every icon meets the suite icon standard
 - Owner request: "Let's just make sure that all the icons are locked in."
   The standard is section G of the suite design system in SchoolStack Space:
