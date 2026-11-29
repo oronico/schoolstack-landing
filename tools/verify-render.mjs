@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { ROOT, serveSite, launchBrowser, sleep } from './lib/harness.mjs';
 import { RETIRED_ANCHORS } from './lib/page-audit.mjs';
 import { MENU_SCENARIOS, auditPhoneMenu } from './lib/menu-audit.mjs';
+import { ICON_AUDIT } from './lib/icon-audit.mjs';
 
 const VIEWPORTS = [1440, 820, 390];
 const TOLERANCE = 0.02;
@@ -217,6 +218,7 @@ for (const width of VIEWPORTS) {
   }
   for (const s of r.skips) failures.push(`${path} ${width}px  heading skip: ${s}`);
   if (r.overflow) failures.push(`${path} ${width}px  horizontal overflow: ${r.overflow}`);
+  for (const i of await browser.evaluate(ICON_AUDIT)) failures.push(`${path} ${width}px  icon ${i}`);
 
   if (path === '/' && width === VIEWPORTS[0] && r.goLinks?.length) {
     const rules = existsSync(join(ROOT, '_redirects'))

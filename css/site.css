@@ -282,6 +282,7 @@ section[id], [id].section, .anchor-alias { scroll-margin-top: var(--sp-8); }
   text-underline-offset: 4px;
 }
 .tool-link::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-md); }
+.btn-primary svg, .btn-secondary svg, .tool-link svg { flex-shrink: 0; }
 .tool-link svg { transition: transform 0.2s; }
 .tool-link:hover svg, .tool-card:hover .tool-link svg { transform: translateX(3px); }
 
