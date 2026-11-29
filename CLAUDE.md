@@ -309,6 +309,13 @@ Why each exists:
   moves without it. `/delete-comment` sorts and clears what is left. The
   676 comments of 22 November 2026 were 455 decisions, 195 repeats of the
   code, 21 stale and 12 excuses (ADR 0001).
+- **icons** (November 2026) — every icon follows section G of the suite
+  design system in SchoolStack Space: 16, 20 or 24px beside text, 32 or
+  48px for an illustration, square, Lucide's 2px stroke with round caps and
+  joins, and level with its text. The tool-card arrows were 15px and every
+  arrow drew a 2.5px stroke. `verify-render` measures every inline `svg` on
+  every page at every width and fails one off the standard
+  (`tools/lib/icon-audit.mjs`); on the old pages it reported 30 faults.
 - **verify-headers** — a CSP is applied at the Netlify edge, so neither local
   development nor the diff will tell you it blocked your own stylesheet.
 - **build-images** — the OG card once shipped in DejaVu Sans because the

@@ -3,6 +3,17 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-11-29: Every icon meets the suite icon standard
+- Owner request: "Let's just make sure that all the icons are locked in."
+  The standard is section G of the suite design system in SchoolStack Space:
+  16, 20 or 24px beside text, 32 or 48px for an illustration, square, a
+  2px stroke with round caps and joins, and level with its text.
+- The three tool-card arrows go from 15px to 16px. Every arrow drops from a
+  2.5px stroke to Lucide's 2px with round caps and joins, and an icon in a
+  button or tool link no longer shrinks when the text is long.
+- `verify-render` now measures every inline icon on every page at every
+  width (`tools/lib/icon-audit.mjs`): size, square, stroke and alignment
+  with its text. On `main` it reported 30 faults; it reports none now.
 ## 2026-11-28: No comments left in the code
 - The last one, the header of `fonts/fonts.css`, is gone, and
   `tools/fetch-fonts.mjs` no longer writes it. `COMMENT_DEBT` is empty,
