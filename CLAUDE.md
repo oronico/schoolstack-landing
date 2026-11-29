@@ -369,6 +369,15 @@ margin, padding, gap, font size and colour in it is one of these:
   Two smaller sizes, `--step--2` (14px) and `--step--3` (12px), are for
   the footer alone (owner, 28 November 2026: every SchoolStack footer
   uses 14px links and 12px legal lines). No other text may use them.
+  Steps 1 to 4 are the suite's own (owner, November 2026: a 1.2 ratio on a
+  phone and 1.25 wide, the scale Space, Budget, Access and Lending Lab
+  use), and a heading at each step takes that step's line height and
+  letter spacing, `--lh-N` and `--ls-N`, from the suite's heading roles.
+  Enrollment Audit's stylesheet carries the same values. The suite's
+  tokens are copied byte for byte into `tools/suite-design/` (never
+  served); `verify-content` fails if the copy drifts from its manifest, if
+  either stylesheet's steps drift from it, or if a heading sets a size or
+  line height off the scale (`tools/lib/type-scale.mjs`).
 - **Colour:** five tokens, each with one job. `--ink` text and the dark
   bands, `#1E293B`: the navy of the wordmark, the product logos, the
   design kit and all three apps (owner, November 2026; it was `#141E33`,

@@ -8,6 +8,7 @@ import { danglingAnchors, unsafeBlankLinks, declaredFontFamilies, servedFontFami
 import { createHash } from 'node:crypto';
 import { PAGES as VERSIONED_PAGES, versionDrift, unversionedImages } from './lib/asset-version.mjs';
 import { commentScan, commentDrift } from './lib/comments.mjs';
+import { suiteHashFault, suiteScale, scaleDrift, headingFaults } from './lib/type-scale.mjs';
 
 const read = (f) => readFileSync(join(ROOT, f), 'utf8');
 const html = read('index.html');
@@ -209,6 +210,15 @@ for (const f of readdirSync(join(ROOT, 'css')).filter((n) => n.endsWith('.css'))
   for (const p of pixelFontSizes(readFileSync(join(ROOT, 'css', f), 'utf8'))) {
     fail(`css/${f}:${p.line} has ${p.px}px in a font-size; use rem (${+(p.px / 16).toFixed(4)}rem) so the text grows when a visitor raises the browser's text size`);
   }
+}
+
+const suiteTokens = readFileSync(join(ROOT, 'tools/suite-design/tokens.css'));
+const suiteFault = suiteHashFault(suiteTokens, JSON.parse(read('tools/suite-design/manifest.json')));
+if (suiteFault) fail(suiteFault);
+const scale = suiteScale(suiteTokens.toString('utf8'));
+for (const f of ['css/site.css', 'css/enrollment.css']) {
+  const css = read(f);
+  for (const d of [...scaleDrift(css, scale, f), ...headingFaults(css, f)]) fail(d);
 }
 
 const { counts: comments, unreadable } = commentScan(ROOT);
