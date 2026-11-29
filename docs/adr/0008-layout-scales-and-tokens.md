@@ -116,3 +116,7 @@ points below are the ones the stylesheet's comments carried.
     the glyph lines up with the text above it. On a printed guide the
     columns are hidden except the credit and the email.
     (CLAUDE.md §4)
+25. The footer tagline is two sentences with a line break between them,
+    in a 17rem box, not the 15rem the apps give their descriptions. At
+    15rem the first sentence, 247px wide, broke after "run" and left "on."
+    alone on the second line. (CLAUDE.md §3)

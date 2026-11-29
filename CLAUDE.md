@@ -316,6 +316,10 @@ Why each exists:
   arrow drew a 2.5px stroke. `verify-render` measures every inline `svg` on
   every page at every width and fails one off the standard
   (`tools/lib/icon-audit.mjs`); on the old pages it reported 30 faults.
+- **the footer tagline** (November 2026) — its two sentences each sit on
+  one line, with a break between them. In the suite footer's 240px box it
+  broke after "run", leaving "on." alone on the next line. `verify-render`
+  fails a sentence that runs over two lines (`tools/lib/tagline-audit.mjs`).
 - **verify-headers** — a CSP is applied at the Netlify edge, so neither local
   development nor the diff will tell you it blocked your own stylesheet.
 - **build-images** — the OG card once shipped in DejaVu Sans because the
