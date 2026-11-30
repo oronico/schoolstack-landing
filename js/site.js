@@ -108,3 +108,17 @@
     opened = [];
   });
 })();
+
+(function () {
+  'use strict';
+  var grid = document.querySelector('[data-reveal]');
+  if (!grid || !('IntersectionObserver' in window)) return;
+  if (grid.getBoundingClientRect().top < window.innerHeight) return;
+  grid.setAttribute('data-reveal', 'waiting');
+  var observer = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (e) { return e.isIntersecting; })) return;
+    observer.disconnect();
+    grid.setAttribute('data-reveal', 'shown');
+  }, { rootMargin: '0px 0px -10% 0px' });
+  observer.observe(grid);
+})();

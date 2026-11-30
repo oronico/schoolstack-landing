@@ -3,6 +3,16 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-11-30: The tool cards fade in one after another
+- Owner request: "stagger: cards appear one after another". When the
+  three tool cards scroll into view they fade and rise into place, 100ms
+  apart, each over 400ms.
+- Cards a visitor can already see at load are drawn at once and never
+  hidden. Print, reduced motion and a browser without the script show all
+  three at once.
+- `verify-render` checks it on a phone, a wide screen, a tall screen and
+  with reduced motion (`tools/lib/reveal-audit.mjs`).
+
 ## 2026-11-29: The footer tagline breaks between its two sentences
 - At 1024px and wider the tagline broke as "The back office small schools
   run / on. Built by a founder, for founders.", leaving "on." alone at the

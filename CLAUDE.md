@@ -320,6 +320,12 @@ Why each exists:
   one line, with a break between them. In the suite footer's 240px box it
   broke after "run", leaving "on." alone on the next line. `verify-render`
   fails a sentence that runs over two lines (`tools/lib/tagline-audit.mjs`).
+- **the tool cards' stagger** (November 2026) — the cards fade in one
+  after another as their grid scrolls into view. `verify-render` fails a
+  card that is hidden while on screen at load, still hidden once scrolled
+  into view, or hidden at all for a visitor who asked for reduced motion
+  (`tools/lib/reveal-audit.mjs`). Each failure was produced on purpose
+  before the check was trusted.
 - **verify-headers** — a CSP is applied at the Netlify edge, so neither local
   development nor the diff will tell you it blocked your own stylesheet.
 - **build-images** — the OG card once shipped in DejaVu Sans because the
@@ -668,6 +674,7 @@ and to this list, and give the check that covers it a line.
 | Durability snapshot | `js/budget-calculator.js` | `.calc[data-status]`, `[data-stale]`, `[data-ready]` | `ok`, `tight`, `over`; stale while a field is invalid | `verify-calculator`, unit tests |
 | Break-even card | `js/budget-calculator.js` | `[data-stale]`, `[data-ready]` | stale while a field is invalid | `verify-calculator`, `features/break-even.feature` |
 | Phone menu | `js/site.js` | `#nav-menu[open]` | open, closed (the browser keeps it); a tap on the scrim, the nav bar or a link, or Escape, closes it | `verify-render` checks the id is on every page and drives the menu (`tools/lib/menu-audit.mjs`) |
+| Tool cards | `js/site.js` | `[data-reveal]` on their grid | unset: drawn at once; `waiting` when the grid starts below the screen; `shown` once it scrolls into view | `verify-render` loads the page on a phone, a wide screen, a tall screen and with reduced motion, and fails a card hidden on screen or not drawn once in view (`tools/lib/reveal-audit.mjs`) |
 
 The early list form shows exactly what `VIEW[state]` says. `ON[state]`
 lists the events each state answers (`SUBMIT`, `SUCCEED`, `FAIL`) and where

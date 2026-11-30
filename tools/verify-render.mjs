@@ -7,6 +7,7 @@ import { RETIRED_ANCHORS } from './lib/page-audit.mjs';
 import { MENU_SCENARIOS, auditPhoneMenu } from './lib/menu-audit.mjs';
 import { ICON_AUDIT } from './lib/icon-audit.mjs';
 import { TAGLINE_AUDIT } from './lib/tagline-audit.mjs';
+import { REVEAL_SCENARIOS, auditReveal } from './lib/reveal-audit.mjs';
 
 const VIEWPORTS = [1440, 820, 390];
 const TOLERANCE = 0.02;
@@ -278,6 +279,22 @@ for (const { width, height, text } of MENU_SCENARIOS) {
   console.log(`${where}  ${menu.log}`);
   for (const p of menu.problems) failures.push(`${where}: ${p}`);
 }
+
+for (const { width, height, reducedMotion } of REVEAL_SCENARIOS) {
+  const where = `/ ${width}x${height}${reducedMotion ? ' reduced motion' : ''} tool cards`;
+  await browser.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 });
+  await browser.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reducedMotion ? 'reduce' : 'no-preference' }] });
+  const navError = await browser.navigate(site.base + '/');
+  if (navError) {
+    failures.push(`${where}: navigation failed: ${navError}`);
+    continue;
+  }
+  await sleep(1000);
+  const reveal = await auditReveal(browser, sleep, { reducedMotion });
+  console.log(`${where}  ${reveal.log}`);
+  for (const p of reveal.problems) failures.push(`${where}: ${p}`);
+}
+await browser.send('Emulation.setEmulatedMedia', { features: [] });
 
 await browser.close();
 site.close();

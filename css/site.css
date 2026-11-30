@@ -285,6 +285,12 @@ section[id], [id].section, .anchor-alias { scroll-margin-top: var(--sp-8); }
 .btn-primary svg, .btn-secondary svg, .tool-link svg { flex-shrink: 0; }
 .tool-link svg { transition: transform 0.2s; }
 .tool-link:hover svg, .tool-card:hover .tool-link svg { transform: translateX(3px); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal] > * { transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1), transform 400ms cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s; }
+  [data-reveal] > :nth-child(2) { transition-delay: 100ms, 100ms, 0s; }
+  [data-reveal] > :nth-child(3) { transition-delay: 200ms, 200ms, 0s; }
+  [data-reveal="waiting"] > * { opacity: 0; transform: translateY(var(--sp-4)); }
+}
 
 .calc-lead {
   font-family: var(--font-display);
