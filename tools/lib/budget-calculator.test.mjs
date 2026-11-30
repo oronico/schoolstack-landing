@@ -148,18 +148,38 @@ test('no message names a shortfall in a headline voice, and none uses an em dash
   }
 });
 
-test('the remaining figure on screen is the shown total less the shown parts', () => {
+test('the shown parts are whole dollars that add up to the shown total', () => {
   for (const input of [
     { tuition: 8750, students: 37, facilitiesPct: 25, staffingPct: 61 },
+    { tuition: 8750, students: 37, facilitiesPct: 25, staffingPct: 75 },
     { tuition: 10000, students: 50, facilitiesPct: 15, staffingPct: 60 },
     { tuition: 9500.5, students: 1234, facilitiesPct: 22, staffingPct: 55 },
-    { tuition: 12345, students: 7, facilitiesPct: 40, staffingPct: 90 },
+    { tuition: 7333.33, students: 3, facilitiesPct: 33, staffingPct: 33 },
+    { tuition: 1, students: 1, facilitiesPct: 33, staffingPct: 33 },
   ]) {
     const r = calc.calculate(input);
-    const shown = calc.shownRemaining(r);
-    assert.equal(Math.round(r.revenue.annual) - Math.round(r.facilities.annual) - Math.round(r.staffing.annual), shown.annual);
-    assert.ok(Math.abs(shown.annual - r.remaining.annual) <= 1, JSON.stringify(input));
+    const shown = calc.shownParts(r);
+    for (const when of ['annual', 'monthly']) {
+      const sum = shown.facilities[when] + shown.staffing[when] + shown.remaining[when];
+      assert.equal(sum, Math.round(r.revenue[when]), `${when} ${JSON.stringify(input)}`);
+      for (const k of ['facilities', 'staffing', 'remaining']) {
+        assert.ok(Math.abs(shown[k][when] - r[k][when]) < 1, `${k} ${when} ${JSON.stringify(input)}`);
+      }
+    }
   }
-  const tight = calc.calculate({ tuition: 8750, students: 37, facilitiesPct: 25, staffingPct: 61 });
-  assert.equal(calc.formatUSD(calc.shownRemaining(tight).annual), '$45,324');
+});
+
+test('exactly 100% allocated shows $0 remaining, not a rounding deficit', () => {
+  const r = calc.calculate({ tuition: 8750, students: 37, facilitiesPct: 25, staffingPct: 75 });
+  const shown = calc.shownParts(r);
+  assert.equal(shown.remaining.annual, 0);
+  assert.equal(shown.remaining.monthly, 0);
+  assert.equal(shown.facilities.annual + shown.staffing.annual, 323750);
+});
+
+test('over 100% allocated, the shown deficit is the shown total less the shown parts', () => {
+  const r = calc.calculate({ tuition: 8750, students: 37, facilitiesPct: 40, staffingPct: 90 });
+  const shown = calc.shownParts(r);
+  assert.ok(shown.remaining.annual < 0);
+  assert.equal(shown.facilities.annual + shown.staffing.annual + shown.remaining.annual, 323750);
 });

@@ -105,10 +105,29 @@
     };
   }
 
-  function shownRemaining(r) {
+  function wholeDollars(total, facilities, staffing, remaining) {
+    var whole = Math.round(total);
+    if (remaining < 0) {
+      var f = Math.round(facilities), st = Math.round(staffing);
+      return [f, st, whole - f - st];
+    }
+    var exact = [facilities, staffing, remaining];
+    var shown = exact.map(Math.floor);
+    var short = whole - shown[0] - shown[1] - shown[2];
+    exact.map(function (v, i) { return { i: i, frac: v - Math.floor(v) }; })
+      .sort(function (a, b) { return b.frac - a.frac || a.i - b.i; })
+      .slice(0, Math.max(0, short))
+      .forEach(function (x) { shown[x.i] += 1; });
+    return shown;
+  }
+
+  function shownParts(r) {
+    var y = wholeDollars(r.revenue.annual, r.facilities.annual, r.staffing.annual, r.remaining.annual);
+    var m = wholeDollars(r.revenue.monthly, r.facilities.monthly, r.staffing.monthly, r.remaining.monthly);
     return {
-      annual: Math.round(r.revenue.annual) - Math.round(r.facilities.annual) - Math.round(r.staffing.annual),
-      monthly: Math.round(r.revenue.monthly) - Math.round(r.facilities.monthly) - Math.round(r.staffing.monthly),
+      facilities: { annual: y[0], monthly: m[0] },
+      staffing: { annual: y[1], monthly: m[1] },
+      remaining: { annual: y[2], monthly: m[2] },
     };
   }
 
@@ -239,22 +258,19 @@
       setText('revenue-monthly', formatUSD(r.revenue.monthly));
       setText('revenue-formula', revenueFormula(r));
 
-      var left = shownRemaining(r);
-      ['facilities', 'staffing'].forEach(function (k) {
+      var shown = shownParts(r);
+      ['facilities', 'staffing', 'remaining'].forEach(function (k) {
         setText(k + '-pct', formatPct(r[k].pct));
-        setText(k + '-annual', formatUSD(r[k].annual));
-        setText(k + '-monthly', formatUSD(r[k].monthly));
+        setText(k + '-annual', formatUSD(shown[k].annual));
+        setText(k + '-monthly', formatUSD(shown[k].monthly));
       });
-      setText('remaining-pct', formatPct(r.remaining.pct));
-      setText('remaining-annual', formatUSD(left.annual));
-      setText('remaining-monthly', formatUSD(left.monthly));
       setText('deficit-pct', formatPct(Math.max(0, r.allocatedPct - 100)));
-      setText('deficit-annual', formatUSD(Math.min(0, left.annual)));
+      setText('deficit-annual', formatUSD(Math.min(0, shown.remaining.annual)));
 
       parts.facilities.setAttribute('aria-valuetext',
-        r.facilities.pct + ' percent, ' + formatUSD(r.facilities.annual) + ' a year');
+        r.facilities.pct + ' percent, ' + formatUSD(shown.facilities.annual) + ' a year');
       parts.staffing.setAttribute('aria-valuetext',
-        r.staffing.pct + ' percent, ' + formatUSD(r.staffing.annual) + ' a year');
+        r.staffing.pct + ' percent, ' + formatUSD(shown.staffing.annual) + ' a year');
       [parts.facilities, parts.staffing].forEach(function (input) {
         var min = Number(input.min) || 0, max = Number(input.max) || 100;
         input.style.setProperty('--fill', ((Number(input.value) - min) / (max - min) * 100) + '%');
@@ -396,7 +412,7 @@
     parseTuition: parseTuition,
     parseStudents: parseStudents,
     calculate: calculate,
-    shownRemaining: shownRemaining,
+    shownParts: shownParts,
     barSegments: barSegments,
     formatUSD: formatUSD,
     formatUSDExact: formatUSDExact,
