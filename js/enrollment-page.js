@@ -153,7 +153,7 @@ document.addEventListener("input",e=>{
   const t=e.target;
   if(t.id==="schoolName"){S.name=t.value.slice(0,80)}
   else if(NUMS.includes(t.id)||COUNTS.includes(t.id)){
-    const v=A.numberText(t.value);
+    const v=A.numberText(t.value,RATES[t.id]!==undefined);
     if(v!==t.value)t.value=v;
     S[t.id]=v;
     if(COUNTS.includes(t.id))A.ratesFromCount(S,t.id).forEach(([rate,r])=>{S[rate]=String(r);$(rate).value=r});
