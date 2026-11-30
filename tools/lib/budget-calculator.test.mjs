@@ -109,13 +109,14 @@ test('over 100%, the revenue mark sits where revenue ends on the rescaled track'
 
 test('tuition accepts the ways people type money', () => {
   for (const [raw, want] of [['10000', 10000], ['10,000', 10000], ['$10,000.50', 10000.5],
-    [' 9500 ', 9500], ['0', 0], ['.5', 0.5], ['12.345', 12.35]]) {
+    [' 9500 ', 9500], ['0', 0], ['.5', 0.5], ['12.34', 12.34]]) {
     assert.deepEqual(parseTuition(raw), { value: want, error: null }, raw);
   }
 });
 
 test('tuition rejects empty, negative, non-numeric and excessive values', () => {
-  for (const raw of ['', '   ', '-5', '-0.01', 'abc', '10k', '1e5', '1.2.3', '$', '1000001', '99999999999999999999']) {
+  for (const raw of ['', '   ', '-5', '-0.01', 'abc', '10k', '1e5', '1.2.3', '$', '1000001', '99999999999999999999',
+    '10.000', '12.345', '9.500,50', '1.000.000']) {
     const r = parseTuition(raw);
     assert.equal(r.value, null, `"${raw}" was accepted as ${r.value}`);
     assert.ok(r.error, `"${raw}" has no error message`);
@@ -127,7 +128,7 @@ test('students accepts whole numbers only', () => {
   assert.deepEqual(parseStudents('1,200'), { value: 1200, error: null });
   assert.deepEqual(parseStudents('50.0'), { value: 50, error: null });
   assert.deepEqual(parseStudents('0'), { value: 0, error: null });
-  for (const raw of ['', '-1', '12.5', 'twelve', '1e3', '10001', '.']) {
+  for (const raw of ['', '-1', '12.5', 'twelve', '1e3', '10001', '.', '1.000', '1.234']) {
     const r = parseStudents(raw);
     assert.equal(r.value, null, `"${raw}" was accepted as ${r.value}`);
     assert.ok(r.error, `"${raw}" has no error message`);
@@ -145,4 +146,40 @@ test('no message names a shortfall in a headline voice, and none uses an em dash
     assert.ok(!/—/.test(m), `em dash in "${m}"`);
     assert.ok(!/\b(can'?t|cannot)\b/i.test(m), `deficit framing in "${m}"`);
   }
+});
+
+test('the shown parts are whole dollars that add up to the shown total', () => {
+  for (const input of [
+    { tuition: 8750, students: 37, facilitiesPct: 25, staffingPct: 61 },
+    { tuition: 8750, students: 37, facilitiesPct: 25, staffingPct: 75 },
+    { tuition: 10000, students: 50, facilitiesPct: 15, staffingPct: 60 },
+    { tuition: 9500.5, students: 1234, facilitiesPct: 22, staffingPct: 55 },
+    { tuition: 7333.33, students: 3, facilitiesPct: 33, staffingPct: 33 },
+    { tuition: 1, students: 1, facilitiesPct: 33, staffingPct: 33 },
+  ]) {
+    const r = calc.calculate(input);
+    const shown = calc.shownParts(r);
+    for (const when of ['annual', 'monthly']) {
+      const sum = shown.facilities[when] + shown.staffing[when] + shown.remaining[when];
+      assert.equal(sum, Math.round(r.revenue[when]), `${when} ${JSON.stringify(input)}`);
+      for (const k of ['facilities', 'staffing', 'remaining']) {
+        assert.ok(Math.abs(shown[k][when] - r[k][when]) < 1, `${k} ${when} ${JSON.stringify(input)}`);
+      }
+    }
+  }
+});
+
+test('exactly 100% allocated shows $0 remaining, not a rounding deficit', () => {
+  const r = calc.calculate({ tuition: 8750, students: 37, facilitiesPct: 25, staffingPct: 75 });
+  const shown = calc.shownParts(r);
+  assert.equal(shown.remaining.annual, 0);
+  assert.equal(shown.remaining.monthly, 0);
+  assert.equal(shown.facilities.annual + shown.staffing.annual, 323750);
+});
+
+test('over 100% allocated, the shown deficit is the shown total less the shown parts', () => {
+  const r = calc.calculate({ tuition: 8750, students: 37, facilitiesPct: 40, staffingPct: 90 });
+  const shown = calc.shownParts(r);
+  assert.ok(shown.remaining.annual < 0);
+  assert.equal(shown.facilities.annual + shown.staffing.annual + shown.remaining.annual, 323750);
 });

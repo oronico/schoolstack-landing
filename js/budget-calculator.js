@@ -39,6 +39,7 @@
     var s = String(raw == null ? '' : raw).trim().replace(/[,\s]/g, '');
     if (s === '') return { value: null, error: 'Enter the number of ' + what + ', or 0.' };
     if (/^-/.test(s)) return { value: null, error: 'Enter 0 or more ' + what + '.' };
+    if (/^\d+\.\d{3}$/.test(s)) return { value: null, error: 'Use whole numbers only, like 50.' };
     if (/^\d*\.\d*$/.test(s) && s !== '.') {
       if (Number(s) === Math.floor(Number(s))) s = String(Math.floor(Number(s)));
       else return { value: null, error: 'Enter a whole number of ' + what + '.' };
@@ -60,10 +61,12 @@
 
   function parseAmount(raw, emptyMessage, max, perWhat, example) {
     var numbersOnly = 'Use numbers only, like ' + (example || '600,000 or 9,500.50') + '.';
-    var s = String(raw == null ? '' : raw).trim().replace(/[$,\s]/g, '');
+    var typed = String(raw == null ? '' : raw).trim();
+    var s = typed.replace(/[$,\s]/g, '');
     if (s === '') return { value: null, error: emptyMessage };
     if (/^-/.test(s)) return { value: null, error: 'Enter an amount of $0 or more.' };
-    if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return { value: null, error: numbersOnly };
+    if (/\.[^,]*,/.test(typed)) return { value: null, error: numbersOnly };
+    if (!/^(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(s)) return { value: null, error: numbersOnly };
     var n = Number(s);
     if (!isFinite(n)) return { value: null, error: numbersOnly };
     if (n > max) return { value: null, error: 'Enter an amount up to ' + formatUSD(max) + ' ' + perWhat + '.' };
@@ -99,6 +102,32 @@
       collected: collected / 100,
       cushion: (collected - e) / 100,
       exact: collected === e,
+    };
+  }
+
+  function wholeDollars(total, facilities, staffing, remaining) {
+    var whole = Math.round(total);
+    if (remaining < 0) {
+      var f = Math.round(facilities), st = Math.round(staffing);
+      return [f, st, whole - f - st];
+    }
+    var exact = [facilities, staffing, remaining];
+    var shown = exact.map(Math.floor);
+    var short = whole - shown[0] - shown[1] - shown[2];
+    exact.map(function (v, i) { return { i: i, frac: v - Math.floor(v) }; })
+      .sort(function (a, b) { return b.frac - a.frac || a.i - b.i; })
+      .slice(0, Math.max(0, short))
+      .forEach(function (x) { shown[x.i] += 1; });
+    return shown;
+  }
+
+  function shownParts(r) {
+    var y = wholeDollars(r.revenue.annual, r.facilities.annual, r.staffing.annual, r.remaining.annual);
+    var m = wholeDollars(r.revenue.monthly, r.facilities.monthly, r.staffing.monthly, r.remaining.monthly);
+    return {
+      facilities: { annual: y[0], monthly: m[0] },
+      staffing: { annual: y[1], monthly: m[1] },
+      remaining: { annual: y[2], monthly: m[2] },
     };
   }
 
@@ -202,7 +231,7 @@
       facilities: q('facilities'), staffing: q('staffing'),
       tuitionError: q('tuition-error'), studentsError: q('students-error'),
       reset: q('reset'), alert: q('alert'), bar: q('bar'), deficitLegend: q('deficit-legend'),
-      remainingLegend: q('remaining-legend'),
+      remainingLegend: q('remaining-legend'), stale: q('stale'),
     };
     if (!parts.tuition || !parts.students || !parts.facilities || !parts.staffing) return null;
 
@@ -218,6 +247,7 @@
       if (!t.error) last.tuition = t.value;
       if (!s.error) last.students = s.value;
       el.toggleAttribute('data-stale', !!(t.error || s.error));
+      if (parts.stale) parts.stale.hidden = !(t.error || s.error);
 
       var r = calculate({
         tuition: last.tuition, students: last.students,
@@ -228,18 +258,19 @@
       setText('revenue-monthly', formatUSD(r.revenue.monthly));
       setText('revenue-formula', revenueFormula(r));
 
+      var shown = shownParts(r);
       ['facilities', 'staffing', 'remaining'].forEach(function (k) {
         setText(k + '-pct', formatPct(r[k].pct));
-        setText(k + '-annual', formatUSD(r[k].annual));
-        setText(k + '-monthly', formatUSD(r[k].monthly));
+        setText(k + '-annual', formatUSD(shown[k].annual));
+        setText(k + '-monthly', formatUSD(shown[k].monthly));
       });
       setText('deficit-pct', formatPct(Math.max(0, r.allocatedPct - 100)));
-      setText('deficit-annual', formatUSD(Math.min(0, r.remaining.annual)));
+      setText('deficit-annual', formatUSD(Math.min(0, shown.remaining.annual)));
 
       parts.facilities.setAttribute('aria-valuetext',
-        r.facilities.pct + ' percent, ' + formatUSD(r.facilities.annual) + ' a year');
+        r.facilities.pct + ' percent, ' + formatUSD(shown.facilities.annual) + ' a year');
       parts.staffing.setAttribute('aria-valuetext',
-        r.staffing.pct + ' percent, ' + formatUSD(r.staffing.annual) + ' a year');
+        r.staffing.pct + ' percent, ' + formatUSD(shown.staffing.annual) + ' a year');
       [parts.facilities, parts.staffing].forEach(function (input) {
         var min = Number(input.min) || 0, max = Number(input.max) || 100;
         input.style.setProperty('--fill', ((Number(input.value) - min) / (max - min) * 100) + '%');
@@ -283,7 +314,7 @@
     });
     parts.students.addEventListener('blur', function () {
       var r = parseStudents(parts.students.value);
-      if (!r.error) parts.students.value = String(r.value);
+      if (!r.error) parts.students.value = plain.format(r.value);
     });
     if (parts.reset) parts.reset.addEventListener('click', reset);
 
@@ -318,7 +349,7 @@
     var parts = {
       expenses: q('expenses'), perStudent: q('per-student'),
       expensesError: q('expenses-error'), perStudentError: q('per-student-error'),
-      alert: q('alert'),
+      alert: q('alert'), stale: q('stale'),
     };
     if (!parts.expenses || !parts.perStudent) return null;
 
@@ -334,6 +365,7 @@
       if (!e.error) last.expenses = e.value;
       if (!p.error) last.perStudent = p.value;
       el.toggleAttribute('data-stale', !!(e.error || p.error));
+      if (parts.stale) parts.stale.hidden = !(e.error || p.error);
 
       var r = breakEven(last);
       var result = studentsLabel(r.students);
@@ -380,6 +412,7 @@
     parseTuition: parseTuition,
     parseStudents: parseStudents,
     calculate: calculate,
+    shownParts: shownParts,
     barSegments: barSegments,
     formatUSD: formatUSD,
     formatUSDExact: formatUSDExact,
