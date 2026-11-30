@@ -214,6 +214,14 @@ test('a typed number keeps its digits and one decimal point', () => {
   assert.equal(A.numberText(''), '');
 });
 
+test('a percent typed with a decimal comma keeps its value', () => {
+  assert.equal(A.numberText('92,5', true), '92.5');
+  assert.equal(A.numberText('92,', true), '92.');
+  assert.equal(A.numberText('85%', true), '85');
+  assert.equal(A.clampRate('reRate', A.numberText('92,5', true)), 92.5);
+  assert.equal(A.numberText('1,200', false), '1200');
+});
+
 test('seat math reads a count typed with a comma as the whole number', () => {
   const s = example();
   s.current = A.numberText('1,200');
