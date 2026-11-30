@@ -39,6 +39,7 @@
     var s = String(raw == null ? '' : raw).trim().replace(/[,\s]/g, '');
     if (s === '') return { value: null, error: 'Enter the number of ' + what + ', or 0.' };
     if (/^-/.test(s)) return { value: null, error: 'Enter 0 or more ' + what + '.' };
+    if (/^\d+\.\d{3}$/.test(s)) return { value: null, error: 'Use whole numbers only, like 50.' };
     if (/^\d*\.\d*$/.test(s) && s !== '.') {
       if (Number(s) === Math.floor(Number(s))) s = String(Math.floor(Number(s)));
       else return { value: null, error: 'Enter a whole number of ' + what + '.' };
@@ -60,10 +61,12 @@
 
   function parseAmount(raw, emptyMessage, max, perWhat, example) {
     var numbersOnly = 'Use numbers only, like ' + (example || '600,000 or 9,500.50') + '.';
-    var s = String(raw == null ? '' : raw).trim().replace(/[$,\s]/g, '');
+    var typed = String(raw == null ? '' : raw).trim();
+    var s = typed.replace(/[$,\s]/g, '');
     if (s === '') return { value: null, error: emptyMessage };
     if (/^-/.test(s)) return { value: null, error: 'Enter an amount of $0 or more.' };
-    if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return { value: null, error: numbersOnly };
+    if (/\.[^,]*,/.test(typed)) return { value: null, error: numbersOnly };
+    if (!/^(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(s)) return { value: null, error: numbersOnly };
     var n = Number(s);
     if (!isFinite(n)) return { value: null, error: numbersOnly };
     if (n > max) return { value: null, error: 'Enter an amount up to ' + formatUSD(max) + ' ' + perWhat + '.' };
@@ -99,6 +102,13 @@
       collected: collected / 100,
       cushion: (collected - e) / 100,
       exact: collected === e,
+    };
+  }
+
+  function shownRemaining(r) {
+    return {
+      annual: Math.round(r.revenue.annual) - Math.round(r.facilities.annual) - Math.round(r.staffing.annual),
+      monthly: Math.round(r.revenue.monthly) - Math.round(r.facilities.monthly) - Math.round(r.staffing.monthly),
     };
   }
 
@@ -202,7 +212,7 @@
       facilities: q('facilities'), staffing: q('staffing'),
       tuitionError: q('tuition-error'), studentsError: q('students-error'),
       reset: q('reset'), alert: q('alert'), bar: q('bar'), deficitLegend: q('deficit-legend'),
-      remainingLegend: q('remaining-legend'),
+      remainingLegend: q('remaining-legend'), stale: q('stale'),
     };
     if (!parts.tuition || !parts.students || !parts.facilities || !parts.staffing) return null;
 
@@ -218,6 +228,7 @@
       if (!t.error) last.tuition = t.value;
       if (!s.error) last.students = s.value;
       el.toggleAttribute('data-stale', !!(t.error || s.error));
+      if (parts.stale) parts.stale.hidden = !(t.error || s.error);
 
       var r = calculate({
         tuition: last.tuition, students: last.students,
@@ -228,13 +239,17 @@
       setText('revenue-monthly', formatUSD(r.revenue.monthly));
       setText('revenue-formula', revenueFormula(r));
 
-      ['facilities', 'staffing', 'remaining'].forEach(function (k) {
+      var left = shownRemaining(r);
+      ['facilities', 'staffing'].forEach(function (k) {
         setText(k + '-pct', formatPct(r[k].pct));
         setText(k + '-annual', formatUSD(r[k].annual));
         setText(k + '-monthly', formatUSD(r[k].monthly));
       });
+      setText('remaining-pct', formatPct(r.remaining.pct));
+      setText('remaining-annual', formatUSD(left.annual));
+      setText('remaining-monthly', formatUSD(left.monthly));
       setText('deficit-pct', formatPct(Math.max(0, r.allocatedPct - 100)));
-      setText('deficit-annual', formatUSD(Math.min(0, r.remaining.annual)));
+      setText('deficit-annual', formatUSD(Math.min(0, left.annual)));
 
       parts.facilities.setAttribute('aria-valuetext',
         r.facilities.pct + ' percent, ' + formatUSD(r.facilities.annual) + ' a year');
@@ -283,7 +298,7 @@
     });
     parts.students.addEventListener('blur', function () {
       var r = parseStudents(parts.students.value);
-      if (!r.error) parts.students.value = String(r.value);
+      if (!r.error) parts.students.value = plain.format(r.value);
     });
     if (parts.reset) parts.reset.addEventListener('click', reset);
 
@@ -318,7 +333,7 @@
     var parts = {
       expenses: q('expenses'), perStudent: q('per-student'),
       expensesError: q('expenses-error'), perStudentError: q('per-student-error'),
-      alert: q('alert'),
+      alert: q('alert'), stale: q('stale'),
     };
     if (!parts.expenses || !parts.perStudent) return null;
 
@@ -334,6 +349,7 @@
       if (!e.error) last.expenses = e.value;
       if (!p.error) last.perStudent = p.value;
       el.toggleAttribute('data-stale', !!(e.error || p.error));
+      if (parts.stale) parts.stale.hidden = !(e.error || p.error);
 
       var r = breakEven(last);
       var result = studentsLabel(r.students);
@@ -380,6 +396,7 @@
     parseTuition: parseTuition,
     parseStudents: parseStudents,
     calculate: calculate,
+    shownRemaining: shownRemaining,
     barSegments: barSegments,
     formatUSD: formatUSD,
     formatUSDExact: formatUSDExact,

@@ -81,7 +81,7 @@ test('expenses accept the ways people type money', () => {
 });
 
 test('expenses refuse empty, negative, words and too much, and say what to enter', () => {
-  for (const raw of ['', '-1', 'six hundred thousand', '50000001']) {
+  for (const raw of ['', '-1', 'six hundred thousand', '50000001', '600.000', '612.345,67']) {
     const r = parseExpenses(raw);
     assert.equal(r.value, null, `"${raw}" was accepted`);
     assert.match(r.error, /^(Enter|Use)\b/, `"${raw}" gave "${r.error}", which does not say what to do`);
@@ -92,7 +92,7 @@ test('expenses refuse empty, negative, words and too much, and say what to enter
 test('per-student funding must be at least $1, and the message says so', () => {
   assert.deepEqual(parsePerStudent('10,000'), { value: 10000, error: null });
   assert.deepEqual(parsePerStudent('1'), { value: 1, error: null });
-  for (const raw of ['0', '0.50', '', '-10', 'ten', '1000001']) {
+  for (const raw of ['0', '0.50', '', '-10', 'ten', '1000001', '10.000', '9.500,50']) {
     const r = parsePerStudent(raw);
     assert.equal(r.value, null, `"${raw}" was accepted`);
     assert.match(r.error, /^(Enter|Use)\b/, `"${raw}" gave "${r.error}"`);

@@ -109,13 +109,14 @@ test('over 100%, the revenue mark sits where revenue ends on the rescaled track'
 
 test('tuition accepts the ways people type money', () => {
   for (const [raw, want] of [['10000', 10000], ['10,000', 10000], ['$10,000.50', 10000.5],
-    [' 9500 ', 9500], ['0', 0], ['.5', 0.5], ['12.345', 12.35]]) {
+    [' 9500 ', 9500], ['0', 0], ['.5', 0.5], ['12.34', 12.34]]) {
     assert.deepEqual(parseTuition(raw), { value: want, error: null }, raw);
   }
 });
 
 test('tuition rejects empty, negative, non-numeric and excessive values', () => {
-  for (const raw of ['', '   ', '-5', '-0.01', 'abc', '10k', '1e5', '1.2.3', '$', '1000001', '99999999999999999999']) {
+  for (const raw of ['', '   ', '-5', '-0.01', 'abc', '10k', '1e5', '1.2.3', '$', '1000001', '99999999999999999999',
+    '10.000', '12.345', '9.500,50', '1.000.000']) {
     const r = parseTuition(raw);
     assert.equal(r.value, null, `"${raw}" was accepted as ${r.value}`);
     assert.ok(r.error, `"${raw}" has no error message`);
@@ -127,7 +128,7 @@ test('students accepts whole numbers only', () => {
   assert.deepEqual(parseStudents('1,200'), { value: 1200, error: null });
   assert.deepEqual(parseStudents('50.0'), { value: 50, error: null });
   assert.deepEqual(parseStudents('0'), { value: 0, error: null });
-  for (const raw of ['', '-1', '12.5', 'twelve', '1e3', '10001', '.']) {
+  for (const raw of ['', '-1', '12.5', 'twelve', '1e3', '10001', '.', '1.000', '1.234']) {
     const r = parseStudents(raw);
     assert.equal(r.value, null, `"${raw}" was accepted as ${r.value}`);
     assert.ok(r.error, `"${raw}" has no error message`);
@@ -145,4 +146,20 @@ test('no message names a shortfall in a headline voice, and none uses an em dash
     assert.ok(!/—/.test(m), `em dash in "${m}"`);
     assert.ok(!/\b(can'?t|cannot)\b/i.test(m), `deficit framing in "${m}"`);
   }
+});
+
+test('the remaining figure on screen is the shown total less the shown parts', () => {
+  for (const input of [
+    { tuition: 8750, students: 37, facilitiesPct: 25, staffingPct: 61 },
+    { tuition: 10000, students: 50, facilitiesPct: 15, staffingPct: 60 },
+    { tuition: 9500.5, students: 1234, facilitiesPct: 22, staffingPct: 55 },
+    { tuition: 12345, students: 7, facilitiesPct: 40, staffingPct: 90 },
+  ]) {
+    const r = calc.calculate(input);
+    const shown = calc.shownRemaining(r);
+    assert.equal(Math.round(r.revenue.annual) - Math.round(r.facilities.annual) - Math.round(r.staffing.annual), shown.annual);
+    assert.ok(Math.abs(shown.annual - r.remaining.annual) <= 1, JSON.stringify(input));
+  }
+  const tight = calc.calculate({ tuition: 8750, students: 37, facilitiesPct: 25, staffingPct: 61 });
+  assert.equal(calc.formatUSD(calc.shownRemaining(tight).annual), '$45,324');
 });
