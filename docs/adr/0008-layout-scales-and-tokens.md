@@ -120,3 +120,15 @@ points below are the ones the stylesheet's comments carried.
     in a 17rem box, not the 15rem the apps give their descriptions. At
     15rem the first sentence, 247px wide, broke after "run" and left "on."
     alone on the second line. (CLAUDE.md §3)
+26. The three tool cards fade and rise into place one after another, 100ms
+    apart over 400ms, when their grid scrolls into view (owner, 30 November
+    2026: "stagger: cards appear one after another"). Only a grid that
+    starts below the screen waits, so nothing a visitor already sees blinks
+    out and back. The cards are hidden only on screen and only for a
+    visitor who has not asked for reduced motion, so print, a browser
+    without IntersectionObserver or without the script, and reduced motion
+    all show them at once. The pattern is the one AOS and sal.js use: a
+    data attribute names the state and CSS draws it; IntersectionObserver,
+    as in sal.js, rather than AOS's scroll listener. CSS scroll-driven
+    animation was not used: it ties the fade to scroll position, so a card
+    stops half drawn when the visitor stops scrolling. (CLAUDE.md §8)
