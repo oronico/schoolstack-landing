@@ -3,6 +3,7 @@ https://www.schoolstack.ai/*    https://schoolstack.ai/:splat    301!
 /go/space          https://space.schoolstack.ai          302
 /go/budget         https://budget.schoolstack.ai         302
 /go/access         https://access.schoolstack.ai         302
+/go/giving-tracker https://docs.google.com/spreadsheets/d/1OK2FkPwG4irM89c9geV5wJZD7pM84O6Gq--mek4JxgQ/copy 302
 /go/lending-lab    https://www.lendinglab.org            302
 /go/screener       https://www.lendinglab.org/screener   302
 
