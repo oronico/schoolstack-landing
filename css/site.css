@@ -839,6 +839,41 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
 .guide-steps a:hover { text-decoration: underline; }
 .guide-steps span { font-size: var(--step--1); color: var(--muted); white-space: nowrap; }
 
+.section.guide.guide-step { padding-block: var(--sp-4); }
+.step-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--sp-4);
+  align-items: center;
+  min-height: 48px;
+}
+.step-fold > summary::-webkit-details-marker { display: none; }
+.step-fold > summary::after { content: '+'; font-size: var(--step-2); font-weight: 700; line-height: 1; }
+.step-fold[open] > summary::after { content: '\2212'; }
+.step-fold[open] > summary { margin-bottom: var(--sp-5); }
+.step-num {
+  width: var(--sp-7);
+  height: var(--sp-7);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: var(--lh-1);
+  letter-spacing: var(--ls-1);
+}
+.step-head { display: block; }
+.section.guide .step-head h2 { font-size: var(--step-2); line-height: var(--lh-2); letter-spacing: var(--ls-2); margin: 0; }
+.step-meta { display: block; margin-top: var(--sp-1); font-size: var(--step--1); color: var(--muted); }
+.step-next { margin-top: var(--sp-6); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+.step-controls { margin-top: var(--sp-5); }
+
 .guide-dates { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: var(--sp-3); margin: 0 0 var(--sp-4); }
 .guide-dates li { border-top: 2px solid var(--ink); padding-top: var(--sp-2); }
 .guide-numbers { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
@@ -961,6 +996,7 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
   .guide-page .guide-cards li, .guide-page .guide-copy, .guide-page .guide-callout, .guide-page .guide-example, .guide-page .guide-table, .guide-page .guide-steps li, .guide-page .guide-dates, .guide-page .guide-list li, .guide-page .guide-formula { break-inside: avoid; }
   .guide-page .guide-copy pre { padding-top: var(--sp-3); }
   .guide-page .guide-example summary::after { content: none; }
+  .guide-page .step-fold > summary::after, .guide-page .step-next, .guide-page .step-controls { display: none; }
   .guide-page .guide a[data-print]::after { content: " (" attr(data-print) ")"; font-weight: 400; font-size: 0.85em; color: var(--muted); }
   .guide-page .guide a[href="/go/budget"]::after { content: " (budget.schoolstack.ai)"; font-weight: 400; font-size: 0.85em; color: var(--muted); }
   .guide-page .about-contact { padding-block: var(--sp-4) 0; break-inside: avoid; }
