@@ -8,7 +8,7 @@ import {
   unsafeBlankLinks, declaredFontFamilies, servedFontFamilies, chromeDrift,
   formFields, privacyFieldDrift, cookieUse, FORMS,
   faqDrift, retiredAnchorLinks, RETIRED_ANCHORS, assetHashDrift, relativeFileRefs,
-  pngSize, ogImageSizeFault, pixelFontSizes,
+  pngSize, ogImageSizeFault, pixelFontSizes, indentedPreLines,
 } from './page-audit.mjs';
 
 const page = () => readFileSync(join(ROOT, 'index.html'), 'utf8');
@@ -224,4 +224,17 @@ test('no stylesheet sets a screen font size in px, so text follows the browser s
   for (const f of ['css/site.css', 'css/enrollment.css']) {
     assert.deepEqual(pixelFontSizes(readFileSync(join(ROOT, f), 'utf8')), [], f);
   }
+});
+
+test('indentedPreLines finds a line after the first in a <pre> that starts with whitespace', () => {
+  const html = '<p>x</p>\n  <pre id="a">First\n\n  second\n\tthird\nfourth</pre>';
+  assert.deepEqual(indentedPreLines(html), [{ id: 'a', line: 4 }, { id: 'a', line: 5 }]);
+});
+
+test('indentedPreLines passes a <pre> whose lines start at the left edge, however the tag is indented', () => {
+  assert.deepEqual(indentedPreLines('    <pre>  First may be indented\nsecond\n\nthird\n</pre>'), []);
+});
+
+test('every copy-ready block on giving.html starts each line at the left edge', () => {
+  assert.deepEqual(indentedPreLines(readFileSync(join(ROOT, 'giving.html'), 'utf8')), []);
 });
