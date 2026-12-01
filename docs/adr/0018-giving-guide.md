@@ -88,3 +88,39 @@ nav and footer with the other pages and meets the same checks.
     step takes the next page whole rather than splitting.
 17. The page carries Article JSON-LD for search. Its `image` has no `?v=`,
     because `stamp-versions` stamps attributes, not JSON.
+
+## Update, 30 November 2026: steps that fold
+
+The owner asked for the guide to be easier to follow on a phone ("it's a
+lot of information"). The six steps now each sit in a `<details
+class="step-fold">`, closed at load, with a numbered badge, the step's title
+as its `<h2>`, and its time and one line on what it covers. Each step ends
+with a link to the next. A "Show all steps" button opens or closes all six.
+
+1. The pattern is GOV.UK's step-by-step navigation
+   (alphagov/govuk_publishing_components): numbered steps, each shown or
+   hidden, with a show-all control. Bootstrap's Collapse and Primer's
+   disclosure were the other two looked at; both need a script to work at
+   all, where `<details>` opens and closes with none. The button is
+   `hidden` until `js/site.js` wires it, so a visitor without the script
+   never sees a button that does nothing.
+2. The jump list at the top of the page went: the folded steps carry the
+   same titles and times, one tap away, so the list said everything twice
+   (CLAUDE.md §2, less copy).
+3. A pinned step tracker was considered and left out. With the steps
+   folded, the whole plan fits in about two phone screens, so a tracker
+   would repeat what is already on screen.
+4. A link to a step, or to anything inside one (`#write`,
+   `#prompt-emails`), opens the fold that holds it, on load, on
+   `hashchange`, and on a click on a link to the hash already in the
+   address bar, which fires no `hashchange`.
+5. Printing opens every fold first (the `beforeprint` handler already
+   opened every `<details>` but the menu), and the print styles hide the
+   fold marks, the Next links and the button.
+6. `verify-render` expects at least 2,000 characters of visible copy on
+   `/giving`, down from 5,000. The floor is there to catch a page that did
+   not load; folded, the guide shows about 2,500 characters before a
+   visitor opens a step.
+7. Ticking off finished steps was left out of this change: it would keep
+   state in the visitor's browser, and the privacy policy, which counsel
+   reviews, would have to say so first.
