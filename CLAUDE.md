@@ -50,7 +50,9 @@ file per weight.
 left-aligned, tight gaps, filling ~80% of the box. That geometry is copied
 from Budget's favicon so the products read as one family — the numbers live in
 `tools/build-images.mjs` and should stay in sync with Space and Budget rather
-than drifting to look good alone. SchoolStack is the parent brand, so it
+than drifting to look good alone. The 16px and 32px tab icons are drawn again on whole
+pixels, as Space's is, so the bars do not blur together in a browser tab
+(ADR 0015). SchoolStack is the parent brand, so it
 carries all three founding hues where the product marks each use one.
 
 **The wordmark is owner-supplied artwork.** It lives as outlined paths in
@@ -318,6 +320,23 @@ Why each exists:
   moves without it. `/delete-comment` sorts and clears what is left. The
   676 comments of 22 November 2026 were 455 decisions, 195 repeats of the
   code, 21 stale and 12 excuses (ADR 0001).
+- **icons** (November 2026) — every icon follows section G of the suite
+  design system in SchoolStack Space: 16, 20 or 24px beside text, 32 or
+  48px for an illustration, square, Lucide's 2px stroke with round caps and
+  joins, and level with its text. The tool-card arrows were 15px and every
+  arrow drew a 2.5px stroke. `verify-render` measures every inline `svg` on
+  every page at every width and fails one off the standard
+  (`tools/lib/icon-audit.mjs`); on the old pages it reported 30 faults.
+- **the footer tagline** (November 2026) — its two sentences each sit on
+  one line, with a break between them. In the suite footer's 240px box it
+  broke after "run", leaving "on." alone on the next line. `verify-render`
+  fails a sentence that runs over two lines (`tools/lib/tagline-audit.mjs`).
+- **the tool cards' stagger** (November 2026) — the cards fade in one
+  after another as their grid scrolls into view. `verify-render` fails a
+  card that is hidden while on screen at load, still hidden once scrolled
+  into view, or hidden at all for a visitor who asked for reduced motion
+  (`tools/lib/reveal-audit.mjs`). Each failure was produced on purpose
+  before the check was trusted.
 - **verify-headers** — a CSP is applied at the Netlify edge, so neither local
   development nor the diff will tell you it blocked your own stylesheet.
 - **build-images** — the OG card once shipped in DejaVu Sans because the
@@ -372,7 +391,21 @@ margin, padding, gap, font size and colour in it is one of these:
 - **Type:** `--step--1` to `--step-4`, six steps, each a `clamp()` from a
   390px to a 1440px screen (Utopia's method). `--step--1` is held at 15px:
   before the rebuild, 44% of the home page's characters were smaller. The
-  hero `<h1>` is the only `--step-4` text; band headings are `--step-3`.
+  hero `<h1>` and the calculators' two results (`.calc-big`: yearly revenue
+  and the break-even student count) are the only `--step-4` text; band
+  headings are `--step-3`.
+  Two smaller sizes, `--step--2` (14px) and `--step--3` (12px), are for
+  the footer alone (owner, 28 November 2026: every SchoolStack footer
+  uses 14px links and 12px legal lines). No other text may use them.
+  Steps 1 to 4 are the suite's own (owner, November 2026: a 1.2 ratio on a
+  phone and 1.25 wide, the scale Space, Budget, Access and Lending Lab
+  use), and a heading at each step takes that step's line height and
+  letter spacing, `--lh-N` and `--ls-N`, from the suite's heading roles.
+  Enrollment Audit's stylesheet carries the same values. The suite's
+  tokens are copied byte for byte into `tools/suite-design/` (never
+  served); `verify-content` fails if the copy drifts from its manifest, if
+  either stylesheet's steps drift from it, or if a heading sets a size or
+  line height off the scale (`tools/lib/type-scale.mjs`).
 - **Colour:** five tokens, each with one job. `--ink` text and the dark
   bands, `#1E293B`: the navy of the wordmark, the product logos, the
   design kit and all three apps (owner, November 2026; it was `#141E33`,
@@ -380,8 +413,10 @@ margin, padding, gap, font size and colour in it is one of these:
   `--muted` secondary text on paper only (2.6:1 on ink fails); `--accent`
   the one primary action, and the "tight" status; `--alert` errors and
   "over 100%". `--line` and `--line-on-ink` mix two tokens for hairlines
-  and are never painted behind text, because the contrast check cannot
-  read a mixed colour.
+  and are never painted behind text. `--text-on-ink` and `--link-on-ink`
+  mix paper into ink (75% and 65%) for the footer's two text tones, the
+  same tones as the three apps' footers; `verify-a11y` reads a mixed
+  colour and measures them (8.4:1 and 6.7:1 on ink).
 
 The home page alternates its ground to break up the scroll (order set by
 the owner, November 2026): the paper hero with the film, free tools, the
@@ -394,6 +429,27 @@ allow, and two ink bands never touch.
 the footer of every page) is `.btn-primary`: accent ground, ink text. On
 the ink bands its hover turns paper instead of ink, which would vanish into
 the ground (owner, November 2026: "One style"; it was three).
+
+**One card.** Every boxed card (tool cards, the platform jobs and the
+QuickBooks box, the free-tools note, the people on About, the guide cards on
+Ready and Giving) takes `.card`: paper ground, a `--line` hairline,
+`--r-md` corners, `--sp-5` padding. A list of short cards adds
+`.card-compact` (`--sp-4`); there is no third level. A card sets only its
+layout and, if it must stand out, its border colour, never its own border,
+corner or padding (November 2026: six cards had four paddings and two
+corners). Links go last in a card, after the text that informs the click.
+
+**One footer for the suite** (owner, 28 November 2026: "all footers to
+have uniform appearance and organization"). The footer is laid out like
+Space's, Access's and Budget's: four columns (logo, tagline, social icons
+and the "Stay ready." sign-up; Free tools; Resources; Incubated by, with
+the Impact Fund logo as a link, the credit and the contact email), then
+the planning note, the legal links and the copyright line, centred.
+Anything a visitor can click is 14px and 44px tall under 640px; labels
+and the two legal lines are 12px. The spec is section 7 of
+docs/brand/suite-language.md in the Space repo;
+`tools/lib/footer-spec.test.mjs` holds this site to it. Enrollment Audit
+keeps its own small footer.
 
 No gradients and no drop shadows. The one exception is the slider track,
 whose filled part is a hard stop between two flat colours: WebKit has no
@@ -471,15 +527,18 @@ styles: its five stage colours and answer colours carry meaning.
   back out in November).
 - **Two review bots read every PR: Codex and Cursor Bugbot. A PR is not
   ready until both have reviewed its latest commit and each finding is fixed
-  or answered on its thread.** They skip drafts and start when a PR is
-  marked ready; Bugbot takes about 10 minutes and comments only when it finds
-  something. Between 4 and 17 November 2026 every PR was merged within
-  seconds of being marked ready, so five Bugbot findings landed after the
-  merge and nobody read them; three were live bugs (#31, #35, #39). So:
-  when you open a draft, post one comment, `@codex review`, so Codex reviews
-  the draft. When the owner marks a PR ready, keep watching it until Bugbot
-  has had its 10 minutes, and report what both bots found, or that they
-  found nothing, before the owner merges.
+  or answered on its thread.** Between 4 and 17 November 2026 every PR was
+  merged within seconds of being marked ready, so five Bugbot findings
+  landed after the merge and nobody read them; three were live bugs (#31,
+  #35, #39). Bugbot reviews drafts: on #121 (28 November 2026) it reviewed
+  the draft in under 3 minutes and did not run again when the PR was marked
+  ready. Codex reviews a draft when asked and again when it is marked ready.
+  So judge by the check runs, not the clock. When you open a draft, post one
+  comment, `@codex review`. Then watch the PR until the "Cursor Bugbot"
+  check run has finished on the latest commit and Codex has reviewed that
+  commit, and report what both found, or that they found nothing. A new
+  commit needs both again. Bugbot comments only when it finds something;
+  its check run says when it is done.
 
 ## 7. Product facts copy must not contradict (November 2026)
 
@@ -506,8 +565,8 @@ styles: its five stage colours and answer colours carry meaning.
   product.** Early access is not open: a school can sign up for it, and
   nothing more yet (owner, November 2026: "Early access is not true. Sign
   up for early access is true."). "Sign up for early access" is the primary
-  button in the hero, on the form and in every footer; the nav and footer
-  links read "Sign up". Never "Get early access" or "early access open":
+  button in the hero, on the form and in every footer; the nav link
+  reads "Sign up". Never "Get early access" or "early access open":
   `ACCESS_CLAIM` in `tools/lib/copy-rules.mjs` fails both, share text
   included. Words that are true stay ("Early access news", "Early access
   starts with schools on QuickBooks Online"). The free tools
@@ -626,6 +685,7 @@ and to this list, and give the check that covers it a line.
 | Durability snapshot | `js/budget-calculator.js` | `.calc[data-status]`, `[data-stale]`, `[data-ready]` | `ok`, `tight`, `over`; stale while a field is invalid | `verify-calculator`, unit tests |
 | Break-even card | `js/budget-calculator.js` | `[data-stale]`, `[data-ready]` | stale while a field is invalid | `verify-calculator`, `features/break-even.feature` |
 | Phone menu | `js/site.js` | `#nav-menu[open]` | open, closed (the browser keeps it); a tap on the scrim, the nav bar or a link, or Escape, closes it | `verify-render` checks the id is on every page and drives the menu (`tools/lib/menu-audit.mjs`) |
+| Tool cards | `js/site.js` | `[data-reveal]` on their grid | unset: drawn at once; `waiting` when the grid starts below the screen; `shown` once it scrolls into view | `verify-render` loads the page on a phone, a wide screen, a tall screen and with reduced motion, and fails a card hidden on screen or not drawn once in view (`tools/lib/reveal-audit.mjs`) |
 
 The early list form shows exactly what `VIEW[state]` says. `ON[state]`
 lists the events each state answers (`SUBMIT`, `SUCCEED`, `FAIL`) and where

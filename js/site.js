@@ -28,10 +28,19 @@
   function openTarget() {
     var id = location.hash.slice(1);
     var el = id && document.getElementById(id);
-    if (el && el.tagName === 'DETAILS') el.open = true;
+    if (!el) return;
+    var fold = el.querySelector('details.step-fold');
+    if (fold) fold.open = true;
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) {
+      if (!d.classList.contains('nav-menu')) d.open = true;
+    }
   }
   openTarget();
   window.addEventListener('hashchange', openTarget);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href').slice(1) === location.hash.slice(1)) openTarget();
+  });
 })();
 
 (function () {
@@ -95,6 +104,29 @@
 
 (function () {
   'use strict';
+  var toggle = document.querySelector('[data-step-toggle]');
+  var folds = document.querySelectorAll('details.step-fold');
+  if (!toggle || !folds.length) return;
+  function allOpen() {
+    return Array.prototype.every.call(folds, function (f) { return f.open; });
+  }
+  function sync() {
+    var open = allOpen();
+    toggle.textContent = open ? 'Hide all steps' : 'Show all steps';
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function () {
+    var open = !allOpen();
+    Array.prototype.forEach.call(folds, function (f) { f.open = open; });
+    sync();
+  });
+  Array.prototype.forEach.call(folds, function (f) { f.addEventListener('toggle', sync); });
+  toggle.hidden = false;
+  sync();
+})();
+
+(function () {
+  'use strict';
   if (!document.body.classList.contains('guide-page')) return;
   var opened = [];
   window.addEventListener('beforeprint', function () {
@@ -107,4 +139,18 @@
     opened.forEach(function (d) { d.open = false; });
     opened = [];
   });
+})();
+
+(function () {
+  'use strict';
+  var grid = document.querySelector('[data-reveal]');
+  if (!grid || !('IntersectionObserver' in window)) return;
+  if (grid.getBoundingClientRect().top < window.innerHeight) return;
+  grid.setAttribute('data-reveal', 'waiting');
+  var observer = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (e) { return e.isIntersecting; })) return;
+    observer.disconnect();
+    grid.setAttribute('data-reveal', 'shown');
+  }, { rootMargin: '0px 0px -10% 0px' });
+  observer.observe(grid);
 })();

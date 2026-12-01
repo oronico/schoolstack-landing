@@ -3,14 +3,47 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-11-30: The tool cards fade in one after another
+- Owner request: "stagger: cards appear one after another". When the
+  three tool cards scroll into view they fade and rise into place, 100ms
+  apart, each over 400ms.
+- Cards a visitor can already see at load are drawn at once and never
+  hidden. Print, reduced motion and a browser without the script show all
+  three at once.
+- `verify-render` checks it on a phone, a wide screen, a tall screen and
+  with reduced motion (`tools/lib/reveal-audit.mjs`).
+
+## 2026-11-29: The footer tagline breaks between its two sentences
+- At 1024px and wider the tagline broke as "The back office small schools
+  run / on. Built by a founder, for founders.", leaving "on." alone at the
+  start of the second line. Seen on the live site after the suite footer
+  went out; the owner asked for the fix.
+- The tagline now breaks after "run on." on all seven pages, and its box
+  goes from 15rem to 17rem so the first sentence (247px) fits one line.
+- `verify-render` fails a footer tagline sentence that runs over more than
+  one line (`tools/lib/tagline-audit.mjs`). On the old pages it reported
+  18 faults: six pages at three widths.
+
+## 2026-11-29: Every icon meets the suite icon standard
+- Owner request: "Let's just make sure that all the icons are locked in."
+  The standard is section G of the suite design system in SchoolStack Space:
+  16, 20 or 24px beside text, 32 or 48px for an illustration, square, a
+  2px stroke with round caps and joins, and level with its text.
+- The three tool-card arrows go from 15px to 16px. Every arrow drops from a
+  2.5px stroke to Lucide's 2px with round caps and joins, and an icon in a
+  button or tool link no longer shrinks when the text is long.
+- `verify-render` now measures every inline icon on every page at every
+  width (`tools/lib/icon-audit.mjs`): size, square, stroke and alignment
+  with its text. On `main` it reported 30 faults; it reports none now.
 ## 2026-11-28: Enrollment Audit's checkboxes show every state
 - The owner's checkbox checklist was run against every checkbox on the
   site. There are 24, all on Enrollment Audit: five grade chips and 19
   force options. The early list form has had no checkbox since its consent
   box came out on 18 November.
 - A grade chip now changes on hover (a darker edge, or a grey fill when
-  chosen, with its text at 6:1 or more), shrinks a little while pressed, and fades when disabled. Before,
-  hover, pressed and disabled all looked the same as the resting chip.
+  chosen, with its text at 6:1 or more), shrinks a little while pressed,
+  and fades when disabled. Before, hover, pressed and disabled all looked
+  the same as the resting chip.
 - A force option row gets a slate edge on hover, chosen or not, and
   shrinks a little while pressed. Before, a chosen row did not change on
   hover, and pressed looked the same as hover.
@@ -24,6 +57,65 @@ prepared for review; Netlify deploys on merge to `main`.
   `accent-color`. With the old styles they fail 130 states per theme and
   six ticked boxes in the dark.
 
+## 2026-11-28: No comments left in the code
+- The last one, the header of `fonts/fonts.css`, is gone, and
+  `tools/fetch-fonts.mjs` no longer writes it. `COMMENT_DEBT` is empty,
+  so any new comment fails `verify-content`.
+- Its "do not edit by hand" rule was already ADR 0004 item 2. The font
+  licence it named travels in each `.woff2` file's own metadata
+  (copyright line and licence address); ADR 0004 item 12 records that.
+## 2026-11-28: Buttons move when pressed
+- `.btn-primary`, `.btn-secondary` and `.copy-btn` drop 1px while pressed.
+  Hover already changed their colours, but a tap on a phone shows no hover,
+  so a button gave no sign it had been pressed. A disabled `.form-submit`
+  does not move.
+
+## 2026-11-28: One footer layout for every SchoolStack site
+- Owner request: "all footers to have uniform appearance and
+  organization." She chose the Space and Access layout, 14px links and
+  12px legal lines. The footer on all seven pages now has four columns:
+  logo, tagline, social icons and "Stay ready."; Free tools; Resources;
+  Incubated by. Under them, centred: the planning note, Privacy, Terms and
+  Contact us, and the copyright line.
+- The About and Connect columns are gone. "The platform" and "About Us"
+  moved to Resources, the social icons to the first column, "Contact us"
+  to the legal links. The text link to Building Hope Impact Fund became
+  the Impact Fund logo, which links to the same site, with the credit and
+  the contact email under it. The separate "Sign up" link went; the "Sign
+  up for early access" button stays.
+- Links are 14px (they were 15px) and 44px tall on a phone. Column labels
+  and the two legal lines are 12px. Two type sizes, `--step--2` and
+  `--step--3`, were added for the footer alone.
+- A printed guide still ends with the credit, the email, the planning
+  note and the copyright line.
+- `verify-a11y` now reads colours the browser reports as
+  `color(srgb ...)`, so the footer's two mixed text tones are measured:
+  8.4:1 and 6.7:1 on the navy ground.
+
+## 2026-11-28: CLAUDE.md names every use of the largest type size
+- CLAUDE.md §4 said the hero headline is the only `--step-4` text, but
+  the calculators' two results (yearly revenue and the break-even student
+  count) have used it too. The owner chose to keep the page as it is, so
+  the rule now names both. No page changes.
+
+## 2026-11-28: A "%" stays with its word
+- Enrollment Audit's four rate labels ("Expected re-enrollment %" and the
+  three conversion rates) join the "%" to the word before it with a
+  non-breaking space. On phones from 330 to 380px wide a "%" sat alone on
+  its own line at 9 of 129 widths tried; now it never does.
+
+## 2026-11-28: The voice check reads every link, not a style class
+- `ctas()` picked out link CTAs by class (`btn-*`, `nav-cta`,
+  `tool-link`), so renaming a class for looks would have dropped those
+  links from the "no can't / cannot" check with no warning, against
+  CLAUDE.md §9. It now reads every link. None of the site's 299 links
+  carried one of the words, so no page changes.
+
+## 2026-11-28: ADR 0002 says how repo files are hidden now
+- ADR 0002 still said `robots.txt` blocks `/tools/`, `/docs/` and the
+  other repo folders. Since #89 it blocks only `/go/`, and `_redirects`
+  answers 404 for the repo's own files. Items 3 and 4 and the
+  Consequences line now say so.
 ## 2026-11-28: Footers lose the founder line
 - Every page footer now ends its credit at "SchoolStack is a nonprofit
   venture incubated by Building Hope Impact Fund." The founder line that

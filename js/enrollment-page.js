@@ -88,16 +88,17 @@ function renderSeat(){
   $("result").innerHTML=`<div><b class="num">${m.back}</b><span>students likely to return</span></div>`+
     (newDrv!==null?`<div><b class="num">${newDrv}</b><span>new students to reach your budget driver (${m.drv})</span></div>`:"")+
     (newGoal!==null?`<div><b class="num">${newGoal}</b><span>new students to reach your goal (${m.goal})</span></div>`:"");
-  const seats=m.fill(m.target);
+  const seats=m.fill(m.target),aim=m.targetIs==="goal"?"goal":"budget driver";
+  if(!seats){$("funnel").innerHTML=`<p class="note">Returning students already cover your ${aim}.</p>`;$("leverNote").textContent="";return}
   if(!m.funnelReady){$("funnel").innerHTML=`<p class="note">Enter all three conversion rates to see the inquiries, applications and offers it takes to enroll ${seats} new students.</p>`;$("leverNote").textContent="";return}
   const f=m.funnel(seats);
   const max=Math.max(f.inq,1);
   const row=(lbl,v,c)=>`<div class="frow"><span>${lbl}</span><div class="bar"><i data-tone="${c.slice(2)}" data-w="${v/max*100}"></i></div><b class="num">${v}</b></div>`;
-  $("funnel").innerHTML=`<p class="note note-funnel">To enroll ${seats} new students for your ${m.goal?"goal":"budget driver"}, you need about:</p>`+row("Inquiries",f.inq,"--st-aw")+row("Applications",f.apps,"--st-co")+row("Offers",f.offers,"--st-ap")+row("New students",seats,"--st-yi");
+  $("funnel").innerHTML=`<p class="note note-funnel">To enroll ${seats} new students for your ${aim}, you need about:</p>`+row("Inquiries",f.inq,"--st-aw")+row("Applications",f.apps,"--st-co")+row("Offers",f.offers,"--st-ap")+row("New students",seats,"--st-yi");
   sizeBars($("funnel"));
   const notes=[],lv=A.levers(m);
   if(lv.reenroll!==null)notes.push(`Raise re-enrollment by 5 points and you need ${lv.reenroll} fewer inquiries.`);
-  if(lv.yield!==null)notes.push(`Raise yield by 10 points and you need ${lv.yield} fewer.`);
+  if(lv.yield!==null)notes.push(`Raise yield by 10 points and you need ${lv.yield} fewer inquiries.`);
   $("leverNote").textContent=notes.join(" ");
 }
 const lanes=()=>A.lanes(S);
@@ -152,10 +153,11 @@ document.addEventListener("change",e=>{
 document.addEventListener("input",e=>{
   const t=e.target;
   if(t.id==="schoolName"){S.name=t.value.slice(0,80)}
-  else if(NUMS.includes(t.id)){S[t.id]=t.value}
-  else if(COUNTS.includes(t.id)){
-    S[t.id]=t.value;
-    A.ratesFromCount(S,t.id).forEach(([rate,v])=>{S[rate]=String(v);$(rate).value=v});
+  else if(NUMS.includes(t.id)||COUNTS.includes(t.id)){
+    const v=A.numberText(t.value,RATES[t.id]!==undefined);
+    if(v!==t.value)t.value=v;
+    S[t.id]=v;
+    if(COUNTS.includes(t.id))A.ratesFromCount(S,t.id).forEach(([rate,r])=>{S[rate]=String(r);$(rate).value=r});
   }
   else return;
   claimExample();save();renderAll();

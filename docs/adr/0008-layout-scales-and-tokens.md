@@ -102,3 +102,33 @@ points below are the ones the stylesheet's comments carried.
 23. In `enrollment/index.html` the sticky `.prog` strip appears below 980px,
     the same width where `.score` stops being sticky and drops under the
     practices, so progress stays in view. Keep the two widths together.
+24. The footer follows the suite footer spec (owner, 28 November 2026: "all
+    footers to have uniform appearance and organization"; section 7 of
+    docs/brand/suite-language.md in the Space repo). Four columns at
+    1024px and wider, `1.6fr 1fr 1fr 1.6fr`; narrower, two, with the brand
+    and "Incubated by" columns spanning both. Those two widths (1024px and
+    640px) are the apps' breakpoints, not this site's 900px, so the four
+    footers change shape at the same widths. `--step--2` and `--step--3`
+    exist for the footer alone. `--text-on-ink` and `--link-on-ink` are
+    opaque mixes of paper into ink, not paper with alpha, so the contrast
+    check can measure them. The social icons sit in a 44px square, pulled
+    left by half the difference between the square and the 24px glyph so
+    the glyph lines up with the text above it. On a printed guide the
+    columns are hidden except the credit and the email.
+    (CLAUDE.md §4)
+25. The footer tagline is two sentences with a line break between them,
+    in a 17rem box, not the 15rem the apps give their descriptions. At
+    15rem the first sentence, 247px wide, broke after "run" and left "on."
+    alone on the second line. (CLAUDE.md §3)
+26. The three tool cards fade and rise into place one after another, 100ms
+    apart over 400ms, when their grid scrolls into view (owner, 30 November
+    2026: "stagger: cards appear one after another"). Only a grid that
+    starts below the screen waits, so nothing a visitor already sees blinks
+    out and back. The cards are hidden only on screen and only for a
+    visitor who has not asked for reduced motion, so print, a browser
+    without IntersectionObserver or without the script, and reduced motion
+    all show them at once. The pattern is the one AOS and sal.js use: a
+    data attribute names the state and CSS draws it; IntersectionObserver,
+    as in sal.js, rather than AOS's scroll listener. CSS scroll-driven
+    animation was not used: it ties the fade to scroll position, so a card
+    stops half drawn when the visitor stops scrolling. (CLAUDE.md §8)

@@ -9,10 +9,10 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#1E293B">
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=bb61dd97">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=df3734c2">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=e35e5f62">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1f18d080">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7555ef49">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=a40aa3ca">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2d2a6058">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3d105ead">
   <link rel="manifest" href="/site.webmanifest">
 
   <meta property="og:title" content="Year-end giving for small schools, in one afternoon">
@@ -67,6 +67,7 @@
       <a href="/#early-access">Sign up</a>
       <a href="/#faq">FAQ</a>
       <a href="/enrollment/">Enrollment Audit</a>
+      <a href="/giving" aria-current="page">Giving guide</a>
     </div>
     <details class="nav-menu" id="nav-menu">
       <summary>Menu</summary>
@@ -77,6 +78,7 @@
           <a href="/#early-access">Sign up</a>
           <a href="/#faq">FAQ</a>
           <a href="/enrollment/">Enrollment Audit</a>
+          <a href="/giving" aria-current="page">Giving guide</a>
       </div>
     </details>
   </nav>
@@ -101,155 +103,189 @@
 
   <section class="section section-narrow guide" id="plan" aria-labelledby="plan-heading">
     <h2 id="plan-heading">Your afternoon, step by step</h2>
-    <p>About two hours, any day before December 1.</p>
-    <ol class="guide-steps">
-      <li><a href="#gifts">Check how your school can take gifts</a><span>10 min</span></li>
-      <li><a href="#amounts">Set up one link and three amounts</a><span>20 min</span></li>
-      <li><a href="#list">Build your list</a><span>30 min</span></li>
-      <li><a href="#write">Write your emails with AI</a><span>30 min</span></li>
-      <li><a href="#send">Load them into Gmail</a><span>15 min</span></li>
-      <li><a href="#thanks">Thank every donor within 48 hours</a><span>Each day</span></li>
-    </ol>
-
+    <p>Six steps, about two hours. Do it this week. Tap a step to open it.</p>
     <h3>Then send three emails, each on a Tuesday</h3>
     <ul class="guide-dates">
       <li><strong>Dec 1</strong><span>The letter</span></li>
       <li><strong>Dec 15</strong><span>One story</span></li>
       <li><strong>Dec 29</strong><span>Last call</span></li>
     </ul>
+    <p class="guide-callout"><strong>Starting later?</strong> Send your letter as soon as it is ready and keep the December 29 last call. Add the story email if you have a week to spare.</p>
     <p>Send each email only to people who have not given yet. Anyone who gives gets a thank-you instead.</p>
-    <p class="guide-callout"><strong>Starting after December 1?</strong> Follow the same steps, send your letter as soon as it is ready, and keep the December 29 last call. A story email fits in between if you have a week to spare.</p>
+    <div class="card guide-tracker">
+      <h3>Track who gave: copy the giving tracker</h3>
+      <p>One Google Sheet for your list, your gifts and your thank-yous. Blue columns are yours to fill in. Green ones fill in on their own.</p>
+      <ol class="guide-list">
+        <li>Sign in to Google.</li>
+        <li>Tap the button, then <strong>Make a copy</strong>.</li>
+        <li>Your copy lands in your Google Drive, and only you can see it.</li>
+      </ol>
+      <p><a class="btn-secondary" href="/go/giving-tracker">Make a copy of the giving tracker</a></p>
+    </div>
+    <p class="step-controls"><button type="button" class="btn-secondary" data-step-toggle hidden>Show all steps</button></p>
   </section>
 
-  <section class="section section-narrow guide" id="gifts" aria-labelledby="gifts-heading">
-    <div class="label">Step 1</div>
-    <h2 id="gifts-heading">Check how your school can take gifts</h2>
-    <p>Whether a gift is tax-deductible depends on how your school is set up. Settle it before you write a word.</p>
-    <ul class="guide-cards">
-      <li><strong>A 501(c)(3) nonprofit</strong>Gifts are usually deductible. Use this guide as written.</li>
-      <li><strong>Part of a church or another nonprofit</strong>Gifts often go through that body. Ask who issues the receipt and whose name goes on the letter.</li>
-      <li><strong>For-profit, including most microschools and LLCs</strong>Gifts are not deductible. Ask anyway and say so plainly, or work with a fiscal sponsor: a nonprofit that takes gifts for a program it oversees.</li>
-      <li><strong>In a state with tax-credit scholarships</strong>A donor may earn a state credit by giving to the scholarship group that serves your families. That gift goes to the group, not to you.</li>
-    </ul>
-    <p class="guide-note">Never call a gift deductible unless you know it is. This is general information, not tax advice: check with your accountant.</p>
+  <section class="section section-narrow guide guide-step" id="gifts" aria-labelledby="gifts-heading">
+    <details class="step-fold">
+      <summary>
+        <span class="step-num"><span class="sr-only">Step </span>1</span>
+        <span class="step-head"><h2 id="gifts-heading">Check how your school can take gifts</h2><span class="step-meta">10 min. Whether gifts to your school are tax-deductible.</span></span>
+      </summary>
+      <p>Whether a gift is tax-deductible depends on how your school is set up. Settle it before you write a word.</p>
+      <ul class="guide-cards">
+        <li class="card card-compact"><strong>A 501(c)(3) nonprofit</strong>Gifts are usually deductible. Use this guide as written.</li>
+        <li class="card card-compact"><strong>Part of a church or another nonprofit</strong>Gifts often go through that body. Ask who issues the receipt and whose name goes on the letter.</li>
+        <li class="card card-compact"><strong>For-profit, including most microschools and LLCs</strong>Gifts are not deductible. Ask anyway and say so plainly, or work with a fiscal sponsor: a nonprofit that takes gifts for a program it oversees.</li>
+        <li class="card card-compact"><strong>In a state with tax-credit scholarships</strong>A donor may earn a state credit by giving to the scholarship group that serves your families. That gift goes to the group, not to you.</li>
+      </ul>
+      <p class="guide-note">Never call a gift deductible unless you know it is. This is general information, not tax advice: check with your accountant.</p>
+      <p class="step-next"><a href="#amounts">Next: Set up one link and three amounts</a></p>
+    </details>
   </section>
 
-  <section class="section section-narrow guide" id="amounts" aria-labelledby="amounts-heading">
-    <div class="label">Step 2</div>
-    <h2 id="amounts-heading">Set up one link and three amounts</h2>
-    <p>
-      One giving link that opens on a phone, shows your three amounts and asks for no account. If
-      the tool you use for tuition payments offers a donation page, start there.
-    </p>
-    <p>
-      Most donation tools are free to start and make their money from card fees or from a tip they
-      ask your donor to add. Before you choose one, check what you pay on each gift and whether
-      donors see a tip request.
-    </p>
-    <p>Price each amount from one number: what it costs to teach one student for one school day.</p>
-    <p class="guide-formula">Yearly spending ÷ students ÷ school days (often about 180)</p>
-    <p>
-      No clear figure for yearly spending per student? SchoolStack Budget works out your cost per
-      student from the budget you build in it, free for your school.
-      <a href="/go/budget" target="_blank" rel="noopener noreferrer">Open Budget</a>
-    </p>
-    <table class="guide-table">
-      <thead>
-        <tr><th scope="col">Amount</th><th scope="col">Covers</th><th scope="col">Example</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>One day</td><td>One student, one school day</td><td>$45</td></tr>
-        <tr><td>One week</td><td>One student, five school days</td><td>$210</td></tr>
-        <tr><td>One month</td><td>One student, about 20 school days</td><td>$850</td></tr>
-      </tbody>
-    </table>
-    <p class="guide-note">Example at $42.50 a school day. Round yours to clean numbers.</p>
+  <section class="section section-narrow guide guide-step" id="amounts" aria-labelledby="amounts-heading">
+    <details class="step-fold">
+      <summary>
+        <span class="step-num"><span class="sr-only">Step </span>2</span>
+        <span class="step-head"><h2 id="amounts-heading">Set up one link and three amounts</h2><span class="step-meta">20 min. One giving link and three amounts, priced from your costs.</span></span>
+      </summary>
+      <p>
+        One giving link that opens on a phone, shows your three amounts and asks for no account. If
+        the tool you use for tuition payments offers a donation page, start there.
+      </p>
+      <p>
+        Most donation tools are free to start and make their money from card fees or from a tip they
+        ask your donor to add. Before you choose one, check what you pay on each gift and whether
+        donors see a tip request.
+      </p>
+      <p>Price each amount from one number: what it costs to teach one student for one school day.</p>
+      <p class="guide-formula">Yearly spending ÷ students ÷ school days (often about 180)</p>
+      <p>
+        No clear figure for yearly spending per student? SchoolStack Budget works out your cost per
+        student from the budget you build in it, free for your school.
+        <a href="/go/budget" target="_blank" rel="noopener noreferrer">Open Budget</a>
+      </p>
+      <table class="guide-table">
+        <thead>
+          <tr><th scope="col">Amount</th><th scope="col">Covers</th><th scope="col">Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>One day</td><td>One student, one school day</td><td>$45</td></tr>
+          <tr><td>One week</td><td>One student, five school days</td><td>$210</td></tr>
+          <tr><td>One month</td><td>One student, about 20 school days</td><td>$850</td></tr>
+        </tbody>
+      </table>
+      <p class="guide-note">Example at $42.50 a school day. Round yours to clean numbers.</p>
 
-    <h3>Name what gifts will fund</h3>
-    <ul class="guide-uses">
-      <li>Scholarships</li>
-      <li>Supplies</li>
-      <li>Field trips</li>
-      <li>Gas cards for families</li>
-      <li>Operating costs</li>
-      <li>Special programs</li>
-    </ul>
-    <p>Tie each amount to one of them, priced from your own costs: a day of one student’s learning, a field trip seat, a month of gas for one family.</p>
-    <p class="guide-note">A gift given for a named use must be spent on it. To keep room to choose, ask for gifts “where they are needed most.” Your accountant can show you how to track named gifts.</p>
+      <h3>Name what gifts will fund</h3>
+      <ul class="guide-uses">
+        <li>Scholarships</li>
+        <li>Classroom materials, like Montessori sets</li>
+        <li>Playground equipment</li>
+        <li>Furniture or equipment</li>
+        <li>A big field trip</li>
+        <li>Gas cards for families</li>
+        <li>Special programs</li>
+        <li>Where needed most</li>
+      </ul>
+      <p>Tie each amount to one of them, priced from your own costs: a day of one student’s learning, a field trip seat, a month of gas for one family.</p>
+      <div class="guide-callout">
+        <p><strong>Choose from your budget.</strong> Ask for what your budget already pays for. A gift then frees up money you set aside, and you keep spending it as planned. Ask for something new, and every dollar raised goes to what you promised, not to what you budgeted.</p>
+      </div>
+      <p class="guide-note">To keep the most room, ask for gifts “where they are needed most.” Your accountant can show you how to track gifts given for a named use.</p>
+      <p class="step-next"><a href="#list">Next: Build your list</a></p>
+    </details>
   </section>
 
-  <section class="section section-narrow guide" id="list" aria-labelledby="list-heading">
-    <div class="label">Step 3</div>
-    <h2 id="list-heading">Build your list</h2>
-    <p>
-      Start with people who already know your school. Never buy a list: strangers ignore it, and it
-      can send your school’s mail to spam.
-    </p>
-    <ul class="guide-cards">
-      <li><strong>Previous donors</strong>Past receipts and your payment tool. Ask them first: they are the likeliest to give again.</li>
-      <li><strong>Current families</strong>Enrollment forms and your school email list. Ask each family to forward the letter to two relatives.</li>
-      <li><strong>Friends and family</strong>Your phone contacts, and your staff’s and board’s. Ask each board member for ten names.</li>
-      <li><strong>Vendors</strong>Your accounting system’s vendor list. Ask for a sponsorship or donated goods.</li>
-      <li><strong>Your landlord</strong>Ask in person for a gift, a sponsorship, or what only they can give: a repair, an upgrade, a month of lower rent.</li>
-      <li><strong>Former families</strong>Old enrollment lists. Tell them what has changed since they left.</li>
-      <li><strong>Your board</strong>Ask every member to give before December 1. Some funders ask what share of your board gives, and “all of them” is the best answer.</li>
-    </ul>
+  <section class="section section-narrow guide guide-step" id="list" aria-labelledby="list-heading">
+    <details class="step-fold">
+      <summary>
+        <span class="step-num"><span class="sr-only">Step </span>3</span>
+        <span class="step-head"><h2 id="list-heading">Build your list</h2><span class="step-meta">30 min. Everyone who already knows your school, in one sheet.</span></span>
+      </summary>
+      <p>
+        Start with people who already know your school. Never buy a list: strangers ignore it, and it
+        can send your school’s mail to spam.
+      </p>
+      <ul class="guide-cards">
+        <li class="card card-compact"><strong>Previous donors</strong>Past receipts and your payment tool. Ask them first: they are the likeliest to give again.</li>
+        <li class="card card-compact"><strong>Current families</strong>Enrollment forms and your school email list. Ask each family to forward the letter to two relatives.</li>
+        <li class="card card-compact"><strong>Friends and family</strong>Your phone contacts, and your staff’s and board’s. Ask each board member for ten names.</li>
+        <li class="card card-compact"><strong>Vendors</strong>Your accounting system’s vendor list. Ask for a sponsorship or donated goods.</li>
+        <li class="card card-compact"><strong>Your landlord</strong>Ask in person for a gift, a sponsorship, or what only they can give: a repair, an upgrade, a month of lower rent.</li>
+        <li class="card card-compact"><strong>Former families</strong>Old enrollment lists. Tell them what has changed since they left.</li>
+        <li class="card card-compact"><strong>Your board</strong>Ask every member to give before your letter goes out. Some funders ask what share of your board gives, and “all of them” is the best answer.</li>
+      </ul>
 
-    <h3>Let AI combine your lists</h3>
-    <p>
-      Export each list (look for “Export to CSV”) and paste them all into your own AI assistant
-      with this prompt. Take out anything about students first.
-    </p>
-    <div class="guide-copy">
-      <button type="button" class="copy-btn" data-copy="prompt-list">Copy prompt</button>
-<pre id="prompt-list">I am building one email list for my school’s year-end giving. Below are several lists I exported. Combine them into one table with these columns, in this order: Email, First name, Last name, Group, Gave in 2026.
+      <p>Your list goes in the Donors tab of the giving tracker (above, under the three emails).</p>
+
+      <h3>Let AI combine your lists</h3>
+      <p>
+        Export each list (look for “Export to CSV”) and paste them all into your own AI assistant
+        with this prompt. Take out anything about students first.
+      </p>
+      <div class="guide-copy">
+        <button type="button" class="copy-btn" data-copy="prompt-list">Copy prompt</button>
+  <pre id="prompt-list">I am building one email list for my school’s year-end giving. Below are several lists I exported. Combine them into one table with these columns, in this order: Email, First name, Last name.
 
 Rules:
 - One row per email address. If an address appears twice, keep one row.
-- Group is one of: Previous donor, Current family, Friends and family, Vendor, Landlord, Former family, Board, Partner. If a person fits two, use the one that comes first in that list.
-- Leave Gave in 2026 blank.
+- Put previous donors first, then current families, then everyone else.
 - Never invent or guess an email address or a name. Leave out any row with no email, and list those names separately at the end so I can find their addresses.
 - Return the table as CSV I can paste into Google Sheets.
 
 My lists:
 [paste your lists here]</pre>
-    </div>
-    <p>
-      AI will not find email addresses for you, and one that tries will guess. Paste the result into
-      the first tab of a Google Sheet and read it over once.
-    </p>
+      </div>
+      <p>
+        AI will not find email addresses for you, and one that tries will guess. Paste the result into
+        the Donors tab of your giving tracker and read it over once.
+      </p>
+      <p class="step-next"><a href="#write">Next: Write your emails with AI</a></p>
+    </details>
   </section>
 
-  <section class="section section-narrow guide" id="write" aria-labelledby="write-heading">
-    <div class="label">Step 4</div>
-    <h2 id="write-heading">Write your emails with AI</h2>
-    <p>Donors give to results they can picture. Build the letter on four numbers:</p>
-    <ol class="guide-list">
-      <li><strong>One number that changed this year.</strong> Students served, seats added, families waiting.</li>
-      <li><strong>What a gift buys, in your own costs.</strong> A day, a week or a month of one student’s learning.</li>
-      <li><strong>What comes next, and what it costs.</strong> The next classroom, grade or hire.</li>
-      <li><strong>One ask, with a date.</strong> One amount, one deadline, one link.</li>
-    </ol>
+  <section class="section section-narrow guide guide-step" id="write" aria-labelledby="write-heading">
+    <details class="step-fold">
+      <summary>
+        <span class="step-num"><span class="sr-only">Step </span>4</span>
+        <span class="step-head"><h2 id="write-heading">Write your emails with AI</h2><span class="step-meta">30 min. A letter built on four numbers and one story.</span></span>
+      </summary>
+      <p>Donors give to results they can picture. Build the letter on four numbers:</p>
+      <ol class="guide-list">
+        <li><strong>One number that changed this year.</strong> Students served, seats added, families waiting.</li>
+        <li><strong>What a gift buys, in your own costs.</strong> A day, a week or a month of one student’s learning.</li>
+        <li><strong>What comes next, and what it costs.</strong> The next classroom, grade or hire.</li>
+        <li><strong>One ask, with a date.</strong> One amount, one deadline, one link.</li>
+      </ol>
 
-    <h3>Find your story</h3>
-    <p>
-      Numbers show what a gift does. A story makes people care. Pick one student, one family or one
-      teacher, ask their permission first (a family’s, for a student), use a first name only,
-      and tell it in three short parts:
-    </p>
-    <ol class="guide-list">
-      <li><strong>Before.</strong> Where they were at the start of the year.</li>
-      <li><strong>What changed.</strong> What your school did, in one plain sentence.</li>
-      <li><strong>What a gift makes possible next.</strong> The same help for the next family.</li>
-    </ol>
-    <div class="guide-example guide-story">
-      <p>Last spring, Maya’s family moved across town and lost their ride to school. A $50 gas card each month got her back to class, and she finished the year reading on grade level. Four more families need the same help this winter.</p>
-      <p class="guide-note">A made-up example. Tell your own, with permission.</p>
-    </div>
-    <p>Fill in the brackets, paste this into your AI assistant, and check every number before you send.</p>
-    <div class="guide-copy">
-      <button type="button" class="copy-btn" data-copy="prompt-emails">Copy prompt</button>
-<pre id="prompt-emails">You are helping me write year-end giving emails for my small school. Write the four emails below now, with no questions first.
+      <h3>Find your story</h3>
+      <p>
+        Numbers show what a gift does. A story makes people care. Pick one student, one family or one
+        teacher, ask their permission first (a family’s, for a student), use a first name only,
+        and tell it in three short parts:
+      </p>
+      <ol class="guide-list">
+        <li><strong>Before.</strong> Where they were at the start of the year.</li>
+        <li><strong>What changed.</strong> What your school did, in one plain sentence.</li>
+        <li><strong>What a gift makes possible next.</strong> The same help for the next family.</li>
+      </ol>
+      <div class="guide-example guide-story">
+        <p>Last spring, Maya’s family moved across town and lost their ride to school. A $50 gas card each month got her back to class, and she finished the year reading on grade level. Four more families need the same help this winter.</p>
+        <p class="guide-note">A made-up example. Tell your own, with permission.</p>
+      </div>
+      <div class="guide-callout">
+        <p><strong>AI drafts. You make it yours.</strong> Giving is about people and trust. AI gets you a first draft fast, so you have more time for the care a donor feels. Before you send anything, read it out loud:</p>
+        <ol class="guide-list">
+          <li>Cut any line you would never say, starting with &ldquo;I hope this finds you well.&rdquo;</li>
+          <li>Check every number and every name.</li>
+          <li>Make it sound like you, with the warmth and spirit of your school.</li>
+        </ol>
+      </div>
+      <p>Fill in the brackets and paste this into your AI assistant.</p>
+      <div class="guide-copy">
+        <button type="button" class="copy-btn" data-copy="prompt-emails">Copy prompt</button>
+  <pre id="prompt-emails">You are helping me write year-end giving emails for my small school. Write the four emails below now, with no questions first.
 
 About my school:
 - Name: [school name]
@@ -257,7 +293,7 @@ About my school:
 - Families waiting for a seat: [number, or leave out]
 - Cost to teach one student for one school day: $[amount]
 - My three gift amounts: $[day], $[week], $[month]
-- What gifts will fund: [scholarships / supplies / field trips / gas cards / operating costs / a special program, or "where needed most"]
+- What gifts will fund, from what our budget already pays for: [scholarships / classroom materials / playground equipment / furniture / a field trip / gas cards / a special program, or "where needed most"]
 - What we want to do next, and what it costs: [next step and cost]
 - One true story, first name only, with the family's permission: [before / what changed / what a gift makes possible next]
 - Giving link: [link]
@@ -270,73 +306,86 @@ Write:
 3. A December 29 email of two lines: our year-end giving closes Thursday, and the link.
 4. A thank-you I can send within 48 hours.
 
-Rules: short sentences that read well on a phone. A subject line for each. Tell readers what their gift does; never describe our students by what they lack. Use only the numbers above, and leave a [blank] for anything I did not give you. If gifts are not tax-deductible or I am not sure, say nothing about deductions.</pre>
-    </div>
+Rules: write warmly, in words a school leader would say out loud, with no stock openers such as "I hope this finds you well." Short sentences that read well on a phone. A subject line for each. Tell readers what their gift does; never describe our students by what they lack. Use only the numbers above, and leave a [blank] for anything I did not give you. If gifts are not tax-deductible or I am not sure, say nothing about deductions.</pre>
+      </div>
 
-    <details class="guide-example">
-      <summary>See an example letter</summary>
-      <blockquote>
-        <p>This fall we opened our doors to 48 students, up from 31 last year, and 12 more families are waiting for a seat.</p>
-        <p>It costs us $850 to teach one student for a month. A gift of $85 covers about two school days.</p>
-        <p>Next fall we want to add a fourth-grade room. That takes $18,000 for a teacher’s first semester and the furniture to fill it.</p>
-        <p>Will you give $100 by December 31 to help us get there? You can give at [your link].</p>
-      </blockquote>
-      <p class="guide-note">Made-up figures. Use your own.</p>
-    </details>
+      <details class="guide-example">
+        <summary>See an example letter</summary>
+        <blockquote>
+          <p>This fall we opened our doors to 48 students, up from 31 last year, and 12 more families are waiting for a seat.</p>
+          <p>It costs us $850 to teach one student for a month. A gift of $85 covers about two school days.</p>
+          <p>Next fall we want to add a fourth-grade room. That takes $18,000 for a teacher’s first semester and the furniture to fill it.</p>
+          <p>Will you give $100 by December 31 to help us get there? You can give at [your link].</p>
+        </blockquote>
+        <p class="guide-note">Made-up figures. Use your own.</p>
+      </details>
 
-    <h3>Or copy these two</h3>
-    <div class="guide-copy">
-      <button type="button" class="copy-btn" data-copy="email-dec15">Copy email</button>
-<pre id="email-dec15">Subject: What [first name, with family permission] did this fall
+      <h3>Or copy these two</h3>
+      <div class="guide-copy">
+        <button type="button" class="copy-btn" data-copy="email-dec15">Copy email</button>
+  <pre id="email-dec15">Subject: What [first name, with family permission] did this fall
 
 [Two or three sentences on one moment this fall.] That happened because people like you gave last year. Will you help us do it again with a gift of $[week amount] by December 31? [link]</pre>
-    </div>
-    <div class="guide-copy">
-      <button type="button" class="copy-btn" data-copy="email-dec29">Copy email</button>
-<pre id="email-dec29">Subject: Our year-end giving closes Thursday
+      </div>
+      <div class="guide-copy">
+        <button type="button" class="copy-btn" data-copy="email-dec29">Copy email</button>
+  <pre id="email-dec29">Subject: Our year-end giving closes Thursday
 
 Our year-end giving closes Thursday, December 31. If you have meant to give, here is the link: [link]. Thank you.</pre>
-    </div>
-    <p class="guide-note">Use only your own photos, and only of students whose families have said yes.</p>
-    <p class="guide-callout"><strong>Want a second read?</strong> Email your draft letter to Allison at <a href="mailto:allison@schoolstack.ai">allison@schoolstack.ai</a>, and she will read it before you send.</p>
+      </div>
+      <p class="guide-note">Use only your own photos, and only of students whose families have said yes.</p>
+      <div class="guide-callout">
+        <p><strong>Want a second set of eyes?</strong> Allison has been fundraising for 20 years and would love to read your letter before it goes out.</p>
+        <p class="guide-share"><a class="btn-secondary" href="mailto:allison@schoolstack.ai?subject=My%20year-end%20letter%3A%20would%20you%20read%20it%3F">Email Allison your draft</a></p>
+      </div>
+      <p class="step-next"><a href="#send">Next: Load them into Gmail</a></p>
+    </details>
   </section>
 
-  <section class="section section-narrow guide" id="send" aria-labelledby="send-heading">
-    <div class="label">Step 5</div>
-    <h2 id="send-heading">Load them into Gmail</h2>
-    <p>
-      Gmail mail merge sends each person their own copy with their first name filled in. Nobody sees
-      anyone else’s address, and replies come back to you one by one. It needs a paid Google
-      Workspace plan: Business Standard or Plus, Workspace Individual, Enterprise, or Education
-      Standard or Plus (<a href="https://support.google.com/mail/answer/12921167" data-print="support.google.com/mail/answer/12921167" target="_blank" rel="noopener noreferrer">Google’s guide</a>).
-    </p>
-    <ol class="guide-list">
-      <li>Keep your list on the first tab of the sheet, with the header row Email, First name, Last name.</li>
-      <li>In Gmail, click <strong>Compose</strong>, then <strong>Use mail merge</strong> to the right of the To line, and turn it on.</li>
-      <li>Click <strong>Add from a spreadsheet</strong>, pick your sheet, match the Email and First name columns, and click <strong>Finish</strong>.</li>
-      <li>In the email, type <strong>@</strong> where the name belongs and pick the first-name column.</li>
-      <li>Test it: send from a copy of the sheet that holds only your own row.</li>
-      <li>Save it as a draft, and send it on its day. Gmail allows 1,500 mail merge emails a day and adds an unsubscribe link to each.</li>
-    </ol>
-    <p>
-      Before December 15 and December 29, type “yes” under Gave in 2026 for each donor, then send
-      from a copy of the sheet without those rows.
-    </p>
-    <p class="guide-note">
-      <strong>On free Gmail</strong> (an address ending in @gmail.com) there is no mail merge, and
-      Gmail sends 500 emails a day. Use a mail merge add-on from the
-      <a href="https://workspace.google.com/marketplace" data-print="workspace.google.com/marketplace" target="_blank" rel="noopener noreferrer">Google Workspace Marketplace</a>
-      (check what it does with your contacts first), or write to your top 25 one by one.
-    </p>
+  <section class="section section-narrow guide guide-step" id="send" aria-labelledby="send-heading">
+    <details class="step-fold">
+      <summary>
+        <span class="step-num"><span class="sr-only">Step </span>5</span>
+        <span class="step-head"><h2 id="send-heading">Load them into Gmail</h2><span class="step-meta">15 min. Gmail mail merge, set up and tested.</span></span>
+      </summary>
+      <p>
+        Gmail mail merge sends each person their own copy with their first name filled in. Nobody sees
+        anyone else’s address, and replies come back to you one by one. It needs a paid Google
+        Workspace plan: Business Standard or Plus, Workspace Individual, Enterprise, or Education
+        Standard or Plus (<a href="https://support.google.com/mail/answer/12921167" data-print="support.google.com/mail/answer/12921167" target="_blank" rel="noopener noreferrer">Google’s guide</a>).
+      </p>
+      <ol class="guide-list">
+        <li>Use the Donors tab of your giving tracker. Mail merge reads its first tab.</li>
+        <li>In Gmail, click <strong>Compose</strong>, then <strong>Use mail merge</strong> to the right of the To line, and turn it on.</li>
+        <li>Click <strong>Add from a spreadsheet</strong>, pick your sheet, match the Email and First name columns, and click <strong>Finish</strong>.</li>
+        <li>In the email, type <strong>@</strong> where the name belongs and pick the first-name column.</li>
+        <li>Test it: send from a copy of the sheet that holds only your own row.</li>
+        <li>Save it as a draft, and send it on its day. Gmail allows 1,500 mail merge emails a day and adds an unsubscribe link to each.</li>
+      </ol>
+      <p>
+        Before December 15 and December 29, filter the tracker’s Status column to “Not yet given” and
+        send from a copy of the sheet with only those rows.
+      </p>
+      <p class="guide-note">
+        <strong>On free Gmail</strong> (an address ending in @gmail.com) there is no mail merge, and
+        Gmail sends 500 emails a day. Use a mail merge add-on from the
+        <a href="https://workspace.google.com/marketplace" data-print="workspace.google.com/marketplace" target="_blank" rel="noopener noreferrer">Google Workspace Marketplace</a>
+        (check what it does with your contacts first), or write to your top 25 one by one.
+      </p>
+      <p class="step-next"><a href="#thanks">Next: Thank every donor within 48 hours</a></p>
+    </details>
   </section>
 
-  <section class="section section-narrow guide" id="thanks" aria-labelledby="thanks-heading">
-    <div class="label">Step 6</div>
-    <h2 id="thanks-heading">Thank every donor within 48 hours</h2>
-    <p>A quick thank-you, by name and from you, is what turns a first gift into a second.</p>
-    <div class="guide-copy">
-      <button type="button" class="copy-btn" data-copy="email-thanks">Copy email</button>
-<pre id="email-thanks">Dear [name],
+  <section class="section section-narrow guide guide-step" id="thanks" aria-labelledby="thanks-heading">
+    <details class="step-fold">
+      <summary>
+        <span class="step-num"><span class="sr-only">Step </span>6</span>
+        <span class="step-head"><h2 id="thanks-heading">Thank every donor within 48 hours</h2><span class="step-meta">Each day. A thank-you by name, which is also the receipt.</span></span>
+      </summary>
+      <p>A quick thank-you, by name and from you, is what turns a first gift into a second.</p>
+      <div class="guide-copy">
+        <button type="button" class="copy-btn" data-copy="email-thanks">Copy email</button>
+  <pre id="email-thanks">Dear [name],
 
 Thank you for your gift of $[amount] on [date]. It covers [what it buys], and it brings us closer to [your next step].
 
@@ -344,18 +393,21 @@ Thank you for your gift of $[amount] on [date]. It covers [what it buys], and it
 
 With thanks,
 [Your name]</pre>
-    </div>
-    <p>
-      For a nonprofit school, that email is also the receipt. A donor needs a written
-      acknowledgment to deduct any single gift of $250 or more: your school’s name, the amount,
-      and whether they got anything in return
-      (<a href="https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments" data-print="irs.gov, written acknowledgments" target="_blank" rel="noopener noreferrer">IRS</a>).
-      If someone pays more than $75 and gets something back, such as a dinner ticket, you owe them a
-      separate written disclosure
-      (<a href="https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-organizations-substantiation-and-disclosure-requirements" data-print="irs.gov, substantiation and disclosure" target="_blank" rel="noopener noreferrer">IRS</a>).
-      Have your accountant check your wording once, then reuse it.
-    </p>
-    <p class="guide-note">A for-profit school drops the receipt line and says nothing about deductions.</p>
+      </div>
+      <p>
+        For a nonprofit school, that email is also the receipt. A donor needs a written
+        acknowledgment to deduct any single gift of $250 or more: your school’s name, the amount,
+        and whether they got anything in return
+        (<a href="https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments" data-print="irs.gov, written acknowledgments" target="_blank" rel="noopener noreferrer">IRS</a>).
+        If someone pays more than $75 and gets something back, such as a dinner ticket, you owe them a
+        separate written disclosure
+        (<a href="https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-organizations-substantiation-and-disclosure-requirements" data-print="irs.gov, substantiation and disclosure" target="_blank" rel="noopener noreferrer">IRS</a>).
+        Have your accountant check your wording once, then reuse it.
+      </p>
+      <p class="guide-note">A for-profit school drops the receipt line and says nothing about deductions.</p>
+      <p>In your tracker, type each gift and its date, then pick <strong>yes</strong> under Thank-you sent once you send it.</p>
+      <p class="step-next"><a href="#january">Next: On January 2, write down four numbers</a></p>
+    </details>
   </section>
 
   <section class="section section-narrow guide" id="january" aria-labelledby="january-heading">
@@ -371,7 +423,7 @@ With thanks,
 
   <section class="section section-narrow guide" id="share" aria-labelledby="share-heading">
     <h2 id="share-heading">Pass it on</h2>
-    <p>Know a founder who could use this before December 1? Send it to them.</p>
+    <p>Know a founder who could use this? Send it to them.</p>
     <p class="guide-share"><a class="btn-secondary" href="mailto:?subject=A%20year-end%20giving%20plan%20for%20your%20school&amp;body=This%20might%20help%20with%20year-end%20giving%3A%20https%3A%2F%2Fschoolstack.ai%2Fgiving">Email this guide</a></p>
   </section>
 
@@ -381,7 +433,7 @@ With thanks,
       SchoolStack puts recruitment, enrollment and accounting in one place, built with the small
       schools that use it.
     </p>
-    <a class="btn-primary" href="/#early-access">Sign up for early access <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <a class="btn-primary" href="/#early-access">Sign up for early access <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   </section>
 
   </main>
@@ -391,15 +443,20 @@ With thanks,
       <div class="footer-top">
         <div class="footer-brand">
           <img src="/assets/logos/schoolstack-logo-white.6519c89c.svg" alt="SchoolStack" width="1296" height="204">
-          <p>The back office small schools run on. Built by a founder, for founders.</p>
+          <p class="footer-text">The back office small schools run on.<br>Built by a founder, for founders.</p>
+          <ul class="footer-social" aria-label="SchoolStack on social media">
+            <li><a href="https://www.instagram.com/schoolstack.ai/" target="_blank" rel="me noopener noreferrer" aria-label="SchoolStack on Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61596596981781" target="_blank" rel="me noopener noreferrer" aria-label="SchoolStack on Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/company/schoolstack-ai/" target="_blank" rel="me noopener noreferrer" aria-label="SchoolStack on LinkedIn"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+          </ul>
           <div class="newsletter">
             <h2 class="newsletter-heading">Stay ready.</h2>
-            <p class="newsletter-blurb">Early access news and product updates from SchoolStack. Unsubscribe any time.</p>
-            <a class="btn-primary" href="/#early-access">Sign up for early access <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <p class="footer-text newsletter-blurb">Early access news and product updates from SchoolStack. Unsubscribe any time.</p>
+            <a class="btn-primary" href="/#early-access">Sign up for early access <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           </div>
         </div>
         <div class="footer-col">
-          <h2>The tools</h2>
+          <h2>Free tools</h2>
           <ul>
             <li><a href="/go/space" target="_blank" rel="noopener noreferrer">Space</a></li>
             <li><a href="/go/budget" target="_blank" rel="noopener noreferrer">Budget</a></li>
@@ -413,35 +470,28 @@ With thanks,
             <li><a href="/giving">Year-end giving guide</a></li>
             <li><a href="/ready">Readiness checklist</a></li>
             <li><a href="/#faq">FAQ</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2>About</h2>
-          <ul>
-            <li><a href="/about">About Us</a></li>
             <li><a href="/#platform">The platform</a></li>
-            <li><a href="https://www.buildinghopeimpactfund.org" target="_blank" rel="noopener noreferrer">Building Hope Impact Fund</a></li>
+            <li><a href="/about">About Us</a></li>
           </ul>
         </div>
-        <div class="footer-col">
-          <h2>Connect</h2>
-          <ul>
-            <li><a href="/#early-access">Sign up</a></li>
-            <li><a href="mailto:allison@schoolstack.ai">Contact us</a></li>
-            <li><a class="footer-icon" href="https://www.instagram.com/schoolstack.ai/" target="_blank" rel="me noopener noreferrer" aria-label="SchoolStack on Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
-            <li><a class="footer-icon" href="https://www.facebook.com/profile.php?id=61596596981781" target="_blank" rel="me noopener noreferrer" aria-label="SchoolStack on Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li>
-            <li><a class="footer-icon" href="https://www.linkedin.com/company/schoolstack-ai/" target="_blank" rel="me noopener noreferrer" aria-label="SchoolStack on LinkedIn"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
-          </ul>
+        <div class="footer-col footer-incubated">
+          <h2>Incubated by</h2>
+          <a class="footer-mark" href="https://www.buildinghopeimpactfund.org" target="_blank" rel="noopener noreferrer"><img src="/assets/logos/bhif-logo-white.768573f8.png" alt="Building Hope Impact Fund" width="240" height="240" loading="lazy"></a>
+          <p class="footer-text footer-credit">SchoolStack is a nonprofit venture incubated by Building Hope Impact Fund.</p>
+          <a class="footer-email" href="mailto:allison@schoolstack.ai">allison@schoolstack.ai</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>Questions? <a href="mailto:allison@schoolstack.ai">allison@schoolstack.ai</a></p>
-        <p class="footer-legal footer-credit">SchoolStack is a nonprofit venture incubated by Building Hope Impact Fund.</p>
         <p class="footer-legal">
-          Estimates in our tools are for planning only and are not loan eligibility.
+          <strong>Estimates in our tools are for planning only and are not loan eligibility.</strong>
           Funding guidance is not tax advice.
         </p>
-        <p class="footer-legal">&copy; 2026 Building Hope Impact Fund. All rights reserved. &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p>
+        <ul class="footer-links">
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="mailto:allison@schoolstack.ai">Contact us</a></li>
+        </ul>
+        <p class="footer-legal">&copy; 2026 Building Hope Impact Fund. All rights reserved.</p>
       </div>
     </div>
   </footer>

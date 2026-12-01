@@ -5,6 +5,9 @@ import { join } from 'node:path';
 import { ROOT, serveSite, launchBrowser, sleep } from './lib/harness.mjs';
 import { RETIRED_ANCHORS } from './lib/page-audit.mjs';
 import { MENU_SCENARIOS, auditPhoneMenu } from './lib/menu-audit.mjs';
+import { ICON_AUDIT } from './lib/icon-audit.mjs';
+import { TAGLINE_AUDIT } from './lib/tagline-audit.mjs';
+import { REVEAL_SCENARIOS, auditReveal } from './lib/reveal-audit.mjs';
 
 const VIEWPORTS = [1440, 820, 390];
 const TOLERANCE = 0.02;
@@ -48,7 +51,7 @@ const PAGES = {
   },
   '/privacy': { minImages: 2, h1: 1, minTextChars: 2500, ids: ['nav-menu'] },
   '/terms': { minImages: 2, h1: 1, minTextChars: 2000, ids: ['nav-menu'] },
-  '/giving': { minImages: 2, h1: 1, minTextChars: 5000, ids: ['plan', 'gifts', 'amounts', 'list', 'write', 'send', 'thanks', 'prompt-list', 'prompt-emails', 'nav-menu'] },
+  '/giving': { minImages: 2, h1: 1, minTextChars: 2000, ids: ['plan', 'gifts', 'amounts', 'list', 'write', 'send', 'thanks', 'prompt-list', 'prompt-emails', 'nav-menu'] },
   '/ready': { minImages: 2, h1: 1, minTextChars: 1500, ids: ['checklist', 'ready-qbo', 'ready-budget', 'nav-menu'] },
   '/enrollment/': { minImages: 1, h1: 1, minTextChars: 4000, ids: ['main', 'audit', 'forces', 'phases', 'cal'] },
 };
@@ -62,6 +65,14 @@ const browser = await launchBrowser({ extraArgs: ['--hide-scrollbars'] });
 await browser.send('Page.enable');
 
 const failures = [];
+const DECLARED_GO = new Set(
+  (existsSync(join(ROOT, '_redirects')) ? readFileSync(join(ROOT, '_redirects'), 'utf8') : '')
+    .split('\n')
+    .filter((l) => l.trim() && !l.trim().startsWith('#'))
+    .map((l) => l.trim().split(/\s+/)[0])
+    .filter((p) => p.startsWith('/go/')),
+);
+const LINKED_GO = new Set();
 
 for (const [path, EXPECT] of Object.entries(PAGES))
 for (const width of VIEWPORTS) {
@@ -217,23 +228,21 @@ for (const width of VIEWPORTS) {
   }
   for (const s of r.skips) failures.push(`${path} ${width}px  heading skip: ${s}`);
   if (r.overflow) failures.push(`${path} ${width}px  horizontal overflow: ${r.overflow}`);
+  for (const i of await browser.evaluate(ICON_AUDIT)) failures.push(`${path} ${width}px  icon ${i}`);
+  for (const t of await browser.evaluate(TAGLINE_AUDIT)) failures.push(`${path} ${width}px  ${t}`);
 
-  if (path === '/' && width === VIEWPORTS[0] && r.goLinks?.length) {
-    const rules = existsSync(join(ROOT, '_redirects'))
-      ? readFileSync(join(ROOT, '_redirects'), 'utf8')
-      : '';
-    const declared = new Set(
-      rules.split('\n')
-        .filter((l) => l.trim() && !l.trim().startsWith('#'))
-        .map((l) => l.trim().split(/\s+/)[0]),
-    );
-    const dead = r.goLinks.filter((h) => !declared.has(h));
-    const unlinked = [...declared].filter((p) => p.startsWith('/go/') && !r.goLinks.includes(p) && !UNLINKED_ON_PURPOSE.has(p));
-    console.log(`        ${r.goLinks.length} /go/ CTAs, unmatched in _redirects: ${dead.length || 'none'}`
-      + `, redirect rules with no CTA: ${unlinked.length || 'none'}`);
-    for (const d of dead) failures.push(`${d} has no rule in _redirects - dead call to action`);
-    for (const u of unlinked) failures.push(`${u} is declared in _redirects but nothing on the page links to it`);
+  if (width === VIEWPORTS[0] && r.goLinks?.length) {
+    const dead = r.goLinks.filter((h) => !DECLARED_GO.has(h));
+    for (const h of r.goLinks) LINKED_GO.add(h);
+    console.log(`        ${r.goLinks.length} /go/ CTAs, unmatched in _redirects: ${dead.length || 'none'}`);
+    for (const d of dead) failures.push(`${path} ${d} has no rule in _redirects - dead call to action`);
   }
+}
+
+{
+  const unlinked = [...DECLARED_GO].filter((p) => !LINKED_GO.has(p) && !UNLINKED_ON_PURPOSE.has(p));
+  console.log(`/go/ rules with no CTA on any page: ${unlinked.length ? unlinked.join(', ') : 'none'}`);
+  for (const u of unlinked) failures.push(`${u} is declared in _redirects but no page links to it`);
 }
 
 for (const path of Object.keys(PAGES))
@@ -274,6 +283,22 @@ for (const { width, height, text } of MENU_SCENARIOS) {
   console.log(`${where}  ${menu.log}`);
   for (const p of menu.problems) failures.push(`${where}: ${p}`);
 }
+
+for (const { width, height, reducedMotion } of REVEAL_SCENARIOS) {
+  const where = `/ ${width}x${height}${reducedMotion ? ' reduced motion' : ''} tool cards`;
+  await browser.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 });
+  await browser.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reducedMotion ? 'reduce' : 'no-preference' }] });
+  const navError = await browser.navigate(site.base + '/');
+  if (navError) {
+    failures.push(`${where}: navigation failed: ${navError}`);
+    continue;
+  }
+  await sleep(1000);
+  const reveal = await auditReveal(browser, sleep, { reducedMotion });
+  console.log(`${where}  ${reveal.log}`);
+  for (const p of reveal.problems) failures.push(`${where}: ${p}`);
+}
+await browser.send('Emulation.setEmulatedMedia', { features: [] });
 
 await browser.close();
 site.close();

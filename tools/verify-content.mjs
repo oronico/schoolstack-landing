@@ -4,10 +4,11 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { ROOT } from './lib/harness.mjs';
 import { voiceFaults, retiredClaimFaults, KNOWN_DEBT } from './lib/copy-rules.mjs';
-import { danglingAnchors, unsafeBlankLinks, declaredFontFamilies, servedFontFamilies, chromeDrift, privacyFieldDrift, cookieUse, FORMS, faqDrift, retiredAnchorLinks, assetHashDrift, relativeFileRefs, ogImageSizeFault, pixelFontSizes } from './lib/page-audit.mjs';
+import { danglingAnchors, unsafeBlankLinks, declaredFontFamilies, servedFontFamilies, chromeDrift, privacyFieldDrift, cookieUse, FORMS, faqDrift, retiredAnchorLinks, assetHashDrift, relativeFileRefs, ogImageSizeFault, pixelFontSizes, indentedPreLines } from './lib/page-audit.mjs';
 import { createHash } from 'node:crypto';
 import { PAGES as VERSIONED_PAGES, versionDrift, unversionedImages } from './lib/asset-version.mjs';
 import { commentScan, commentDrift } from './lib/comments.mjs';
+import { suiteHashFault, suiteScale, scaleDrift, headingFaults } from './lib/type-scale.mjs';
 
 const read = (f) => readFileSync(join(ROOT, f), 'utf8');
 const html = read('index.html');
@@ -178,6 +179,9 @@ for (const d of staleVersions) fail(`${d.f}: ${d.file}?v=${d.has} should be ?v=$
 for (const r of bareImages) fail(`${r.f}:${r.line} loads ${r.ref} with no ?v=, so a replaced image stays cached for a week; add ?v= and run node tools/stamp-versions.mjs`);
 const relative = [{ f: 'index.html', html }, ...allPages].flatMap((o) => relativeFileRefs(o.html).map((r) => ({ ...r, f: o.f })));
 for (const r of relative) fail(`${r.f}:${r.line} loads "${r.ref}" relative to the page; write it from the site root, "/${r.ref}", so the file has one URL`);
+const indentedPre = [{ f: 'index.html', html }, ...allPages].flatMap((o) => indentedPreLines(o.html).map((p) => ({ ...p, f: o.f })));
+console.log(`Copy-ready blocks: ${indentedPre.length ? indentedPre.length + ' line(s) indented' : 'every line starts at the left edge'}`);
+for (const p of indentedPre) fail(`${p.f}:${p.line} starts with a space inside <pre${p.id ? ` id="${p.id}"` : ''}>; the copy button pastes it, so put the line at the left edge`);
 console.log(`Fonts: page asks for ${Object.values(wanted).join(' + ')}, fonts.css serves ${[...served].join(' + ')}`);
 
 console.log(`Shared nav and footer: ${drift.length ? 'DRIFTED' : 'identical'} on index.html and ${OTHER_PAGES.join(', ')}`);
@@ -209,6 +213,15 @@ for (const f of readdirSync(join(ROOT, 'css')).filter((n) => n.endsWith('.css'))
   for (const p of pixelFontSizes(readFileSync(join(ROOT, 'css', f), 'utf8'))) {
     fail(`css/${f}:${p.line} has ${p.px}px in a font-size; use rem (${+(p.px / 16).toFixed(4)}rem) so the text grows when a visitor raises the browser's text size`);
   }
+}
+
+const suiteTokens = readFileSync(join(ROOT, 'tools/suite-design/tokens.css'));
+const suiteFault = suiteHashFault(suiteTokens, JSON.parse(read('tools/suite-design/manifest.json')));
+if (suiteFault) fail(suiteFault);
+const scale = suiteScale(suiteTokens.toString('utf8'));
+for (const f of ['css/site.css', 'css/enrollment.css']) {
+  const css = read(f);
+  for (const d of [...scaleDrift(css, scale, f), ...headingFaults(css, f)]) fail(d);
 }
 
 const { counts: comments, unreadable } = commentScan(ROOT);
