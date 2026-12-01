@@ -81,8 +81,36 @@ test('seat math for the example school, worked by hand', () => {
 });
 
 test('every step of the funnel rounds up, even where rounding off would round down', () => {
-  const m = A.seatMath(A.clean({ ...A.EXAMPLE, current: '0', reRate: '0', goal: '10' }));
+  const m = A.seatMath(A.clean({ ...A.EXAMPLE, current: '0', reRate: '0', driver: '', goal: '10' }));
   assert.deepEqual(m.funnel(m.fill(m.target)), { seats: 10, offers: 16, apps: 20, inq: 40 });
+});
+
+test('a goal below the budget driver plans for the budget driver', () => {
+  const s = A.clean({ ...A.EXAMPLE, current: '60', reRate: '90', driver: '80', goal: '40' });
+  const m = A.seatMath(s);
+  assert.equal(m.back, 54);
+  assert.equal(m.target, 80);
+  assert.equal(m.targetIs, 'driver');
+  assert.equal(m.fill(m.target), 26);
+  const lines = A.planText(s).split('\n');
+  assert.ok(lines.some((l) => l.startsWith('SEAT MATH: about 54 students return. To reach our budget driver of 80, we need 26 new students')));
+  assert.ok(lines.includes('Enrollment goal: 40 students (0 new).'));
+});
+
+test('a goal at or above the budget driver plans for the goal', () => {
+  const at = (goal) => A.seatMath(A.clean({ ...A.EXAMPLE, driver: '80', goal }));
+  assert.equal(at('96').targetIs, 'goal');
+  assert.equal(at('80').targetIs, 'goal');
+  assert.equal(at('').targetIs, 'driver');
+  assert.equal(at('').target, 80);
+});
+
+test('when returning students cover the target, there is no funnel and no lever', () => {
+  const s = A.clean({ ...A.EXAMPLE, current: '150', reRate: '100', driver: '140', goal: '' });
+  const m = A.seatMath(s);
+  assert.equal(m.fill(m.target), 0);
+  assert.deepEqual(A.levers(m), { reenroll: null, yield: null });
+  assert.ok(A.planText(s).split('\n').includes('SEAT MATH: about 150 students return, which covers our budget driver of 140.'));
 });
 
 test('a division that comes out even is not pushed up a step by binary fractions', () => {

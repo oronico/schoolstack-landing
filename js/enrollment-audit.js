@@ -140,14 +140,15 @@
     const ri=rateOf(s.rInq,1),ra=rateOf(s.rApp,1),ry=rateOf(s.rYield,1);
     const back=re===null?null:Math.round(snap(cur*re));
     const funnelReady=ri!==null&&ra!==null&&ry!==null;
-    const target=goal||drv;
+    const target=Math.max(goal,drv),targetIs=goal>0&&goal>=drv?"goal":"driver";
     const fill=t=>Math.max(0,Math.ceil(t-back));
     const funnel=(seats,yy,rr)=>{const offers=Math.ceil(snap(seats/(yy??ry))),apps=Math.ceil(snap(offers/ra)),inq=Math.ceil(snap(apps/ri));return {seats,offers,apps,inq}};
-    return {cur,re,drv,goal,back,target,fill,funnel,ri,ra,ry,funnelReady};
+    return {cur,re,drv,goal,back,target,targetIs,fill,funnel,ri,ra,ry,funnelReady};
   }
   function levers(m){
     if(!m.funnelReady||m.re===null)return {reenroll:null,yield:null};
     const seats=m.fill(m.target),f=m.funnel(seats),out={reenroll:null,yield:null};
+    if(!seats)return out;
     if(m.cur&&m.re<0.96){const back2=Math.round(snap(m.cur*Math.min(snap(m.re+0.05),1))),seats2=Math.max(0,Math.ceil(m.target-back2)),f2=m.funnel(seats2);out.reenroll=f.inq-f2.inq}
     if(m.ry<0.9){const f3=m.funnel(seats,Math.min(snap(m.ry+0.1),0.99));out.yield=f.inq-f3.inq}
     return out;
@@ -196,10 +197,11 @@
     });
     if(rest.length){L.push("ALSO OPEN");rest.forEach(i=>L.push(`- [${stageOf(i.st).name}] ${i.s}`));L.push("")}
     const m=seatMath(s);
-    if(m.target&&m.re!==null){const seats=m.fill(m.target),to=m.goal?"our goal of "+m.goal:"our budget driver of "+m.drv;
-      if(m.funnelReady){const f=m.funnel(seats);L.push(`SEAT MATH: about ${m.back} students return. To reach ${to}, we need ${seats} new students: about ${f.offers} offers, ${f.apps} applications and ${f.inq} inquiries.`)}
+    if(m.target&&m.re!==null){const seats=m.fill(m.target),to=m.targetIs==="goal"?"our goal of "+m.goal:"our budget driver of "+m.drv;
+      if(!seats)L.push(`SEAT MATH: about ${m.back} students return, which covers ${to}.`);
+      else if(m.funnelReady){const f=m.funnel(seats);L.push(`SEAT MATH: about ${m.back} students return. To reach ${to}, we need ${seats} new students: about ${f.offers} offers, ${f.apps} applications and ${f.inq} inquiries.`)}
       else L.push(`SEAT MATH: about ${m.back} students return. To reach ${to}, we need ${seats} new students.`);
-      if(m.goal&&m.drv)L.push(`Budget driver: ${m.drv} students (${m.fill(m.drv)} new).`);}
+      if(m.goal&&m.drv)L.push(m.targetIs==="goal"?`Budget driver: ${m.drv} students (${m.fill(m.drv)} new).`:`Enrollment goal: ${m.goal} students (${m.fill(m.goal)} new).`);}
     L.push("");L.push("Built with SchoolStack Enrollment Audit.");
     return L.join("\n");
   }
