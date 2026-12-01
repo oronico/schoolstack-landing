@@ -65,6 +65,14 @@ const browser = await launchBrowser({ extraArgs: ['--hide-scrollbars'] });
 await browser.send('Page.enable');
 
 const failures = [];
+const DECLARED_GO = new Set(
+  (existsSync(join(ROOT, '_redirects')) ? readFileSync(join(ROOT, '_redirects'), 'utf8') : '')
+    .split('\n')
+    .filter((l) => l.trim() && !l.trim().startsWith('#'))
+    .map((l) => l.trim().split(/\s+/)[0])
+    .filter((p) => p.startsWith('/go/')),
+);
+const LINKED_GO = new Set();
 
 for (const [path, EXPECT] of Object.entries(PAGES))
 for (const width of VIEWPORTS) {
@@ -223,22 +231,18 @@ for (const width of VIEWPORTS) {
   for (const i of await browser.evaluate(ICON_AUDIT)) failures.push(`${path} ${width}px  icon ${i}`);
   for (const t of await browser.evaluate(TAGLINE_AUDIT)) failures.push(`${path} ${width}px  ${t}`);
 
-  if (path === '/' && width === VIEWPORTS[0] && r.goLinks?.length) {
-    const rules = existsSync(join(ROOT, '_redirects'))
-      ? readFileSync(join(ROOT, '_redirects'), 'utf8')
-      : '';
-    const declared = new Set(
-      rules.split('\n')
-        .filter((l) => l.trim() && !l.trim().startsWith('#'))
-        .map((l) => l.trim().split(/\s+/)[0]),
-    );
-    const dead = r.goLinks.filter((h) => !declared.has(h));
-    const unlinked = [...declared].filter((p) => p.startsWith('/go/') && !r.goLinks.includes(p) && !UNLINKED_ON_PURPOSE.has(p));
-    console.log(`        ${r.goLinks.length} /go/ CTAs, unmatched in _redirects: ${dead.length || 'none'}`
-      + `, redirect rules with no CTA: ${unlinked.length || 'none'}`);
-    for (const d of dead) failures.push(`${d} has no rule in _redirects - dead call to action`);
-    for (const u of unlinked) failures.push(`${u} is declared in _redirects but nothing on the page links to it`);
+  if (width === VIEWPORTS[0] && r.goLinks?.length) {
+    const dead = r.goLinks.filter((h) => !DECLARED_GO.has(h));
+    for (const h of r.goLinks) LINKED_GO.add(h);
+    console.log(`        ${r.goLinks.length} /go/ CTAs, unmatched in _redirects: ${dead.length || 'none'}`);
+    for (const d of dead) failures.push(`${path} ${d} has no rule in _redirects - dead call to action`);
   }
+}
+
+{
+  const unlinked = [...DECLARED_GO].filter((p) => !LINKED_GO.has(p) && !UNLINKED_ON_PURPOSE.has(p));
+  console.log(`/go/ rules with no CTA on any page: ${unlinked.length ? unlinked.join(', ') : 'none'}`);
+  for (const u of unlinked) failures.push(`${u} is declared in _redirects but no page links to it`);
 }
 
 for (const path of Object.keys(PAGES))

@@ -67,6 +67,7 @@
       <a href="/#early-access">Sign up</a>
       <a href="/#faq">FAQ</a>
       <a href="/enrollment/">Enrollment Audit</a>
+      <a href="/giving" aria-current="page">Giving guide</a>
     </div>
     <details class="nav-menu" id="nav-menu">
       <summary>Menu</summary>
@@ -77,6 +78,7 @@
           <a href="/#early-access">Sign up</a>
           <a href="/#faq">FAQ</a>
           <a href="/enrollment/">Enrollment Audit</a>
+          <a href="/giving" aria-current="page">Giving guide</a>
       </div>
     </details>
   </nav>
@@ -205,6 +207,15 @@
         <li class="card card-compact"><strong>Your board</strong>Ask every member to give before your letter goes out. Some funders ask what share of your board gives, and “all of them” is the best answer.</li>
       </ul>
 
+      <h3>Copy the giving tracker</h3>
+      <p>One Google Sheet for your list, your gifts and your thank-yous. Blue columns are yours to fill in. Green ones fill in on their own.</p>
+      <ol class="guide-list">
+        <li>Sign in to Google.</li>
+        <li>Tap the button, then <strong>Make a copy</strong>.</li>
+        <li>Your copy lands in your Google Drive, and only you can see it.</li>
+      </ol>
+      <p><a class="btn-secondary" href="/go/giving-tracker">Make a copy of the giving tracker</a></p>
+
       <h3>Let AI combine your lists</h3>
       <p>
         Export each list (look for “Export to CSV”) and paste them all into your own AI assistant
@@ -212,12 +223,11 @@
       </p>
       <div class="guide-copy">
         <button type="button" class="copy-btn" data-copy="prompt-list">Copy prompt</button>
-  <pre id="prompt-list">I am building one email list for my school’s year-end giving. Below are several lists I exported. Combine them into one table with these columns, in this order: Email, First name, Last name, Group, Gave in 2026.
+  <pre id="prompt-list">I am building one email list for my school’s year-end giving. Below are several lists I exported. Combine them into one table with these columns, in this order: Email, First name, Last name.
 
 Rules:
 - One row per email address. If an address appears twice, keep one row.
-- Group is one of: Previous donor, Current family, Friends and family, Vendor, Landlord, Former family, Board, Partner. If a person fits two, use the one that comes first in that list.
-- Leave Gave in 2026 blank.
+- Put previous donors first, then current families, then everyone else.
 - Never invent or guess an email address or a name. Leave out any row with no email, and list those names separately at the end so I can find their addresses.
 - Return the table as CSV I can paste into Google Sheets.
 
@@ -226,7 +236,7 @@ My lists:
       </div>
       <p>
         AI will not find email addresses for you, and one that tries will guess. Paste the result into
-        the first tab of a Google Sheet and read it over once.
+        the Donors tab of your giving tracker and read it over once.
       </p>
       <p class="step-next"><a href="#write">Next: Write your emails with AI</a></p>
     </details>
@@ -322,7 +332,7 @@ Our year-end giving closes Thursday, December 31. If you have meant to give, her
       </div>
       <p class="guide-note">Use only your own photos, and only of students whose families have said yes.</p>
       <div class="guide-callout">
-        <p><strong>Want a second set of eyes?</strong> Allison Serafin has 20 years of fundraising experience, and she would be happy to read your letter before it goes out.</p>
+        <p><strong>Want a second set of eyes?</strong> Allison has been fundraising for 20 years and would love to read your letter before it goes out.</p>
         <p class="guide-share"><a class="btn-secondary" href="mailto:allison@schoolstack.ai?subject=My%20year-end%20letter%3A%20would%20you%20read%20it%3F">Email Allison your draft</a></p>
       </div>
       <p class="step-next"><a href="#send">Next: Load them into Gmail</a></p>
@@ -342,7 +352,7 @@ Our year-end giving closes Thursday, December 31. If you have meant to give, her
         Standard or Plus (<a href="https://support.google.com/mail/answer/12921167" data-print="support.google.com/mail/answer/12921167" target="_blank" rel="noopener noreferrer">Google’s guide</a>).
       </p>
       <ol class="guide-list">
-        <li>Keep your list on the first tab of the sheet, with the header row Email, First name, Last name.</li>
+        <li>Use the Donors tab of your giving tracker. Mail merge reads its first tab.</li>
         <li>In Gmail, click <strong>Compose</strong>, then <strong>Use mail merge</strong> to the right of the To line, and turn it on.</li>
         <li>Click <strong>Add from a spreadsheet</strong>, pick your sheet, match the Email and First name columns, and click <strong>Finish</strong>.</li>
         <li>In the email, type <strong>@</strong> where the name belongs and pick the first-name column.</li>
@@ -350,8 +360,8 @@ Our year-end giving closes Thursday, December 31. If you have meant to give, her
         <li>Save it as a draft, and send it on its day. Gmail allows 1,500 mail merge emails a day and adds an unsubscribe link to each.</li>
       </ol>
       <p>
-        Before December 15 and December 29, type “yes” under Gave in 2026 for each donor, then send
-        from a copy of the sheet without those rows.
+        Before December 15 and December 29, filter the tracker’s Status column to “Not yet given” and
+        send from a copy of the sheet with only those rows.
       </p>
       <p class="guide-note">
         <strong>On free Gmail</strong> (an address ending in @gmail.com) there is no mail merge, and
@@ -392,6 +402,7 @@ With thanks,
         Have your accountant check your wording once, then reuse it.
       </p>
       <p class="guide-note">A for-profit school drops the receipt line and says nothing about deductions.</p>
+      <p>In your tracker, type each gift and its date, then pick <strong>yes</strong> under Thank-you sent once you send it.</p>
       <p class="step-next"><a href="#january">Next: On January 2, write down four numbers</a></p>
     </details>
   </section>

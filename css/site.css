@@ -221,6 +221,23 @@ section[id], [id].section, .anchor-alias { scroll-margin-top: var(--sp-8); }
   font-weight: 800;
   margin-bottom: var(--sp-5);
 }
+.hero-news {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0 auto var(--sp-3);
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-md);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--step--1);
+  font-weight: 800;
+  text-decoration: none;
+}
+.hero-news:hover { text-decoration: underline; }
 .hero h1 { font-size: var(--step-4); line-height: var(--lh-4); letter-spacing: var(--ls-4); margin-bottom: var(--sp-4); text-wrap: balance; }
 .hero .subtitle { font-size: var(--step-1); color: var(--muted); max-width: 52ch; margin: 0 auto var(--sp-6); }
 .hero-cta { display: flex; gap: var(--sp-3); justify-content: center; flex-wrap: wrap; }
