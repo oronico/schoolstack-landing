@@ -35,10 +35,16 @@
     return parseAmount(raw, 'Enter tuition or funding per student.', LIMITS.tuition.max, 'per student', '10,000 or 9,500.50');
   }
 
+  function decimalComma(typed) {
+    return /,\d{1,2}$/.test(typed.replace(/\s/g, ''));
+  }
+
   function parseCount(raw, what, max) {
-    var s = String(raw == null ? '' : raw).trim().replace(/[,\s]/g, '');
+    var typed = String(raw == null ? '' : raw).trim();
+    var s = typed.replace(/[,\s]/g, '');
     if (s === '') return { value: null, error: 'Enter the number of ' + what + ', or 0.' };
     if (/^-/.test(s)) return { value: null, error: 'Enter 0 or more ' + what + '.' };
+    if (decimalComma(typed)) return { value: null, error: 'Use whole numbers only, like 50.' };
     if (/^\d+\.\d{3}$/.test(s)) return { value: null, error: 'Use whole numbers only, like 50.' };
     if (/^\d*\.\d*$/.test(s) && s !== '.') {
       if (Number(s) === Math.floor(Number(s))) s = String(Math.floor(Number(s)));
@@ -65,7 +71,7 @@
     var s = typed.replace(/[$,\s]/g, '');
     if (s === '') return { value: null, error: emptyMessage };
     if (/^-/.test(s)) return { value: null, error: 'Enter an amount of $0 or more.' };
-    if (/\.[^,]*,/.test(typed)) return { value: null, error: numbersOnly };
+    if (/\.[^,]*,/.test(typed) || decimalComma(typed)) return { value: null, error: numbersOnly };
     if (!/^(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(s)) return { value: null, error: numbersOnly };
     var n = Number(s);
     if (!isFinite(n)) return { value: null, error: numbersOnly };
