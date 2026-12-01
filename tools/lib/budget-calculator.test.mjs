@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const calc = require('../../js/budget-calculator.js');
-const { calculate, parseTuition, parseStudents, barSegments, formatUSD, DEFAULTS, MESSAGES } = calc;
+const { calculate, parseTuition, parseStudents, parseExpenses, parsePerStudent, barSegments, formatUSD, DEFAULTS, MESSAGES } = calc;
 
 const run = (over = {}) => calculate({ ...DEFAULTS, ...over });
 
@@ -132,6 +132,30 @@ test('students accepts whole numbers only', () => {
     const r = parseStudents(raw);
     assert.equal(r.value, null, `"${raw}" was accepted as ${r.value}`);
     assert.ok(r.error, `"${raw}" has no error message`);
+  }
+});
+
+test('a decimal comma is refused, not read as a thousands separator', () => {
+  const money = 'Use numbers only, like 10,000 or 9,500.50.';
+  for (const raw of ['9500,50', '9500,5', '1,5', '$9500,50', ' 9500,50 ']) {
+    assert.deepEqual(parseTuition(raw), { value: null, error: money }, raw);
+  }
+  for (const raw of ['12,5', '1,5', '12,50']) {
+    assert.deepEqual(parseStudents(raw), { value: null, error: 'Use whole numbers only, like 50.' }, raw);
+  }
+  for (const raw of ['600000,50', '1,5']) {
+    assert.deepEqual(parseExpenses(raw), { value: null, error: 'Use numbers only, like 600,000 or 9,500.50.' }, raw);
+    assert.deepEqual(parsePerStudent(raw), { value: null, error: 'Use numbers only, like 600,000 or 9,500.50.' }, raw);
+  }
+});
+
+test('thousands groups still read as thousands', () => {
+  for (const [raw, want] of [['1,234', 1234], ['9,500.50', 9500.5], ['1,000,000', 1000000], ['$10,000', 10000], ['10,000.5', 10000.5]]) {
+    assert.deepEqual(parseTuition(raw), { value: want, error: null }, raw);
+    assert.deepEqual(parseExpenses(raw), { value: want, error: null }, raw);
+  }
+  for (const [raw, want] of [['1,234', 1234], ['1,000', 1000], ['10,000', 10000]]) {
+    assert.deepEqual(parseStudents(raw), { value: want, error: null }, raw);
   }
 });
 

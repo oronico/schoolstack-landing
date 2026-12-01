@@ -205,3 +205,15 @@ export function pixelFontSizes(css) {
   });
   return found;
 }
+
+export function indentedPreLines(html) {
+  const found = [];
+  for (const m of html.matchAll(/<pre\b([^>]*)>([\s\S]*?)<\/pre>/g)) {
+    const id = (m[1].match(/\bid="([^"]+)"/) || [])[1] || null;
+    const start = html.slice(0, m.index + m[0].indexOf('>') + 1).split('\n').length;
+    m[2].split('\n').forEach((line, i) => {
+      if (i > 0 && /^\s/.test(line)) found.push({ id, line: start + i });
+    });
+  }
+  return found;
+}
