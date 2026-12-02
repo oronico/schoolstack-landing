@@ -525,20 +525,18 @@ styles: its five stage colours and answer colours carry meaning.
   three months: copy nobody asked for (taken out in #23), `aria-busy` on the
   application form and state attributes on Enrollment Audit (both taken
   back out in November).
-- **Two review bots read every PR: Codex and Cursor Bugbot. A PR is not
-  ready until both have reviewed its latest commit and each finding is fixed
-  or answered on its thread.** Between 4 and 17 November 2026 every PR was
-  merged within seconds of being marked ready, so five Bugbot findings
-  landed after the merge and nobody read them; three were live bugs (#31,
-  #35, #39). Bugbot reviews drafts: on #121 (28 November 2026) it reviewed
-  the draft in under 3 minutes and did not run again when the PR was marked
-  ready. Codex reviews a draft when asked and again when it is marked ready.
-  So judge by the check runs, not the clock. When you open a draft, post one
-  comment, `@codex review`. Then watch the PR until the "Cursor Bugbot"
-  check run has finished on the latest commit and Codex has reviewed that
-  commit, and report what both found, or that they found nothing. A new
-  commit needs both again. Bugbot comments only when it finds something;
-  its check run says when it is done.
+- **Codex reviews every PR, and a PR is not ready until Codex has reviewed
+  its latest commit and each finding is fixed or answered on its thread.**
+  Between 4 and 17 November 2026 every PR was merged within seconds of being
+  marked ready, so five review findings landed after the merge and nobody
+  read them; three were live bugs (#31, #35, #39). Codex reviews a draft when
+  asked and again when it is marked ready. When you open a draft, post one
+  comment, `@codex review`. Then watch the PR until Codex has reviewed the
+  latest commit, and report what it found, or that it found nothing. A new
+  commit needs a new review.
+- **Cursor Bugbot is optional** (owner, 2 December 2026: Bugbot runs hit the
+  Cursor usage limit and never reviewed). Do not wait for it. When it does
+  post a finding, fix it or answer it on its thread like any other.
 
 ## 7. Product facts copy must not contradict (November 2026)
 
