@@ -3,6 +3,20 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-12-03: Google Analytics, opt-in, with a cookie banner
+- Owner request: Google Analytics on every SchoolStack site in one
+  property, with a cookie banner and a rewritten privacy policy. The site
+  reports to Budget's GA4 property, `G-BYCDHVP29R`.
+- A banner on every page asks first. Nothing loads from Google until a
+  visitor clicks Accept, and only on schoolstack.ai. Decline removes the
+  Google Analytics cookies. "Change cookie choice" on the privacy page asks
+  again.
+- `privacy.html` now says what Google Analytics collects and when, and
+  drops the "no cookies" and "no outside analytics" lines. Counsel should
+  review it before it ships.
+- The CSP allows Google's tag and reporting hosts. `verify-consent` drives
+  the banner in the browser; `verify-content` fails a page without it.
+
 ## 2026-11-30: The tool cards fade in one after another
 - Owner request: "stagger: cards appear one after another". When the
   three tool cards scroll into view they fade and rise into place, 100ms

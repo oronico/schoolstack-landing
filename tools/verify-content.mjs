@@ -4,7 +4,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { ROOT } from './lib/harness.mjs';
 import { voiceFaults, retiredClaimFaults, KNOWN_DEBT } from './lib/copy-rules.mjs';
-import { danglingAnchors, unsafeBlankLinks, declaredFontFamilies, servedFontFamilies, chromeDrift, privacyFieldDrift, cookieUse, FORMS, faqDrift, retiredAnchorLinks, assetHashDrift, relativeFileRefs, ogImageSizeFault, pixelFontSizes, indentedPreLines } from './lib/page-audit.mjs';
+import { danglingAnchors, unsafeBlankLinks, declaredFontFamilies, servedFontFamilies, chromeDrift, privacyFieldDrift, cookieUse, COOKIE_FILE, consentWiring, privacyCookieFaults, FORMS, faqDrift, retiredAnchorLinks, assetHashDrift, relativeFileRefs, ogImageSizeFault, pixelFontSizes, indentedPreLines } from './lib/page-audit.mjs';
 import { createHash } from 'node:crypto';
 import { PAGES as VERSIONED_PAGES, versionDrift, unversionedImages } from './lib/asset-version.mjs';
 import { commentScan, commentDrift } from './lib/comments.mjs';
@@ -189,14 +189,18 @@ console.log(`Shared nav and footer: ${drift.length ? 'DRIFTED' : 'identical'} on
 const privacyHtml = read('privacy.html');
 const formDrift = FORMS.map((f) => ({ ...f, ...privacyFieldDrift(html, privacyHtml, f) }));
 const fields = { unlisted: formDrift.flatMap((f) => f.unlisted), stale: formDrift.flatMap((f) => f.stale) };
-const cookieFiles = ['index.html', ...OTHER_PAGES, ...TOOL_PAGES, 'js/site.js', 'js/budget-calculator.js', 'js/enrollment-audit.js', 'js/signup.js', 'js/enrollment-page.js', '_headers']
+const cookieFiles = ['index.html', ...OTHER_PAGES, '404.html', ...TOOL_PAGES, 'js/site.js', 'js/budget-calculator.js', 'js/enrollment-audit.js', 'js/signup.js', 'js/enrollment-page.js', '_headers']
   .filter((f) => cookieUse(read(f)));
-console.log(`Privacy policy: form fields ${fields.unlisted.length || fields.stale.length ? 'DRIFTED' : 'match'}, cookies ${cookieFiles.length ? 'IN USE' : 'none'}`);
+const unwired = ['index.html', ...OTHER_PAGES, '404.html', ...TOOL_PAGES].flatMap((f) => consentWiring(read(f)).map((m) => ({ f, m })));
+const cookiePolicy = cookieUse(read(COOKIE_FILE)) ? privacyCookieFaults(privacyHtml) : [];
+console.log(`Privacy policy: form fields ${fields.unlisted.length || fields.stale.length ? 'DRIFTED' : 'match'}, cookies ${cookieFiles.length ? 'IN USE outside ' + COOKIE_FILE : 'only in ' + COOKIE_FILE}, banner ${unwired.length ? 'MISSING' : 'on every page'}`);
 for (const f of formDrift) {
   for (const x of f.unlisted) fail(`${f.label} collects "${x}" but privacy.html does not list it - add it to its data-form="${f.name}" list`);
   for (const x of f.stale) fail(`privacy.html lists "${x}" for ${f.label}, which no longer collects it`);
 }
-for (const f of cookieFiles) fail(`${f} sets or reads a cookie, but privacy.html promises the site sets none`);
+for (const f of cookieFiles) fail(`${f} sets or reads a cookie; only ${COOKIE_FILE} may, after the visitor accepts, as privacy.html promises`);
+for (const { f, m } of unwired) fail(`${f} does not load ${m}, so the cookie banner is missing there; add it as the other pages do`);
+for (const d of cookiePolicy) fail(d);
 for (const d of drift) fail(`the ${d} - the nav and footer are written out on each page and must match`);
 for (const d of dangling) {
   fail(`href="#${d.target}" on line(s) ${d.lines.join(', ')} points at an id that does not exist - the link scrolls nowhere`);

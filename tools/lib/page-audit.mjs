@@ -111,6 +111,24 @@ export function cookieUse(text) {
   return /document\.cookie|set-cookie/i.test(text);
 }
 
+export const COOKIE_FILE = 'js/consent.js';
+
+export function consentWiring(html) {
+  const missing = [];
+  if (!/<link rel="stylesheet" href="\/css\/consent\.css">/.test(html)) missing.push('/css/consent.css');
+  if (!/<script src="\/js\/consent\.js" defer><\/script>/.test(html)) missing.push('/js/consent.js');
+  return missing;
+}
+
+export function privacyCookieFaults(privacyHtml) {
+  const faults = [];
+  const section = privacyHtml.match(/<h3 id="cookies">[\s\S]*?(?=<h[23][ >])/);
+  if (!section) faults.push('privacy.html has no <h3 id="cookies"> section, which the banner links to');
+  else if (!/Google Analytics/.test(section[0])) faults.push('the cookies section of privacy.html does not name Google Analytics');
+  if (!/data-consent-open/.test(privacyHtml)) faults.push('privacy.html has no data-consent-open button, so a visitor cannot change their cookie choice');
+  return faults;
+}
+
 const stripTags = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 export function faqDrift(sectionHtml, entities, origin = 'https://schoolstack.ai/') {

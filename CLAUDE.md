@@ -17,7 +17,8 @@ Change both, or the check stops you.
 `/enrollment/`) is Enrollment Audit, a stand-alone tool with its own masthead,
 like Space and Budget, and its own stylesheet, `css/enrollment.css`. It does
 not share the nav and footer, but it meets every other rule: self-hosted
-brand faces through `--font-display` and `--font-body`, no outside origins,
+brand faces through `--font-display` and `--font-body`, no outside origins
+but Google Analytics after the visitor accepts (section 5), the cookie banner,
 `/go/` routes for tool links, the planning-only disclaimer, and the content,
 render and accessibility checks (`TOOL_PAGES` in `verify-content`).
 
@@ -41,7 +42,7 @@ because a specimen looks better in isolation. They are set once, in `:root`:
 
 They are **self-hosted** in `fonts/`, not linked from Google. That is
 deliberate: it removes a third party from every visitor's request path, it is
-why the CSP can forbid all external origins, and it stops the render sandbox
+why the CSP can forbid every external origin but Google Analytics, and it stops the render sandbox
 failing silently. Regenerate with `node tools/fetch-fonts.mjs`, which fetches
 a weight RANGE so each family is one variable file per subset rather than one
 file per weight.
@@ -193,13 +194,14 @@ node tools/verify-headers.mjs   # the CSP does not block the page it protects
 node tools/verify-calculator.mjs # the durability snapshot, driven by keyboard and typing
 node tools/verify-a11y.mjs      # contrast, landmarks, skip link, labels, on both pages
 node tools/verify-form.mjs      # the early list form, all four submit outcomes
+node tools/verify-consent.mjs   # the cookie banner: asks, remembers, reopens, no tag off schoolstack.ai
 node tools/build-images.mjs     # regenerates icons + OG card, asserts the fonts loaded
 npx cucumber-js                 # the same checks, read as specifications
 ```
 
 Cucumber and acorn are the repo's **only** dependencies, and both are
 devDependencies: neither reaches a browser, so the CSP goes on forbidding
-every external origin and the site still ships as one static file. Acorn
+every external origin but Google Analytics and the site still ships as one static file. Acorn
 (owner, November 2026) parses JavaScript for the comment check, because a
 hand-written scanner kept missing cases (ADR 0001). `node_modules/` is gitignored
 because Netlify publishes from the repo root — anything committed there is
@@ -337,6 +339,15 @@ Why each exists:
   into view, or hidden at all for a visitor who asked for reduced motion
   (`tools/lib/reveal-audit.mjs`). Each failure was produced on purpose
   before the check was trusted.
+- **verify-consent** (December 2026) — the cookie banner. It clears the
+  browser's storage, loads the home page at 1440px and 390px, and fails if
+  the banner does not ask, runs off the screen, or does not remember
+  Decline and Accept across pages; if "Change cookie choice" on the privacy
+  page does not reopen it with focus inside; if `gtag` exists on any host
+  but schoolstack.ai; or if any request leaves the local site. Made to load
+  the tag on every host, it fails. `verify-content` fails a page that does
+  not load the banner, cookie code outside `js/consent.js`, and a privacy
+  page whose `#cookies` section stops naming Google Analytics.
 - **verify-headers** — a CSP is applied at the Netlify edge, so neither local
   development nor the diff will tell you it blocked your own stylesheet.
 - **build-images** — the OG card once shipped in DejaVu Sans because the
@@ -459,9 +470,17 @@ styles: its five stage colours and answer colours carry meaning.
 
 ## 5. Netlify specifics
 
-- `_headers` carries the CSP and cache rules. It allows **no external origin** —
-  adding any third-party script (analytics, embeds, fonts) means editing it,
-  and then re-running `verify-headers.mjs`.
+- `_headers` carries the CSP and cache rules. It allows **no external origin
+  but Google Analytics** (owner, 3 December 2026): `googletagmanager.com` for
+  the script, `google-analytics.com` and `analytics.google.com` for its
+  requests. Adding any other third-party script (embeds, fonts) means editing
+  it, and then re-running `verify-headers.mjs`.
+- **Google Analytics is opt-in** (owner, 3 December 2026), in
+  `js/consent.js` on every page. It reports to Budget's GA4 property,
+  `G-BYCDHVP29R`, so the two sites read as one in reports. Nothing loads from
+  Google until a visitor clicks Accept, and only on `schoolstack.ai`, never a
+  deploy preview or the local checks. Decline removes the `_ga` cookies.
+  ADR 0020 has the reasons.
 - `_redirects` canonicalises `www` → apex, and routes tool CTAs through
   `/go/*`. Those are **302 on purpose**: a 301 is browser-cached, so only the
   first click per person would ever reach the CDN and the counts would
@@ -660,12 +679,13 @@ styles: its five stage colours and answer colours carry meaning.
   and is off (`SHARE_ENABLED=false`). Turning it on needs the owner's
   approval (section 5: no third-party form handler without it) and a
   matching change to `privacy.html` and the tool's footer line.
-- **The privacy policy is a list of facts about the code.** No cookies, no
-  outside scripts, the calculator sends nothing, and each form's fields are
+- **The privacy policy is a list of facts about the code.** No cookies and
+  no outside scripts unless the visitor accepts Google Analytics (its
+  `#cookies` section says what it collects), the calculator sends nothing, and each form's fields are
   listed one by one (`data-field`), under a list marked with that form's
   Netlify name (`data-form="early-access"`).
   `verify-content` fails if the form gains a field its list does not
-  name, or if any page or script starts using cookies. `FORMS` in
+  name, or if any file but `js/consent.js` uses cookies. `FORMS` in
   `tools/lib/page-audit.mjs` is the list of forms it checks. Change the site and `privacy.html` together, and have both
   legal pages reviewed by counsel before material changes ship.
 
@@ -683,6 +703,7 @@ and to this list, and give the check that covers it a line.
 | Durability snapshot | `js/budget-calculator.js` | `.calc[data-status]`, `[data-stale]`, `[data-ready]` | `ok`, `tight`, `over`; stale while a field is invalid | `verify-calculator`, unit tests |
 | Break-even card | `js/budget-calculator.js` | `[data-stale]`, `[data-ready]` | stale while a field is invalid | `verify-calculator`, `features/break-even.feature` |
 | Phone menu | `js/site.js` | `#nav-menu[open]` | open, closed (the browser keeps it); a tap on the scrim, the nav bar or a link, or Escape, closes it | `verify-render` checks the id is on every page and drives the menu (`tools/lib/menu-audit.mjs`) |
+| Cookie banner | `js/consent.js` | `#cookie-consent[data-state]` | `asking` → `accepted` on ACCEPT or `declined` on DECLINE; either → `asking` on REOPEN (the privacy page's "Change cookie choice"). The banner shows only while `asking`; a stored choice opens without it | `verify-consent`, unit tests (`tools/lib/consent.test.mjs`) |
 | Tool cards | `js/site.js` | `[data-reveal]` on their grid | unset: drawn at once; `waiting` when the grid starts below the screen; `shown` once it scrolls into view | `verify-render` loads the page on a phone, a wide screen, a tall screen and with reduced motion, and fails a card hidden on screen or not drawn once in view (`tools/lib/reveal-audit.mjs`) |
 
 The early list form shows exactly what `VIEW[state]` says. `ON[state]`

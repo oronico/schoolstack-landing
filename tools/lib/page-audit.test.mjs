@@ -6,7 +6,7 @@ import { ROOT } from './harness.mjs';
 import {
   anchorTargets, elementIds, danglingAnchors,
   unsafeBlankLinks, declaredFontFamilies, servedFontFamilies, chromeDrift,
-  formFields, privacyFieldDrift, cookieUse, FORMS,
+  formFields, privacyFieldDrift, cookieUse, FORMS, consentWiring, privacyCookieFaults,
   faqDrift, retiredAnchorLinks, RETIRED_ANCHORS, assetHashDrift, relativeFileRefs,
   pngSize, ogImageSizeFault, pixelFontSizes, indentedPreLines,
 } from './page-audit.mjs';
@@ -115,6 +115,28 @@ test('a field listed under one form does not cover another form', () => {
 test('cookieUse spots code that would break the no-cookies promise', () => {
   assert.equal(cookieUse('document.cookie = "a=1"'), true);
   assert.equal(cookieUse('var cookieJar = 1;'), false);
+});
+
+test('consentWiring names what a page is missing to show the cookie banner', () => {
+  const both = '<link rel="stylesheet" href="/css/consent.css">\n<script src="/js/consent.js" defer></script>';
+  assert.deepEqual(consentWiring(both), []);
+  assert.deepEqual(consentWiring(''), ['/css/consent.css', '/js/consent.js']);
+  assert.deepEqual(consentWiring('<script src="/js/consent.js"></script>'), ['/css/consent.css', '/js/consent.js']);
+});
+
+test('every page loads the cookie banner', () => {
+  for (const p of ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', '404.html', 'enrollment/index.html']) {
+    assert.deepEqual(consentWiring(readFileSync(join(ROOT, p), 'utf8')), [], p);
+  }
+});
+
+test('privacyCookieFaults holds the policy to the banner', () => {
+  const good = '<h3 id="cookies">x</h3><p>Google Analytics</p><h2>Next</h2><button data-consent-open>';
+  assert.deepEqual(privacyCookieFaults(good), []);
+  assert.equal(privacyCookieFaults('<p>Google Analytics</p><button data-consent-open>').length, 1);
+  assert.match(privacyCookieFaults('<h3 id="cookies">x</h3><h2>Next</h2><p>Google Analytics</p><button data-consent-open>')[0], /does not name Google Analytics/);
+  assert.match(privacyCookieFaults('<h3 id="cookies">Google Analytics</h3><h2>x</h2>')[0], /data-consent-open/);
+  assert.deepEqual(privacyCookieFaults(readFileSync(join(ROOT, 'privacy.html'), 'utf8')), []);
 });
 
 test('every page shares the home page nav and footer', () => {

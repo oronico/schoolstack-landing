@@ -628,7 +628,7 @@ section[id], [id].section, .anchor-alias { scroll-margin-top: var(--sp-8); }
   margin: var(--sp-6) auto 0;
 }
 .signup-form-wrap h3 { color: var(--paper); text-align: center; font-size: var(--step-2); line-height: var(--lh-2); letter-spacing: var(--ls-2); margin-bottom: var(--sp-5); }
-#apply-heading { scroll-margin-top: var(--sp-9); }
+#apply-heading, #cookies { scroll-margin-top: var(--sp-9); }
 #signup { scroll-margin-top: calc(var(--sp-9) + var(--sp-7)); }
 .hp { display: none; }
 
