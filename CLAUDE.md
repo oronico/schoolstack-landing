@@ -277,7 +277,9 @@ check that covers it a line.
 The form's and the calculators' states: see the `early-list-form` and
 `calculators` skills. The cookie banner's is `#cookie-consent[data-state]`
 in `js/consent.js`: `asking`, then `accepted` or `declined`, and back to
-`asking` from "Change cookie choice" on the privacy page. `verify-consent`
+`asking` from "Change cookie choice" on the privacy page. A choice made in
+another open tab reaches this one through the `storage` event, so a decline
+there stops the tag here. `verify-consent`
 and `tools/lib/consent.test.mjs` cover it.
 
 ## 9. One name for each thing

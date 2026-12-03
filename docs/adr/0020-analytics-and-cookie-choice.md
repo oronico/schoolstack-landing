@@ -33,6 +33,11 @@ this site set no cookies and its CSP allowed no outside origin.
    without the script shows nothing and loads nothing. Its state is one
    attribute, `#cookie-consent[data-state]`, moved only by `next()` over the
    `ON` table, the shape of the early list form (CLAUDE.md section 8).
+   A choice made in another tab arrives as `ACCEPTED_ELSEWHERE` or
+   `DECLINED_ELSEWHERE` from the window's `storage` event, so a visitor who
+   declines on the privacy page in one tab stops collection in every open
+   tab, not only the one they clicked in (Codex, PR #150). Those two events
+   change the state but never write the choice back.
 6. The pattern is borrowed (CLAUDE.md section 6). orestbida/cookieconsent
    and Klaro both load the tracked script only after consent, clear its
    cookies on refusal, and offer a link that reopens the choice. Budget's

@@ -21,10 +21,11 @@
   var COLLECTING_HOST = 'schoolstack.ai';
 
   var ON = {
-    asking:   { ACCEPT: 'accepted', DECLINE: 'declined' },
-    accepted: { REOPEN: 'asking' },
-    declined: { REOPEN: 'asking' }
+    asking:   { ACCEPT: 'accepted', DECLINE: 'declined', ACCEPTED_ELSEWHERE: 'accepted', DECLINED_ELSEWHERE: 'declined' },
+    accepted: { REOPEN: 'asking', DECLINED_ELSEWHERE: 'declined' },
+    declined: { REOPEN: 'asking', ACCEPTED_ELSEWHERE: 'accepted' }
   };
+  var ELSEWHERE = { accepted: 'ACCEPTED_ELSEWHERE', declined: 'DECLINED_ELSEWHERE' };
   var VIEW = {
     asking:   { banner: true },
     accepted: { banner: false },
@@ -138,11 +139,11 @@
       var to = next(state, event);
       if (!to) return false;
       state = to;
-      if (state === 'accepted' || state === 'declined') writeChoice(win, state);
+      if (event === 'ACCEPT' || event === 'DECLINE') writeChoice(win, state);
       if (state === 'accepted' && collects) installTag(win, doc);
       if (state === 'declined') stopTag(win, doc);
       render();
-      if (state === 'asking') box.querySelector('[data-consent]').focus();
+      if (event === 'REOPEN') box.querySelector('[data-consent]').focus();
       return true;
     }
 
@@ -156,6 +157,12 @@
       if (e.target.closest && e.target.closest('[data-consent-open]')) send('REOPEN');
     });
 
+    if (win.addEventListener) {
+      win.addEventListener('storage', function (e) {
+        if (e.key === STORAGE_KEY && ELSEWHERE[e.newValue]) send(ELSEWHERE[e.newValue]);
+      });
+    }
+
     return { state: function () { return state; }, send: send };
   }
 
@@ -164,6 +171,7 @@
     TAG_SRC: TAG_SRC,
     STORAGE_KEY: STORAGE_KEY,
     ON: ON,
+    ELSEWHERE: ELSEWHERE,
     VIEW: VIEW,
     next: next,
     stateFor: stateFor,

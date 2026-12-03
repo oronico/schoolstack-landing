@@ -6,13 +6,13 @@ const require = createRequire(import.meta.url);
 const consent = require('../../js/consent.js');
 
 const STATES = ['asking', 'accepted', 'declined'];
-const EVENTS = ['ACCEPT', 'DECLINE', 'REOPEN'];
+const EVENTS = ['ACCEPT', 'DECLINE', 'REOPEN', 'ACCEPTED_ELSEWHERE', 'DECLINED_ELSEWHERE'];
 
 test('the cookie choice moves only along its transition table', () => {
   const want = {
-    asking:   { ACCEPT: 'accepted', DECLINE: 'declined', REOPEN: null },
-    accepted: { ACCEPT: null, DECLINE: null, REOPEN: 'asking' },
-    declined: { ACCEPT: null, DECLINE: null, REOPEN: 'asking' },
+    asking:   { ACCEPT: 'accepted', DECLINE: 'declined', REOPEN: null, ACCEPTED_ELSEWHERE: 'accepted', DECLINED_ELSEWHERE: 'declined' },
+    accepted: { ACCEPT: null, DECLINE: null, REOPEN: 'asking', ACCEPTED_ELSEWHERE: null, DECLINED_ELSEWHERE: 'declined' },
+    declined: { ACCEPT: null, DECLINE: null, REOPEN: 'asking', ACCEPTED_ELSEWHERE: 'accepted', DECLINED_ELSEWHERE: null },
   };
   for (const s of STATES) for (const e of EVENTS) assert.equal(consent.next(s, e), want[s][e], `${s} on ${e}`);
   assert.equal(consent.next('nonsense', 'ACCEPT'), null);
@@ -92,4 +92,36 @@ test('stopTag disables the tag and expires every Google Analytics cookie on both
     '_ga_BYCDHVP29R=; Max-Age=0; path=/',
     '_ga_BYCDHVP29R=; Max-Age=0; path=/; domain=.schoolstack.ai',
   ]);
+});
+
+function fakeMountPage(hostname, stored) {
+  const listeners = {};
+  const writes = [];
+  const cookieWrites = [];
+  const win = {
+    location: { hostname },
+    localStorage: { getItem: () => stored, setItem: (k, v) => writes.push([k, v]) },
+    addEventListener: (type, fn) => { listeners[type] = fn; },
+  };
+  const doc = { head: { appendChild: () => {} }, createElement: (tag) => ({ tag }), addEventListener: () => {} };
+  Object.defineProperty(doc, 'cookie', { get: () => '_ga=GA1', set: (v) => cookieWrites.push(v) });
+  return { win, doc, listeners, writes, cookieWrites };
+}
+
+test('a choice made in another tab reaches this one, and a decline there stops the tag here', () => {
+  const page = fakeMountPage('schoolstack.ai', 'accepted');
+  const ctl = consent.mount(page.win, page.doc);
+  assert.equal(typeof page.win.gtag, 'function');
+  page.listeners.storage({ key: 'other', newValue: 'declined' });
+  assert.equal(ctl.state(), 'accepted');
+  page.listeners.storage({ key: 'cookie_consent', newValue: 'declined' });
+  assert.equal(ctl.state(), 'declined');
+  assert.equal(page.win['ga-disable-G-BYCDHVP29R'], true);
+  assert.equal(page.cookieWrites.length, 2);
+  assert.deepEqual(page.writes, []);
+  page.listeners.storage({ key: 'cookie_consent', newValue: 'accepted' });
+  assert.equal(ctl.state(), 'accepted');
+  assert.equal(page.win['ga-disable-G-BYCDHVP29R'], undefined);
+  page.listeners.storage({ key: 'cookie_consent', newValue: null });
+  assert.equal(ctl.state(), 'accepted');
 });
