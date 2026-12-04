@@ -35,6 +35,7 @@
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/consent.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -71,11 +72,12 @@
   <div class="hero-wrap">
   <section class="hero legal-hero">
     <h1>Privacy policy</h1>
-    <p class="legal-updated">Last updated November 2026</p>
+    <p class="legal-updated">Last updated December 2026</p>
     <p>
-      The short version: this site sets no cookies, runs no advertising or tracking scripts, and
-      never sells your details. We collect what you choose to send us, and the basic records any
-      web host keeps.
+      The short version: this site sets no cookies unless you accept analytics cookies, runs no
+      advertising scripts, and never sells your details. We collect what you choose to send us, the
+      basic records any web host keeps, and, only if you accept, Google Analytics reports on how
+      the site is used.
     </p>
   </section>
   </div>
@@ -115,6 +117,23 @@
       links people use, including clicks on the buttons that open Space, Budget, and Access.
     </p>
 
+    <h3 id="cookies">If you accept analytics cookies</h3>
+    <p>
+      On your first visit, a banner asks whether you accept analytics cookies. If you accept, the
+      site loads Google Analytics, a service run by Google. It sets cookies in your browser and
+      sends Google the pages you view, the site that sent you here, your browser and device type,
+      your approximate location, and how long you stay. We use these reports to see which pages
+      help founders.
+    </p>
+    <p>
+      If you decline, or make no choice, the site loads nothing from Google and sets no cookies.
+      Your choice is kept in your browser’s own storage so the banner does not ask again.
+    </p>
+    <p>
+      SchoolStack Budget, at budget.schoolstack.ai, reports to the same Google Analytics account
+      and asks for your choice on its own.
+    </p>
+
     <h3>When you use the durability snapshot</h3>
     <p>
       The numbers you enter stay in your browser. They are not sent to us or stored anywhere.
@@ -128,8 +147,8 @@
 
     <h2>What we do not do</h2>
     <ul>
-      <li>We do not set cookies on this site.</li>
-      <li>We do not run advertising, tracking, or outside analytics scripts.</li>
+      <li>We do not set cookies on this site unless you accept analytics cookies.</li>
+      <li>We do not run advertising scripts, and we load Google Analytics only if you accept.</li>
       <li>We do not sell or rent your information.</li>
     </ul>
 
@@ -144,7 +163,8 @@
     <h2>Who we share it with</h2>
     <p>
       We share information only with the services that help us run SchoolStack, such as our web
-      host and email provider, and only so they can do that work for us. We may also disclose
+      host and email provider, and only so they can do that work for us. If you accept analytics
+      cookies, Google receives the visit details described above. We may also disclose
       information when the law requires it.
     </p>
 
@@ -154,6 +174,11 @@
       <li>You can ask to see, correct, or delete the information you sent us.</li>
     </ul>
     <p>Email <a href="mailto:allison@schoolstack.ai">allison@schoolstack.ai</a> for any of these.</p>
+    <p>
+      You can change your cookie choice at any time. Declining removes the Google Analytics cookies
+      from your browser.
+    </p>
+    <p><button type="button" class="btn-secondary" data-consent-open>Change cookie choice</button></p>
 
     <h2>How long we keep it</h2>
     <p>
@@ -250,5 +275,6 @@
   </footer>
 
   <script src="/js/site.js" defer></script>
+  <script src="/js/consent.js" defer></script>
 </body>
 </html>

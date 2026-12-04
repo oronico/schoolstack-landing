@@ -159,8 +159,14 @@ no product colour; it lives in the logo artwork.
 
 ## 5. Netlify
 
-No outside origins. Any third-party script, font or embed needs the owner
-and a change to the CSP in `_headers`.
+No outside origins but Google Analytics. Any other third-party script, font
+or embed needs the owner and a change to the CSP in `_headers`.
+
+**Google Analytics is opt-in** (owner, 3 December 2026). `js/consent.js`,
+on every page, loads it only after a visitor clicks Accept on the cookie
+banner, and only on `schoolstack.ai`. It reports to Budget's GA4 property,
+`G-BYCDHVP29R`. Decline removes the `_ga` cookies. `verify-consent` drives
+the banner; ADR 0020 has the reasons.
 
 One sign-up form: the early list. Do not add a second sign-up form or a
 third-party form handler without the owner; the list is a company asset.
@@ -253,8 +259,10 @@ skill. The form itself: see the `early-list-form` skill.
     grants her no license or other right in the repository."
   - Never write "incubated at", "a product of", "built by Allison Serafin",
     "designed and built by", or "Product design by".
-- **The privacy policy is a list of facts about the code**: no cookies, no
-  outside scripts, each form's fields listed one by one. Change the site and
+- **The privacy policy is a list of facts about the code**: no cookies and
+  no outside scripts unless the visitor accepts Google Analytics (its
+  `#cookies` section says what it collects), each form's fields listed one
+  by one. Only `js/consent.js` may touch cookies. Change the site and
   `privacy.html` together, and have both legal pages reviewed by counsel
   before material changes ship.
 
@@ -267,7 +275,12 @@ text. When you add a state, add it to the table in the code and give the
 check that covers it a line.
 
 The form's and the calculators' states: see the `early-list-form` and
-`calculators` skills.
+`calculators` skills. The cookie banner's is `#cookie-consent[data-state]`
+in `js/consent.js`: `asking`, then `accepted` or `declined`, and back to
+`asking` from "Change cookie choice" on the privacy page. A choice made in
+another open tab reaches this one through the `storage` event, so a decline
+there stops the tag here. `verify-consent`
+and `tools/lib/consent.test.mjs` cover it.
 
 ## 9. One name for each thing
 

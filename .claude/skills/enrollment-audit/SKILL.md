@@ -8,7 +8,8 @@ description: Use when touching Enrollment Audit (enrollment/index.html, css/enro
 Enrollment Audit, served at `/enrollment/`, is a stand-alone tool with its
 own masthead, stylesheet and small footer. It does not share the site nav
 and footer, but it meets every other rule: the brand faces through
-`--font-display` and `--font-body`, no outside origins, `/go/` routes for
+`--font-display` and `--font-body`, no outside origins but Google Analytics
+after Accept, the cookie banner, `/go/` routes for
 tool links, the planning-only disclaimer, and the content, render and
 accessibility checks (`TOOL_PAGES` in `verify-content`). Its five stage
 colours and answer colours carry meaning, so it keeps its own styles. Its
