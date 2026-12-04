@@ -165,7 +165,7 @@ or embed needs the owner and a change to the CSP in `_headers`.
 **Google Analytics is opt-in** (owner, 3 December 2026). `js/consent.js`,
 on every page, loads it only after a visitor clicks Accept on the cookie
 banner, and only on `schoolstack.ai`. It loads the Tag Manager container
-`GTM-PNCLBJ6B`, which holds schoolstack.ai's own GA4 tag, `G-NG2BR715FQ`
+`GTM-M7FN7F6Q`, which holds schoolstack.ai's own GA4 tag, `G-NG2BR715FQ`
 (owner, 4 December 2026; it shared Budget's `G-BYCDHVP29R` until then).
 Decline sets `ga-disable-G-NG2BR715FQ` and removes the `_ga` cookies. `verify-consent` drives
 the banner; ADR 0020 has the reasons.
