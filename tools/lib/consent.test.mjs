@@ -37,8 +37,8 @@ test('only the production host reports to Google Analytics', () => {
 
 test('the site loads the Tag Manager container, and decline still names the Budget property', () => {
   assert.equal(consent.GA_ID, 'G-BYCDHVP29R');
-  assert.equal(consent.GTM_ID, 'GTM-M7FN7F6Q');
-  assert.equal(consent.TAG_SRC, 'https://www.googletagmanager.com/gtm.js?id=GTM-M7FN7F6Q');
+  assert.equal(consent.GTM_ID, 'GTM-PNCLBJ6B');
+  assert.equal(consent.TAG_SRC, 'https://www.googletagmanager.com/gtm.js?id=GTM-PNCLBJ6B');
 });
 
 test('gaCookieNames finds Google Analytics cookies and nothing else', () => {

@@ -56,10 +56,12 @@ this site set no cookies and its CSP allowed no outside origin.
    `https://*.google-analytics.com` and `https://*.analytics.google.com` for
    images and requests. `cspFaults()` still fails a bare `*`.
 10. The site loads Tag Manager, not GA4 directly (owner, 4 December 2026).
-    `js/consent.js` loads container `GTM-M7FN7F6Q` after Accept and no
-    longer configures `G-BYCDHVP29R` itself; the owner confirmed the
-    container holds that GA4 tag. Configuring it in both places would count
-    every visit twice. Decline still sets `ga-disable-G-BYCDHVP29R`, which
-    the GA4 tag honours however it was loaded. The CSP is unchanged, so a
-    tag added to the container from any vendor but Google is blocked in the
-    browser until `_headers`, `privacy.html` and this ADR say otherwise.
+    `js/consent.js` loads container `GTM-PNCLBJ6B` after Accept and
+    configures no GA4 tag itself; the container holds schoolstack.ai's own
+    GA4 tag, so schoolstack.ai no longer shares Budget's property. Setting
+    the tag in both places would count every visit twice. Decline sets
+    `ga-disable-` with `GA_ID`, which must be the ID of the GA4 tag in the
+    container, because a GA4 tag honours that switch however it was loaded.
+    The CSP is unchanged, so a tag added to the container from any vendor
+    but Google is blocked in the browser until `_headers`, `privacy.html`
+    and this ADR say otherwise.

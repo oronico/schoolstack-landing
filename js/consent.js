@@ -16,7 +16,7 @@
   'use strict';
 
   var GA_ID = 'G-BYCDHVP29R';
-  var GTM_ID = 'GTM-M7FN7F6Q';
+  var GTM_ID = 'GTM-PNCLBJ6B';
   var TAG_SRC = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
   var STORAGE_KEY = 'cookie_consent';
   var COLLECTING_HOST = 'schoolstack.ai';
