@@ -35,9 +35,10 @@ test('only the production host reports to Google Analytics', () => {
   }
 });
 
-test('the Budget property ID is the one the landing site reports to', () => {
+test('the site loads the Tag Manager container, and decline still names the Budget property', () => {
   assert.equal(consent.GA_ID, 'G-BYCDHVP29R');
-  assert.equal(consent.TAG_SRC, 'https://www.googletagmanager.com/gtag/js?id=G-BYCDHVP29R');
+  assert.equal(consent.GTM_ID, 'GTM-M7FN7F6Q');
+  assert.equal(consent.TAG_SRC, 'https://www.googletagmanager.com/gtm.js?id=GTM-M7FN7F6Q');
 });
 
 test('gaCookieNames finds Google Analytics cookies and nothing else', () => {
@@ -61,7 +62,7 @@ function fakePage() {
   return { win, doc, appended };
 }
 
-test('installTag loads gtag.js once and configures the property', () => {
+test('installTag loads the container once and leaves the property to it', () => {
   const { win, doc, appended } = fakePage();
   win['ga-disable-G-BYCDHVP29R'] = true;
   assert.equal(consent.installTag(win, doc), true);
@@ -70,8 +71,7 @@ test('installTag loads gtag.js once and configures the property', () => {
   assert.equal(appended[0].tag, 'script');
   assert.equal(appended[0].src, consent.TAG_SRC);
   assert.equal(appended[0].async, true);
-  assert.deepEqual(win.dataLayer.map((args) => args[0]), ['js', 'config']);
-  assert.equal(win.dataLayer[1][1], 'G-BYCDHVP29R');
+  assert.deepEqual(win.dataLayer.map((args) => args[0]), ['js']);
   assert.equal(consent.installTag(win, doc), false);
   assert.equal(appended.length, 1);
 });

@@ -3,6 +3,12 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-12-04: Google Analytics loads through Tag Manager
+- Owner request: after Accept, the site loads the Tag Manager container
+  `GTM-M7FN7F6Q`, which holds the GA4 tag `G-BYCDHVP29R`, in place of
+  loading that tag directly. Still opt-in, still only on schoolstack.ai.
+- `privacy.html` names Google Tag Manager as well as Google Analytics.
+
 ## 2026-12-03: Google Analytics, opt-in, with a cookie banner
 - Owner request: Google Analytics on every SchoolStack site in one
   property, with a cookie banner and a rewritten privacy policy. The site

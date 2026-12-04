@@ -16,7 +16,8 @@
   'use strict';
 
   var GA_ID = 'G-BYCDHVP29R';
-  var TAG_SRC = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  var GTM_ID = 'GTM-M7FN7F6Q';
+  var TAG_SRC = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
   var STORAGE_KEY = 'cookie_consent';
   var COLLECTING_HOST = 'schoolstack.ai';
 
@@ -71,7 +72,6 @@
     win.dataLayer = win.dataLayer || [];
     win.gtag = function () { win.dataLayer.push(arguments); };
     win.gtag('js', new Date());
-    win.gtag('config', GA_ID);
     var script = doc.createElement('script');
     script.async = true;
     script.src = TAG_SRC;
@@ -168,6 +168,7 @@
 
   return {
     GA_ID: GA_ID,
+    GTM_ID: GTM_ID,
     TAG_SRC: TAG_SRC,
     STORAGE_KEY: STORAGE_KEY,
     ON: ON,

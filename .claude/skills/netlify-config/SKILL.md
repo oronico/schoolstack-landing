@@ -8,7 +8,8 @@ description: Use when editing _headers, _redirects, robots.txt or llms.txt, addi
 ## Headers
 
 `_headers` carries the CSP and cache rules. It allows no outside origin
-but Google Analytics: `*.googletagmanager.com` for the script, and
+but Google Tag Manager and Google Analytics: `*.googletagmanager.com` for
+the scripts, and
 `*.google-analytics.com` and `*.analytics.google.com` for its requests
 (ADR 0020).
 The CSP is applied at the Netlify edge, so neither local development nor

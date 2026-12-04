@@ -55,3 +55,11 @@ this site set no cookies and its CSP allowed no outside origin.
    `https://*.googletagmanager.com` for scripts, images and requests, and
    `https://*.google-analytics.com` and `https://*.analytics.google.com` for
    images and requests. `cspFaults()` still fails a bare `*`.
+10. The site loads Tag Manager, not GA4 directly (owner, 4 December 2026).
+    `js/consent.js` loads container `GTM-M7FN7F6Q` after Accept and no
+    longer configures `G-BYCDHVP29R` itself; the owner confirmed the
+    container holds that GA4 tag. Configuring it in both places would count
+    every visit twice. Decline still sets `ga-disable-G-BYCDHVP29R`, which
+    the GA4 tag honours however it was loaded. The CSP is unchanged, so a
+    tag added to the container from any vendor but Google is blocked in the
+    browser until `_headers`, `privacy.html` and this ADR say otherwise.
