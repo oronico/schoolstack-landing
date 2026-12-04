@@ -36,13 +36,13 @@ test('only the production host reports to Google Analytics', () => {
 });
 
 test('the site loads the Tag Manager container, and decline still names the Budget property', () => {
-  assert.equal(consent.GA_ID, 'G-BYCDHVP29R');
+  assert.equal(consent.GA_ID, 'G-NG2BR715FQ');
   assert.equal(consent.GTM_ID, 'GTM-PNCLBJ6B');
   assert.equal(consent.TAG_SRC, 'https://www.googletagmanager.com/gtm.js?id=GTM-PNCLBJ6B');
 });
 
 test('gaCookieNames finds Google Analytics cookies and nothing else', () => {
-  assert.deepEqual(consent.gaCookieNames('_ga=GA1.1.1; theme=dark; _ga_BYCDHVP29R=GS1; _gat=1; galaxy=1'), ['_ga', '_ga_BYCDHVP29R']);
+  assert.deepEqual(consent.gaCookieNames('_ga=GA1.1.1; theme=dark; _ga_NG2BR715FQ=GS1; _gat=1; galaxy=1'), ['_ga', '_ga_NG2BR715FQ']);
   assert.deepEqual(consent.gaCookieNames(''), []);
   assert.deepEqual(consent.gaCookieNames(undefined), []);
 });
@@ -64,9 +64,9 @@ function fakePage() {
 
 test('installTag loads the container once and leaves the property to it', () => {
   const { win, doc, appended } = fakePage();
-  win['ga-disable-G-BYCDHVP29R'] = true;
+  win['ga-disable-G-NG2BR715FQ'] = true;
   assert.equal(consent.installTag(win, doc), true);
-  assert.equal(win['ga-disable-G-BYCDHVP29R'], undefined);
+  assert.equal(win['ga-disable-G-NG2BR715FQ'], undefined);
   assert.equal(appended.length, 1);
   assert.equal(appended[0].tag, 'script');
   assert.equal(appended[0].src, consent.TAG_SRC);
@@ -81,16 +81,16 @@ test('stopTag disables the tag and expires every Google Analytics cookie on both
   const win = { location: { hostname: 'schoolstack.ai' } };
   const doc = {};
   Object.defineProperty(doc, 'cookie', {
-    get: () => '_ga=GA1; theme=dark; _ga_BYCDHVP29R=GS1',
+    get: () => '_ga=GA1; theme=dark; _ga_NG2BR715FQ=GS1',
     set: (v) => writes.push(v),
   });
-  assert.deepEqual(consent.stopTag(win, doc), ['_ga', '_ga_BYCDHVP29R']);
-  assert.equal(win['ga-disable-G-BYCDHVP29R'], true);
+  assert.deepEqual(consent.stopTag(win, doc), ['_ga', '_ga_NG2BR715FQ']);
+  assert.equal(win['ga-disable-G-NG2BR715FQ'], true);
   assert.deepEqual(writes, [
     '_ga=; Max-Age=0; path=/',
     '_ga=; Max-Age=0; path=/; domain=.schoolstack.ai',
-    '_ga_BYCDHVP29R=; Max-Age=0; path=/',
-    '_ga_BYCDHVP29R=; Max-Age=0; path=/; domain=.schoolstack.ai',
+    '_ga_NG2BR715FQ=; Max-Age=0; path=/',
+    '_ga_NG2BR715FQ=; Max-Age=0; path=/; domain=.schoolstack.ai',
   ]);
 });
 
@@ -116,12 +116,12 @@ test('a choice made in another tab reaches this one, and a decline there stops t
   assert.equal(ctl.state(), 'accepted');
   page.listeners.storage({ key: 'cookie_consent', newValue: 'declined' });
   assert.equal(ctl.state(), 'declined');
-  assert.equal(page.win['ga-disable-G-BYCDHVP29R'], true);
+  assert.equal(page.win['ga-disable-G-NG2BR715FQ'], true);
   assert.equal(page.cookieWrites.length, 2);
   assert.deepEqual(page.writes, []);
   page.listeners.storage({ key: 'cookie_consent', newValue: 'accepted' });
   assert.equal(ctl.state(), 'accepted');
-  assert.equal(page.win['ga-disable-G-BYCDHVP29R'], undefined);
+  assert.equal(page.win['ga-disable-G-NG2BR715FQ'], undefined);
   page.listeners.storage({ key: 'cookie_consent', newValue: null });
   assert.equal(ctl.state(), 'accepted');
 });

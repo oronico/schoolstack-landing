@@ -15,7 +15,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var GA_ID = 'G-BYCDHVP29R';
+  var GA_ID = 'G-NG2BR715FQ';
   var GTM_ID = 'GTM-PNCLBJ6B';
   var TAG_SRC = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
   var STORAGE_KEY = 'cookie_consent';

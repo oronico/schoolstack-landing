@@ -5,8 +5,9 @@ prepared for review; Netlify deploys on merge to `main`.
 
 ## 2026-12-04: Google Analytics loads through Tag Manager
 - Owner request: after Accept, the site loads the Tag Manager container
-  `GTM-PNCLBJ6B`, which holds schoolstack.ai's GA4 tag, in place of
-  loading Budget's tag `G-BYCDHVP29R` directly. Still opt-in, still only on schoolstack.ai.
+  `GTM-PNCLBJ6B`, which holds schoolstack.ai's own GA4 tag,
+  `G-NG2BR715FQ`, in place of loading Budget's tag `G-BYCDHVP29R`
+  directly. schoolstack.ai no longer shares Budget's reports. Still opt-in, still only on schoolstack.ai.
 - `privacy.html` names Google Tag Manager as well as Google Analytics.
 
 ## 2026-12-03: Google Analytics, opt-in, with a cookie banner

@@ -58,10 +58,13 @@ this site set no cookies and its CSP allowed no outside origin.
 10. The site loads Tag Manager, not GA4 directly (owner, 4 December 2026).
     `js/consent.js` loads container `GTM-PNCLBJ6B` after Accept and
     configures no GA4 tag itself; the container holds schoolstack.ai's own
-    GA4 tag, so schoolstack.ai no longer shares Budget's property. Setting
+    GA4 tag, `G-NG2BR715FQ`. This replaces decision 1: schoolstack.ai no
+    longer shares Budget's property, at the owner's request, and decision 4
+    now names `G-NG2BR715FQ`. The shared `_ga` cookie on `.schoolstack.ai`
+    still lets each property see a returning visitor as one person. Setting
     the tag in both places would count every visit twice. Decline sets
-    `ga-disable-` with `GA_ID`, which must be the ID of the GA4 tag in the
-    container, because a GA4 tag honours that switch however it was loaded.
+    `ga-disable-G-NG2BR715FQ`, the ID of the GA4 tag in the container,
+    because a GA4 tag honours that switch however it was loaded.
     The CSP is unchanged, so a tag added to the container from any vendor
     but Google is blocked in the browser until `_headers`, `privacy.html`
     and this ADR say otherwise.
