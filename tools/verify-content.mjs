@@ -189,7 +189,7 @@ console.log(`Shared nav and footer: ${drift.length ? 'DRIFTED' : 'identical'} on
 const privacyHtml = read('privacy.html');
 const formDrift = FORMS.map((f) => ({ ...f, ...privacyFieldDrift(html, privacyHtml, f) }));
 const fields = { unlisted: formDrift.flatMap((f) => f.unlisted), stale: formDrift.flatMap((f) => f.stale) };
-const cookieFiles = ['index.html', ...OTHER_PAGES, '404.html', ...TOOL_PAGES, 'js/site.js', 'js/budget-calculator.js', 'js/enrollment-audit.js', 'js/signup.js', 'js/enrollment-page.js', '_headers']
+const cookieFiles = ['index.html', ...OTHER_PAGES, '404.html', ...TOOL_PAGES, 'js/site.js', 'js/budget-calculator.js', 'js/enrollment-audit.js', 'js/signup.js', 'js/enrollment-page.js', 'js/holiday.js', '_headers']
   .filter((f) => cookieUse(read(f)));
 const unwired = ['index.html', ...OTHER_PAGES, '404.html', ...TOOL_PAGES].flatMap((f) => consentWiring(read(f)).map((m) => ({ f, m })));
 const cookiePolicy = cookieUse(read(COOKIE_FILE)) ? privacyCookieFaults(privacyHtml) : [];

@@ -4,11 +4,13 @@ Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
 ## 2026-12-05: Holiday card
-- Owner request: a digital holiday card at `/holiday`, sent as a link: a
-  snowflake hero, the year in four moments, three favorite things and a
-  thank-you to funders, signed "Stay ready."
-- Its own share image, `og-holiday.png`, which also works in an email or a
-  post. Not in the nav, footer or sitemap, and marked `noindex` (ADR 0021).
+- Owner request: a digital holiday card at `/holiday`, emailed out. Snow
+  falls, the mark's bars stack into a gift, and "Happy holidays" pops in.
+  Then the year, with numbers that count up, three favorite things wrapped
+  as gifts to tap open, and a thank-you to funders, signed "Stay ready."
+- `images/holiday-card.gif`, built by `tools/build-holiday-gif.mjs`, carries
+  the hero into the email. `og-holiday.png` is the link preview.
+- Not in the nav, footer or sitemap, and marked `noindex` (ADR 0021).
 
 ## 2026-12-04: Google Analytics loads through Tag Manager
 - Owner request: after Accept, the site loads the Tag Manager container

@@ -1,0 +1,40 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { serveSite } from './lib/harness.mjs';
+
+const ROOT = resolve(import.meta.dirname, '..');
+const OUT = join(ROOT, 'images', 'holiday-card.gif');
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+
+const work = mkdtempSync(join(tmpdir(), 'holiday-gif-'));
+const site = await serveSite();
+const browser = await chromium.launch();
+const context = await browser.newContext({
+  viewport: { width: 1200, height: 800 },
+  recordVideo: { dir: work, size: { width: 1200, height: 800 } },
+});
+const page = await context.newPage();
+await page.goto(`${site.base}/holiday.html`, { waitUntil: 'domcontentloaded' });
+await page.addStyleTag({ content: 'nav, #cookie-consent, .holiday-cue { display: none !important; } .section.holiday { padding-block: 0 !important; min-height: 800px !important; }' });
+await page.waitForTimeout(7000);
+await context.close();
+await browser.close();
+site.close();
+
+const video = join(work, readdirSync(work).find((f) => f.endsWith('.webm')));
+const filters = 'fps=12,scale=600:-1:flags=lanczos';
+const build = [
+  '-y', '-i', video,
+  '-filter_complex',
+  `[0:v]trim=start=0.35:end=4.6,setpts=PTS-STARTPTS,${filters}[build];` +
+  `[0:v]trim=start=4.6:end=6.9,setpts=PTS-STARTPTS,${filters}[hold];` +
+  '[hold][build]concat=n=2:v=1:a=0,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
+  '-loop', '0', OUT,
+];
+execFileSync('ffmpeg', build, { stdio: 'ignore' });
+rmSync(work, { recursive: true, force: true });
+console.log(`images/holiday-card.gif  ${(statSync(OUT).size / 1024).toFixed(0)} KB`);
