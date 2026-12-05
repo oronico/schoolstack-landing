@@ -12,6 +12,8 @@ https://www.schoolstack.ai/*    https://schoolstack.ai/:splat    301!
 /terms             /terms.html                           200
 /giving            /giving.html                          200
 /ready             /ready.html                           200
+/holiday           /holiday.html                         200
+/holiday/colleagues /holiday-colleagues.html             200
 
 /enrollment        /enrollment/                          301
 

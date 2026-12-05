@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SchoolStack holiday card source</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:    #1E293B;
+    --paper:  #FAF9F7;
+    --accent: #FBBF24;
+  }
+
+  html, body { width: 1200px; height: 630px; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 72px 84px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo { display: block; height: 52px; width: auto; align-self: flex-start; }
+
+  h1 {
+    margin-top: auto;
+    font-family: 'Quicksand', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 92px;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+  }
+  h1 em { font-style: normal; color: var(--accent); display: block; }
+  .flake { position: absolute; top: 72px; right: 84px; width: 120px; height: 120px; color: var(--accent); }
+  body { position: relative; }
+
+  .sub {
+    margin-top: 26px;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+    opacity: 0.92;
+  }
+
+  .foot {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .foot .url { color: var(--accent); }
+</style>
+</head>
+<body>
+  <img class="logo" src="../assets/logos/schoolstack-logo-white.6519c89c.svg" alt="SchoolStack">
+
+  <svg class="flake" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M12 2v20m8-6-4-4 4-4M4 8l4 4-4 4m12-12-4 4-4-4m0 16 4-4 4 4"/></svg>
+
+  <h1>Happy<em>holidays.</em></h1>
+  <p class="sub">Grateful for the school leaders who do whatever it takes.</p>
+
+  <div class="foot">
+    <span>From all of us at SchoolStack</span>
+    <span class="url">schoolstack.ai/holiday</span>
+  </div>
+</body>
+</html>
