@@ -843,6 +843,8 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
 .holiday-rest { color: var(--ink); font-size: var(--step-1); font-weight: 700; margin-top: var(--sp-4); }
 .holiday-hero a:focus-visible { outline-color: var(--accent); }
 
+.holiday-map { margin: var(--sp-6) 0 0; }
+.holiday-map video { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--ink); }
 .holiday-stats { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); margin: var(--sp-6) 0; text-align: center; color: var(--muted); }
 .holiday-stats strong { display: block; font-family: var(--font-display); font-size: var(--step-4); line-height: var(--lh-4); letter-spacing: var(--ls-4); color: var(--ink); margin-bottom: var(--sp-2); font-variant-numeric: tabular-nums; }
 .holiday-moments { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }

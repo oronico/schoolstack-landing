@@ -8,6 +8,9 @@ prepared for review; Netlify deploys on merge to `main`.
   tools band reads "Yours, free" (schools) and
   "Free for schools" (colleagues).
 - Owner request: the "Our favorite things" band is cut from both cards.
+- "Our year" opens on a silent map loop of the year's school visits, cut
+  from the owner's board film. The schools card's note borrows the film's
+  line about wanting answers, not accounting software.
 - Enrollment Audit and the year-end giving guide move up beside the tools,
   under "Also from this year". "Our year" keeps the three numbers and one
   line on the design partner schools.

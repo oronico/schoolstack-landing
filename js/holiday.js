@@ -208,6 +208,15 @@
     seen.observe(year);
   }
 
+  var map = document.querySelector('[data-holiday-map]');
+  if (map && !still.matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) { map.pause(); return; }
+      var playing = map.play();
+      if (playing && playing.catch) playing.catch(function () {});
+    }, { threshold: 0.4 }).observe(map);
+  }
+
   var sign = document.querySelector('.holiday-sign');
   if (sign && 'IntersectionObserver' in window) {
     var cheer = new IntersectionObserver(function (entries) {

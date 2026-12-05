@@ -49,7 +49,12 @@ the same checks.
      (owner: "make SchoolStack bigger").
    - The gift is the mark's artwork, so it carries the mark's blue and
      green in the SVG, as the logo does.
-5. Two numbers in "Our year" are the owner's counts (5 December 2026),
+5. "Our year" opens on a map of the year's school visits: a silent
+   seven-second loop cut from the owner's board film (5 December 2026),
+   cropped to the map alone, so no school photo, child or count from the
+   film is on the page. It plays only while in view, and holds its last
+   frame as a still for `prefers-reduced-motion` and without script.
+   Two numbers under it are the owner's counts (5 December 2026),
    used on the cards only: 130 unique school consultation meetings in
    2026, and 30 small schools visited across the country. The
    numbers count up when the band scrolls into view, and the design
