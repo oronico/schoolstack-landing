@@ -863,7 +863,8 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
 
 .holiday-thanks { text-align: center; }
 .holiday-thanks > p { color: var(--muted); margin-bottom: var(--sp-6); }
-.holiday-thanks .holiday-sign { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); line-height: var(--lh-3); letter-spacing: var(--ls-3); color: var(--ink); margin: var(--sp-8) 0 var(--sp-1); }
+.holiday-thanks .holiday-close { color: var(--ink); font-size: var(--step-1); margin: var(--sp-8) 0 0; }
+.holiday-thanks .holiday-sign { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); line-height: var(--lh-3); letter-spacing: var(--ls-3); color: var(--ink); margin: var(--sp-5) 0 var(--sp-1); }
 .holiday-thanks .holiday-from { margin-bottom: 0; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
