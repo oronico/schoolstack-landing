@@ -3,6 +3,11 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-12-05: Holiday card wording
+- Owner request: the cards no longer call the free tools or the three
+  favorites "gifts". The tools band reads "Yours, free" (schools) and
+  "Free for schools" (colleagues); the favorites band reads "Tap to open".
+
 ## 2026-12-05: Holiday card
 - Owner request: a digital holiday card at `/holiday`, emailed out. Snow
   falls, the mark's bars stack into a gift, and "Happy holidays" pops in.

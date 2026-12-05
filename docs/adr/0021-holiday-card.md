@@ -21,7 +21,7 @@ the same checks.
    line (CLAUDE.md §2, the partner pyramid). Each has its own share image
    and email GIF. Both are reached only from the owner's email: no nav,
    footer, sitemap or `llms.txt` entry, and both carry `noindex`.
-2. Five bands: the ink hero, "Our gift to you" (the three free tools, as
+2. Five bands: the ink hero, "Yours, free" (the three free tools, as
    the home page's tool cards, closing on the 2027 platform line), "Our
    year", "Our favorite things" on ink, and "Thank you" above the ink
    footer. The colleagues card asks them to pass the tools on.
@@ -50,7 +50,9 @@ the same checks.
    numbers count up when the band scrolls into view, and the moment cards
    rise in. The three favorites are the owner's (5 December
    2026): school visits, founders' back-office asks, and governors opting
-   in to the education freedom tax credit, wrapped as gifts to tap open.
+   in to the education freedom tax credit, wrapped to tap open. The page
+   calls nothing a gift (owner, 5 December 2026): the tools were already
+   free and the boxes hold our favorites, so the word oversold both.
 6. With `prefers-reduced-motion: reduce`, nothing moves: the snow is one
    still frame, the numbers stay put, and a gift opens without its
    animation. Without script, the gifts show open and the numbers show in
