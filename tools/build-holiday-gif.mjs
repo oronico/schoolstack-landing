@@ -18,20 +18,24 @@ const context = await browser.newContext({
   recordVideo: { dir: work, size: { width: 1200, height: 800 } },
 });
 const page = await context.newPage();
+const started = Date.now();
 await page.goto(`${site.base}/holiday.html`, { waitUntil: 'domcontentloaded' });
-await page.addStyleTag({ content: 'nav, #cookie-consent, .holiday-cue { display: none !important; } .section.holiday { padding-block: 0 !important; min-height: 800px !important; }' });
+await page.addStyleTag({ content: 'nav, #cookie-consent, .holiday-cue, .env-hint { display: none !important; } .section.holiday { padding-block: 0 !important; min-height: 800px !important; }' });
+await page.waitForTimeout(1200);
+const clickAt = (Date.now() - started) / 1000;
+await page.evaluate(() => document.querySelector('[data-envelope-open]').click());
 await page.waitForTimeout(7000);
 await context.close();
 await browser.close();
 site.close();
 
 const video = join(work, readdirSync(work).find((f) => f.endsWith('.webm')));
-const filters = 'fps=12,scale=600:-1:flags=lanczos';
+const filters = 'fps=10,scale=600:-1:flags=lanczos';
 const build = [
   '-y', '-i', video,
   '-filter_complex',
-  `[0:v]trim=start=0.35:end=4.6,setpts=PTS-STARTPTS,${filters}[build];` +
-  `[0:v]trim=start=4.6:end=6.9,setpts=PTS-STARTPTS,${filters}[hold];` +
+  `[0:v]trim=start=${(clickAt - 0.8).toFixed(2)}:end=${(clickAt + 4.6).toFixed(2)},setpts=PTS-STARTPTS,${filters}[build];` +
+  `[0:v]trim=start=${(clickAt + 4.6).toFixed(2)}:end=${(clickAt + 6.4).toFixed(2)},setpts=PTS-STARTPTS,${filters}[hold];` +
   '[hold][build]concat=n=2:v=1:a=0,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
   '-loop', '0', OUT,
 ];

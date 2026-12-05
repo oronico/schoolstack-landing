@@ -822,6 +822,22 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
 .holiday-lede { font-size: var(--step-1); color: var(--text-on-ink); max-width: 46ch; margin: 0 auto var(--sp-6); }
 .holiday-cue { display: inline-flex; flex-direction: column; align-items: center; gap: var(--sp-1); min-height: 44px; font-weight: 700; font-size: var(--step--1); color: var(--link-on-ink); text-decoration: none; }
 .holiday-cue:hover { color: var(--paper); }
+
+.envelope-stage { position: absolute; inset: 0; z-index: 1; display: none; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-6); padding: var(--sp-8) var(--gutter) var(--sp-6); perspective: 1200px; }
+.holiday-hero[data-state="sealed"] .envelope-stage, .holiday-hero[data-state="opening"] .envelope-stage { display: flex; }
+.holiday-hero[data-state="sealed"] .section.holiday, .holiday-hero[data-state="opening"] .section.holiday { visibility: hidden; }
+.envelope { position: relative; width: min(28rem, 82vw); aspect-ratio: 3 / 2; transform-style: preserve-3d; }
+.env-back, .env-card, .env-pocket, .env-flap { position: absolute; }
+.env-back { inset: 0; background: var(--accent); border-radius: var(--r-sm); }
+.env-card { left: 6%; right: 6%; top: 6%; height: 88%; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: var(--sp-5); background: var(--ink); border-radius: var(--r-sm); color: var(--paper); font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); line-height: var(--lh-3); letter-spacing: var(--ls-3); }
+.env-card span + span { color: var(--accent); }
+.env-pocket { inset: 0; z-index: 2; background: var(--paper); border-radius: var(--r-sm); clip-path: polygon(0 0, 50% 64%, 100% 0, 100% 100%, 0 100%); }
+.env-flap { left: 0; right: 0; top: 0; height: 68%; z-index: 3; background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; }
+.env-seal { position: absolute; left: 50%; top: 62%; z-index: 4; width: var(--sp-8); height: var(--sp-8); transform: translate(-50%, -50%); display: grid; place-items: center; border: 2px solid var(--paper); border-radius: 50%; background: var(--ink); color: var(--paper); cursor: pointer; }
+.env-seal img { display: block; width: var(--sp-7); height: auto; }
+.env-seal:focus-visible { outline-color: var(--accent); }
+.env-hint { font-weight: 700; font-size: var(--step--1); color: var(--link-on-ink); }
+.holiday-rest { color: var(--ink); font-size: var(--step-1); font-weight: 700; margin-top: var(--sp-4); }
 .holiday-hero a:focus-visible { outline-color: var(--accent); }
 
 .holiday-stats { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); margin: var(--sp-6) 0; text-align: center; color: var(--muted); }
@@ -866,24 +882,32 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
 .holiday-thanks .holiday-close { color: var(--ink); font-size: var(--step-1); margin: var(--sp-8) 0 0; }
 .holiday-thanks .holiday-sign { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); line-height: var(--lh-3); letter-spacing: var(--ls-3); color: var(--ink); margin: var(--sp-5) 0 var(--sp-1); }
 .holiday-thanks .holiday-from { margin-bottom: 0; }
+.holiday-thanks .holiday-rest { margin: var(--sp-5) 0 0; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .gift-bar { animation: gift-drop 700ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-  .gift-bar-3 { animation-delay: 150ms; }
-  .gift-bar-2 { animation-delay: 450ms; }
-  .gift-bar-1 { animation-delay: 750ms; }
-  .gift-bow { animation: gift-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 1150ms both, gift-wiggle 2.4s ease-in-out 3s infinite; transform-origin: 50% 85%; }
-  .holiday-kicker { animation: rise 600ms ease-out 1500ms both; }
-  .holiday-word { animation: word-pop 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 1700ms both; }
-  .holiday-word + .holiday-word { animation-delay: 1950ms; }
-  .holiday-lede { animation: rise 700ms ease-out 2400ms both; }
-  .holiday-cue { animation: rise 600ms ease-out 2800ms both; }
-  .holiday-cue svg { animation: nudge 1.6s ease-in-out 3.4s infinite; }
+  .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .gift-bar { animation: gift-drop 700ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .gift-bar-3 { animation-delay: 0ms; }
+  .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .gift-bar-2 { animation-delay: 200ms; }
+  .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .gift-bar-1 { animation-delay: 400ms; }
+  .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .gift-bow { animation: gift-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 650ms both, gift-wiggle 2.4s ease-in-out 2.5s infinite; transform-origin: 50% 85%; }
+  .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .holiday-kicker { animation: rise 600ms ease-out 850ms both; }
+  .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .holiday-word { animation: word-pop 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 950ms both; }
+  .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .holiday-word + .holiday-word { animation-delay: 1150ms; }
+  .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .holiday-lede { animation: rise 700ms ease-out 1600ms both; }
+  .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .holiday-cue { animation: rise 600ms ease-out 2000ms both; }
+  .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .holiday-cue svg { animation: nudge 1.6s ease-in-out 2.6s infinite; }
   #year[data-state] .holiday-moments > li { transition: opacity 500ms ease-out, transform 500ms cubic-bezier(0.16, 1, 0.3, 1); }
   #year[data-state] .holiday-moments > li:nth-child(2) { transition-delay: 100ms; }
   #year[data-state] .holiday-moments > li:nth-child(3) { transition-delay: 200ms; }
   #year[data-state] .holiday-moments > li:nth-child(4) { transition-delay: 300ms; }
   #year[data-state="waiting"] .holiday-moments > li { opacity: 0; transform: translateY(var(--sp-5)); }
+  .holiday-hero[data-state="sealed"] .envelope { animation: rise 700ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .holiday-hero[data-state="sealed"] .env-seal { animation: seal-pulse 1.8s ease-in-out 900ms infinite; }
+  .holiday-hero[data-state="opening"] .env-seal { animation: fade-out 200ms ease-out forwards; }
+  .holiday-hero[data-state="opening"] .env-hint { animation: fade-out 200ms ease-out forwards; }
+  .holiday-hero[data-state="opening"] .env-flap { animation: flap-open 500ms ease-in 100ms forwards; }
+  .holiday-hero[data-state="opening"] .env-card { animation: card-out 650ms cubic-bezier(0.34, 1.3, 0.64, 1) 550ms forwards; }
+  .holiday-hero[data-state="opening"] .envelope { animation: envelope-away 450ms ease-in 1200ms forwards; }
   .fav-wrap { transition: transform 200ms ease-out; }
   .fav-wrap:hover { transform: rotate(-2deg) scale(1.03); }
   .fav[data-state="wrapped"] .fav-wrap { animation: gift-wiggle 2.4s ease-in-out infinite; }
@@ -899,6 +923,11 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
 @keyframes rise { from { opacity: 0; transform: translateY(var(--sp-4)); } to { opacity: 1; transform: translateY(0); } }
 @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(var(--sp-2)); } }
 @keyframes unwrap { to { opacity: 0; transform: scale(1.3) rotate(12deg); } }
+@keyframes seal-pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.12); } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes flap-open { 0% { transform: rotateX(0); z-index: 3; } 50% { z-index: 0; } 100% { transform: rotateX(180deg); z-index: 0; } }
+@keyframes card-out { to { transform: translateY(-48%); } }
+@keyframes envelope-away { to { opacity: 0; transform: scale(1.6); } }
 
 .legal-hero h1 { margin-bottom: var(--sp-2); }
 .legal-hero .legal-updated { font-size: var(--step--1); font-weight: 700; color: var(--muted); margin-bottom: var(--sp-4); }

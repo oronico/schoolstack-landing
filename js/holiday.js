@@ -2,6 +2,25 @@
   'use strict';
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  var hero = document.getElementById('holiday-hero');
+  var seal = document.querySelector('[data-envelope-open]');
+  if (hero && seal && !still.matches) {
+    var heading = document.getElementById('holiday-heading');
+    var auto = 0;
+    var open = function () {
+      if (hero.getAttribute('data-state') !== 'sealed') return;
+      window.clearTimeout(auto);
+      hero.setAttribute('data-state', 'opening');
+      window.setTimeout(function () {
+        hero.setAttribute('data-state', 'open');
+        if (heading && document.activeElement === seal) heading.focus();
+      }, 1600);
+    };
+    hero.setAttribute('data-state', 'sealed');
+    seal.addEventListener('click', open);
+    auto = window.setTimeout(open, 6000);
+  }
+
   var canvas = document.querySelector('[data-snow]');
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext('2d');

@@ -69,8 +69,18 @@
 
   <main id="main">
 
-  <div class="holiday-hero">
+  <div class="holiday-hero" id="holiday-hero">
     <canvas class="snow" data-snow aria-hidden="true"></canvas>
+    <div class="envelope-stage">
+      <div class="envelope">
+        <div class="env-back" aria-hidden="true"></div>
+        <div class="env-card" aria-hidden="true"><span>Happy</span><span>holidays</span></div>
+        <div class="env-pocket" aria-hidden="true"></div>
+        <div class="env-flap" aria-hidden="true"></div>
+        <button type="button" class="env-seal" data-envelope-open><img src="/favicon.svg?v=7555ef49" alt="" width="48" height="48"><span class="sr-only">Open your card</span></button>
+      </div>
+      <p class="env-hint">Tap the seal to open</p>
+    </div>
     <section class="section holiday" aria-labelledby="holiday-heading">
       <div class="gift" aria-hidden="true">
         <img class="gift-bow" src="/assets/holiday/gift-bow.2426464b.svg" alt="" width="40" height="30">
@@ -79,7 +89,7 @@
         <img class="gift-bar gift-bar-3" src="/assets/holiday/gift-bar-yellow.86ee628f.svg" alt="" width="100" height="22">
       </div>
       <div class="label holiday-kicker">From all of us at SchoolStack</div>
-      <h1 id="holiday-heading"><span class="holiday-word">Happy</span> <span class="holiday-word">holidays</span></h1>
+      <h1 id="holiday-heading" tabindex="-1"><span class="holiday-word">Happy</span> <span class="holiday-word">holidays</span></h1>
       <p class="holiday-lede">We are grateful for the courageous school leaders who do whatever it takes to create a joy-filled, high-quality learning space for students.</p>
       <a class="holiday-cue" href="#year">Our year <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     </section>
@@ -136,6 +146,7 @@
       </a>
     </div>
     <p class="holiday-close">We can&rsquo;t wait to release our platform in the new year to help you know your numbers, so you can spend more time doing what you love.</p>
+    <p class="holiday-rest">Rest, recharge and let&rsquo;s have a great 2027.</p>
     <p class="holiday-sign">Stay ready.</p>
     <p class="holiday-from">The SchoolStack team</p>
   </section>

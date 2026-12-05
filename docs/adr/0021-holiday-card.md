@@ -16,7 +16,11 @@ same checks.
    `llms.txt` entry, and it carries `noindex`.
 2. Four bands, ink and paper in turn: the hero, "Our year", "Our favorite
    things" and "Thank you" above the ink footer.
-3. The hero moves (owner, 5 December 2026: "no movement, no pizzazz").
+3. The card arrives in an envelope (owner, 5 December 2026): a paper
+   envelope with an accent flap, sealed with the mark. A tap on the seal,
+   or six seconds, opens it: the flap folds back, the card slides out and
+   the envelope zooms away. Then the hero moves (owner: "no movement, no
+   pizzazz").
    Snow falls on a canvas drawn by `js/holiday.js`. The mark's three bars
    drop in and stack into a gift, a bow pops on top, then "Happy holidays"
    pops in word by word. The snow stops when the hero is off screen or
@@ -35,6 +39,9 @@ same checks.
    animation. Without script, the gifts show open and the numbers show in
    full.
 7. State lives in one attribute per part (CLAUDE.md §8):
+   - `#holiday-hero[data-state]`: no attribute in the markup; script sets
+     `sealed`, the seal or the timer sets `opening`, then `open`. The hero
+     animations run only once it is not `sealed` or `opening`.
    - `#year[data-state]`: `shown`, or `waiting` until it scrolls into view.
    - `.fav[data-state]`: `open` in the markup; script sets `wrapped`, and a
      tap goes `opening`, then `open`.
@@ -42,6 +49,7 @@ same checks.
    hero with Playwright and turns it into `images/holiday-card.gif`
    (600x400, under 1.5 MB) with ffmpeg. The GIF opens on the finished
    card, because Outlook on the desktop shows only the first frame, then
-   replays the build and loops. The email links the GIF to `/holiday`.
+   replays the envelope opening and the build, and loops. It leaves out
+   "Tap the seal to open", which a GIF cannot honor. The email links the GIF to `/holiday`.
 9. The page has its own link-preview card, `og-holiday.png`, built by
    `build-images` from `tools/og-holiday.html` (ADR 0015).
