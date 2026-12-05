@@ -50,7 +50,9 @@ the same checks.
      (owner: "make SchoolStack bigger").
    - The gift is the mark's artwork, so it carries the mark's blue and
      green in the SVG, as the logo does.
-5. Every line in "Our year" restates something the site already says. The
+5. Every line in "Our year" restates something the site already says,
+   but one: "30 small schools we visited this year" is the owner's count
+   (5 December 2026), used on the cards only. The
    numbers count up when the band scrolls into view, and the design
    partner line rises in. The three favorites are the owner's (5 December
    2026): school visits, founders' back-office asks, and governors opting
