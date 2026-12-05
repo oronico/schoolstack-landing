@@ -21,10 +21,9 @@ the same checks.
    line (CLAUDE.md §2, the partner pyramid). Each has its own share image
    and email GIF. Both are reached only from the owner's email: no nav,
    footer, sitemap or `llms.txt` entry, and both carry `noindex`.
-2. Five bands: the ink hero, "Yours, free" (the three free tools, as
+2. Four bands: the ink hero, "Yours, free" (the three free tools, as
    the home page's tool cards, closing on the 2027 platform line), "Our
-   year", "Our favorite things" on ink, and "Thank you" above the ink
-   footer. The colleagues card asks them to pass the tools on.
+   year" and "Thank you" above the ink footer. The colleagues card asks them to pass the tools on.
    Under the tool cards, "Also from this year" links Enrollment Audit and
    the year-end giving guide (owner, 5 December 2026). The word "free"
    stays with the three tools: CLAUDE.md section 7 keeps it off
@@ -35,7 +34,7 @@ the same checks.
    the envelope zooms away. Then the hero moves (owner: "no movement, no
    pizzazz").
    Confetti in the mark's three colours, shaped like its bars, bursts from
-   the envelope, from each gift as it opens and from the sign-off, on a
+   the envelope and from the sign-off, on a
    fixed canvas under the nav. A few snowflakes are tiny marks (owner:
    "make it SchoolStack fun").
    Snow falls on a canvas drawn by `js/holiday.js`. The mark's three bars
@@ -54,22 +53,17 @@ the same checks.
    used on the cards only: 130 unique school consultation meetings in
    2026, and 30 small schools visited across the country. The
    numbers count up when the band scrolls into view, and the design
-   partner line rises in. The three favorites are the owner's (5 December
-   2026): school visits, founders' back-office asks, and governors opting
-   in to the education freedom tax credit, wrapped to tap open. The page
-   calls nothing a gift (owner, 5 December 2026): the tools were already
-   free and the boxes hold our favorites, so the word oversold both.
+   partner line rises in. The page calls nothing a gift (owner, 5 December
+   2026): the tools were already free, so the word oversold them. The
+   owner cut the "Our favorite things" band the same day.
 6. With `prefers-reduced-motion: reduce`, nothing moves: the snow is one
-   still frame, the numbers stay put, and a gift opens without its
-   animation. Without script, the gifts show open and the numbers show in
-   full.
+   still frame and the numbers stay put. Without script, the numbers show
+   in full.
 7. State lives in one attribute per part (CLAUDE.md §8):
    - `#holiday-hero[data-state]`: no attribute in the markup; script sets
      `sealed`, the seal or the timer sets `opening`, then `open`. The hero
      animations run only once it is not `sealed` or `opening`.
    - `#year[data-state]`: `shown`, or `waiting` until it scrolls into view.
-   - `.fav[data-state]`: `open` in the markup; script sets `wrapped`, and a
-     tap goes `opening`, then `open`.
 8. Email cannot run the page, so `tools/build-holiday-gif.mjs` records the
    hero with Playwright and turns it into `images/holiday-card.gif`
    (600x400, under 2 MB, one per card: `holiday-card.gif` and

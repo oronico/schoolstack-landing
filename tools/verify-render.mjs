@@ -53,8 +53,8 @@ const PAGES = {
   '/terms': { minImages: 2, h1: 1, minTextChars: 2000, ids: ['nav-menu'] },
   '/giving': { minImages: 2, h1: 1, minTextChars: 2000, ids: ['plan', 'gifts', 'amounts', 'list', 'write', 'send', 'thanks', 'prompt-list', 'prompt-emails', 'nav-menu'] },
   '/ready': { minImages: 2, h1: 1, minTextChars: 1500, ids: ['checklist', 'ready-qbo', 'ready-budget', 'nav-menu'] },
-  '/holiday': { minImages: 4, h1: 1, minTextChars: 800, ids: ['main', 'holiday-heading', 'year', 'favorites', 'thanks', 'nav-menu'] },
-  '/holiday-colleagues': { minImages: 4, h1: 1, minTextChars: 800, ids: ['main', 'holiday-heading', 'year', 'favorites', 'thanks', 'nav-menu'] },
+  '/holiday': { minImages: 4, h1: 1, minTextChars: 800, ids: ['main', 'holiday-heading', 'year', 'thanks', 'nav-menu'] },
+  '/holiday-colleagues': { minImages: 4, h1: 1, minTextChars: 800, ids: ['main', 'holiday-heading', 'year', 'thanks', 'nav-menu'] },
   '/enrollment/': { minImages: 1, h1: 1, minTextChars: 4000, ids: ['main', 'audit', 'forces', 'phases', 'cal'] },
 };
 
