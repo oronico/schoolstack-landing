@@ -10,8 +10,9 @@ prepared for review; Netlify deploys on merge to `main`.
 - Enrollment Audit and the year-end giving guide move up beside the tools,
   under "Also from this year". "Our year" keeps the three numbers and one
   line on the design partner schools.
-- "Our year" counts 30 small school visits (the owner's number) in place
-  of the three free tools, which the band above already shows.
+- "Our year" opens with two of the owner's numbers: 130 unique school
+  consultation meetings in 2026, and 30 small schools visited across the
+  country.
 
 ## 2026-12-05: Holiday card
 - Owner request: a digital holiday card at `/holiday`, emailed out. Snow
