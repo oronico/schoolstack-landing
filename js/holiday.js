@@ -209,12 +209,18 @@
   }
 
   var map = document.querySelector('[data-holiday-map]');
-  if (map && !still.matches && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) { map.pause(); return; }
+  if (map && 'IntersectionObserver' in window) {
+    var mapInView = false;
+    var runMap = function () {
+      if (!mapInView || still.matches) { map.pause(); return; }
       var playing = map.play();
       if (playing && playing.catch) playing.catch(function () {});
+    };
+    new IntersectionObserver(function (entries) {
+      mapInView = entries[0].isIntersecting;
+      runMap();
     }, { threshold: 0.4 }).observe(map);
+    if (still.addEventListener) still.addEventListener('change', runMap);
   }
 
   var sign = document.querySelector('.holiday-sign');
