@@ -705,7 +705,7 @@ section[id], [id].section, .anchor-alias { scroll-margin-top: var(--sp-8); }
 .backing p a { color: var(--ink); font-weight: 700; }
 .backers { display: flex; justify-content: center; align-items: flex-start; gap: var(--sp-8); flex-wrap: wrap; margin-top: var(--sp-6); }
 .backer-group { display: flex; flex-direction: column; align-items: center; }
-.backing .backer-label { font-size: var(--step--1); font-weight: 700; margin: 0 0 var(--sp-4); }
+.backing .backer-label, .holiday-thanks .backer-label { font-size: var(--step--1); font-weight: 700; margin: 0 0 var(--sp-4); }
 .partner-row { display: flex; justify-content: center; align-items: flex-start; gap: var(--sp-7); flex-wrap: wrap; }
 .partner { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); text-decoration: none; max-width: 240px; }
 .partner-mark { height: 76px; display: flex; align-items: center; justify-content: center; }
@@ -884,12 +884,12 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
 
 .holiday-thanks { text-align: center; }
 .holiday-thanks > p { color: var(--muted); margin-bottom: var(--sp-4); }
-.holiday-thanks .partner-row { margin-top: var(--sp-6); }
 .holiday-thanks .holiday-close { color: var(--ink); font-size: var(--step-1); margin: var(--sp-8) 0 0; }
 .holiday-thanks .holiday-sign { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); line-height: var(--lh-3); letter-spacing: var(--ls-3); color: var(--ink); margin: var(--sp-5) 0 var(--sp-1); }
 .holiday-thanks .holiday-from { margin-bottom: 0; }
 .holiday-thanks .holiday-rest { color: var(--ink); margin: var(--sp-5) 0 0; }
-.holiday-thanks .partner-row + .holiday-rest { margin-top: var(--sp-8); }
+.holiday-thanks .holiday-incubator { color: var(--ink); margin: var(--sp-7) auto 0; }
+.holiday-thanks .holiday-incubator + .holiday-rest { margin-top: var(--sp-8); }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .gift-bar { animation: gift-drop 700ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
