@@ -806,13 +806,34 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
 .about-contact { text-align: center; }
 .about-contact .section-desc { margin-bottom: var(--sp-5); }
 
-.section.holiday { padding-top: var(--sp-9); }
-.holiday-card { border-color: var(--accent); text-align: center; }
-.holiday-icon { display: block; margin: var(--sp-6) auto var(--sp-5); }
-.holiday-card h1 { font-size: var(--step-4); line-height: var(--lh-4); letter-spacing: var(--ls-4); margin-bottom: var(--sp-5); }
-.holiday-card p { font-size: var(--step-1); margin: 0 auto var(--sp-4); text-wrap: balance; }
-.holiday-card .holiday-sign { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: var(--lh-2); letter-spacing: var(--ls-2); margin: var(--sp-6) auto var(--sp-1); }
-.holiday-card .holiday-from { font-size: var(--step-0); color: var(--muted); margin-bottom: var(--sp-6); }
+.holiday-hero { background: var(--ink); color: var(--paper); }
+.section.holiday { position: relative; overflow: hidden; text-align: center; padding-block: calc(var(--sp-9) + var(--sp-8)) var(--sp-9); }
+.holiday .label { color: var(--accent); }
+.holiday h1 { color: var(--paper); font-size: var(--step-4); line-height: var(--lh-4); letter-spacing: var(--ls-4); margin-bottom: var(--sp-5); }
+.holiday h1 em { font-style: normal; color: var(--accent); }
+.holiday-lede { font-size: var(--step-1); color: var(--text-on-ink); max-width: 46ch; margin: 0 auto; }
+.flake { position: absolute; color: var(--accent); }
+.flake-2, .flake-4, .flake-6 { color: var(--paper); }
+.flake-1 { top: calc(var(--sp-9) + var(--sp-5)); left: var(--sp-6); }
+.flake-2 { top: calc(var(--sp-9) + var(--sp-3)); left: 24%; }
+.flake-3 { bottom: var(--sp-6); left: 12%; }
+.flake-4 { top: calc(var(--sp-9) + var(--sp-4)); right: 20%; }
+.flake-5 { top: calc(var(--sp-9) + var(--sp-7)); right: var(--sp-6); }
+.flake-6 { bottom: var(--sp-7); right: 10%; }
+.holiday-stats { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); margin: var(--sp-6) 0; text-align: center; color: var(--muted); }
+.holiday-stats strong { display: block; font-family: var(--font-display); font-size: var(--step-4); line-height: var(--lh-4); letter-spacing: var(--ls-4); color: var(--ink); margin-bottom: var(--sp-2); }
+.holiday-moments, .holiday-favorites { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.holiday-moments strong, .holiday-favorites strong { display: block; font-family: var(--font-display); font-size: var(--step-1); line-height: var(--lh-1); letter-spacing: var(--ls-1); margin-bottom: var(--sp-2); }
+.holiday-moments a { display: inline-block; font-weight: 700; margin-top: var(--sp-2); }
+.holiday-band { background: var(--ink); }
+.holiday-band .label { color: var(--accent); }
+.holiday-band h2 { color: var(--paper); }
+.holiday-favorites { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--sp-6); }
+.holiday-favorites .label { display: block; color: var(--muted); }
+.holiday-thanks { text-align: center; }
+.holiday-thanks > p { color: var(--muted); margin-bottom: var(--sp-6); }
+.holiday-thanks .holiday-sign { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); line-height: var(--lh-3); letter-spacing: var(--ls-3); color: var(--ink); margin: var(--sp-8) 0 var(--sp-1); }
+.holiday-thanks .holiday-from { margin-bottom: 0; }
 
 .legal-hero h1 { margin-bottom: var(--sp-2); }
 .legal-hero .legal-updated { font-size: var(--step--1); font-weight: 700; color: var(--muted); margin-bottom: var(--sp-4); }
@@ -955,6 +976,11 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
   :root { --gutter: var(--sp-4); }
   .hero { padding: var(--sp-9) var(--gutter) var(--sp-7); }
   .section { padding: var(--sp-7) var(--gutter); }
+  .holiday-stats, .holiday-moments, .holiday-favorites { grid-template-columns: 1fr; }
+  .flake-1, .flake-2, .flake-4, .flake-5 { display: none; }
+  .section.holiday { padding-block: var(--sp-9) calc(var(--sp-9) + var(--sp-5)); }
+  .flake-3 { bottom: var(--sp-5); left: var(--gutter); }
+  .flake-6 { bottom: var(--sp-5); right: var(--gutter); }
   .signup { padding: var(--sp-7) var(--gutter); }
   .platform-jobs { grid-template-columns: 1fr; }
   .enroll-band { grid-template-columns: 1fr; gap: var(--sp-6); padding-block: var(--sp-7); }
