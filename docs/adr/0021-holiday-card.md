@@ -69,5 +69,10 @@ the same checks.
    card, because Outlook on the desktop shows only the first frame, then
    replays the envelope opening and the build, and loops. It leaves out
    "Tap the seal to open", which a GIF cannot honor. The email links the GIF to `/holiday`.
+   The tool runs by hand, not in CI, and needs Playwright and ffmpeg.
+   Neither is a dependency, since adding one needs the owner (CLAUDE.md
+   section 3). To run it, install both without saving:
+   `npm i --no-save playwright@1.49.1 && npx playwright install chromium`,
+   then `node tools/build-holiday-gif.mjs`.
 9. The page has its own link-preview card, `og-holiday.png`, built by
    `build-images` from `tools/og-holiday.html` (ADR 0015).
