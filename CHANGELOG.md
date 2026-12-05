@@ -3,6 +3,12 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-12-05: Holiday card
+- Owner request: a digital holiday card at `/holiday`, sent as a link. It
+  thanks founders for the year and signs off "Stay ready."
+- Its own share image, `og-holiday.png`, which also works in an email or a
+  post. Not in the nav, footer or sitemap, and marked `noindex` (ADR 0021).
+
 ## 2026-12-04: Google Analytics loads through Tag Manager
 - Owner request: after Accept, the site loads the Tag Manager container
   `GTM-M7FN7F6Q`, which holds schoolstack.ai's own GA4 tag,

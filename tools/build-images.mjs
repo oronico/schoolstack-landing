@@ -115,6 +115,10 @@ await shoot(join(ROOT, 'tools', 'og-giving.html'), join(ROOT, 'og-giving.png'), 
   ['Quicksand', 'Inter']);
 built.push('og-giving.png');
 
+await shoot(join(ROOT, 'tools', 'og-holiday.html'), join(ROOT, 'og-holiday.png'), 1200, 630,
+  ['Quicksand', 'Inter']);
+built.push('og-holiday.png');
+
 await browser.close();
 rmSync(work, { recursive: true, force: true });
 

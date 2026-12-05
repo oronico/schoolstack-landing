@@ -147,7 +147,7 @@ const AUDIT = `(async () => {
   });
 })()`;
 
-for (const path of ['/', '/about', '/privacy', '/terms', '/giving', '/ready', '/enrollment/'])
+for (const path of ['/', '/about', '/privacy', '/terms', '/giving', '/ready', '/holiday', '/enrollment/'])
 for (const width of VIEWPORTS) {
   await browser.send('Emulation.setDeviceMetricsOverride',
     { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });

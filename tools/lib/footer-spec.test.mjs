@@ -16,7 +16,7 @@ const footerOf = (f) => {
   const from = page.lastIndexOf('<footer');
   return page.slice(from, page.indexOf('</footer>', from));
 };
-const PAGES = ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', '404.html'];
+const PAGES = ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'holiday.html', '404.html'];
 
 test('the footer columns come in the suite order', () => {
   for (const f of PAGES) {
