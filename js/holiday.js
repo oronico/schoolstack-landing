@@ -208,27 +208,20 @@
     seen.observe(year);
   }
 
-  var favs = Array.prototype.slice.call(document.querySelectorAll('.fav'));
-  favs.forEach(function (fav) {
-    var button = fav.querySelector('[data-fav-open]');
-    var body = fav.querySelector('.fav-body');
-    if (!button || !body) return;
-    fav.setAttribute('data-state', 'wrapped');
-    button.setAttribute('aria-expanded', 'false');
-    button.addEventListener('click', function () {
-      if (fav.getAttribute('data-state') !== 'wrapped') return;
-      button.setAttribute('aria-expanded', 'true');
-      if (still.matches) {
-        fav.setAttribute('data-state', 'open');
-        body.focus();
-        return;
-      }
-      fav.setAttribute('data-state', 'opening');
-      burstFrom(fav, 60);
-      body.focus();
-      window.setTimeout(function () { fav.setAttribute('data-state', 'open'); }, 650);
-    });
-  });
+  var map = document.querySelector('[data-holiday-map]');
+  if (map && 'IntersectionObserver' in window) {
+    var mapInView = false;
+    var runMap = function () {
+      if (!mapInView || still.matches) { map.pause(); return; }
+      var playing = map.play();
+      if (playing && playing.catch) playing.catch(function () {});
+    };
+    new IntersectionObserver(function (entries) {
+      mapInView = entries[0].isIntersecting;
+      runMap();
+    }, { threshold: 0.4 }).observe(map);
+    if (still.addEventListener) still.addEventListener('change', runMap);
+  }
 
   var sign = document.querySelector('.holiday-sign');
   if (sign && 'IntersectionObserver' in window) {

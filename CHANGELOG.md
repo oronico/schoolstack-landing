@@ -3,6 +3,21 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-12-05: Holiday card wording
+- Owner request: the cards no longer call the free tools "gifts". The
+  tools band reads "Yours, free" (schools) and
+  "Free for schools" (colleagues).
+- Owner request: the "Our favorite things" band is cut from both cards.
+- "Our year" opens on a silent map loop of the year's school visits, cut
+  from the owner's board film. The schools card's note borrows the film's
+  line about wanting answers, not accounting software.
+- Enrollment Audit and the year-end giving guide move up beside the tools,
+  under "Also from this year". "Our year" keeps the three numbers and one
+  line on the design partner schools.
+- "Our year" opens with two of the owner's numbers: 130 unique school
+  consultation meetings in 2026, and 30 small schools visited across the
+  country.
+
 ## 2026-12-05: Holiday card
 - Owner request: a digital holiday card at `/holiday`, emailed out. Snow
   falls, the mark's bars stack into a gift, and "Happy holidays" pops in.
