@@ -21,6 +21,10 @@ same checks.
    or six seconds, opens it: the flap folds back, the card slides out and
    the envelope zooms away. Then the hero moves (owner: "no movement, no
    pizzazz").
+   Confetti in the mark's three colours, shaped like its bars, bursts from
+   the envelope, from each gift as it opens and from the sign-off, on a
+   fixed canvas under the nav. A few snowflakes are tiny marks (owner:
+   "make it SchoolStack fun").
    Snow falls on a canvas drawn by `js/holiday.js`. The mark's three bars
    drop in and stack into a gift, a bow pops on top, then "Happy holidays"
    pops in word by word. The snow stops when the hero is off screen or
