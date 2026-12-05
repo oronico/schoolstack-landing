@@ -27,7 +27,8 @@ the same checks.
    Under the tool cards, "Also from this year" links Enrollment Audit and
    the year-end giving guide (owner, 5 December 2026). The word "free"
    stays with the three tools: CLAUDE.md section 7 keeps it off
-   Enrollment Audit.
+   Enrollment Audit. Each of the two carries a 32px line icon (owner, 5
+   December 2026): a checked clipboard and a heart.
 3. The card arrives in an envelope (owner, 5 December 2026): a paper
    envelope with an accent flap, sealed with the mark. A tap on the seal,
    or six seconds, opens it: the flap folds back, the card slides out and
