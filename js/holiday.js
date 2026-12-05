@@ -7,6 +7,7 @@
     var ctx = canvas.getContext('2d');
     var flakes = [];
     var running = false;
+    var frame = 0;
     var visible = true;
     var w = 0;
     var h = 0;
@@ -55,13 +56,13 @@
         if (f.x < -4) f.x = w + 4;
       }
       draw();
-      window.requestAnimationFrame(step);
+      frame = window.requestAnimationFrame(step);
     };
 
     var update = function () {
       var go = visible && !document.hidden && !still.matches;
-      if (go && !running) { running = true; window.requestAnimationFrame(step); }
-      if (!go) { running = false; draw(); }
+      if (go && !running) { running = true; frame = window.requestAnimationFrame(step); }
+      if (!go) { running = false; window.cancelAnimationFrame(frame); draw(); }
     };
 
     size();
