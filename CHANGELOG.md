@@ -10,6 +10,8 @@ prepared for review; Netlify deploys on merge to `main`.
   as gifts to tap open, and a thank-you to funders, signed "Stay ready."
 - `images/holiday-card.gif`, built by `tools/build-holiday-gif.mjs`, carries
   the hero into the email. `og-holiday.png` is the link preview.
+- A second card for colleagues at `/holiday/colleagues`, with its own share
+  image and GIF.
 - Not in the nav, footer or sitemap, and marked `noindex` (ADR 0021).
 
 ## 2026-12-04: Google Analytics loads through Tag Manager

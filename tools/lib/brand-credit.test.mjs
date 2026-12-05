@@ -11,7 +11,7 @@ const flat = (s) => s.replace(/\s+/g, ' ');
 const SUPPORT = 'SchoolStack is a nonprofit venture incubated by Building Hope Impact Fund.';
 const FOUNDER = /Founder (&amp;|&) Product Developer|Allison Serafin/;
 const COPYRIGHT = '&copy; 2026 Building Hope Impact Fund. All rights reserved.';
-const PAGES = ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'holiday.html', '404.html', 'enrollment/index.html'];
+const PAGES = ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'holiday.html', 'holiday-colleagues.html', '404.html', 'enrollment/index.html'];
 const LEGAL = new Set(['privacy.html', 'terms.html']);
 
 const footerOf = (f) => {

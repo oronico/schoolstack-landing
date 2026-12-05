@@ -6,14 +6,21 @@ movement and pizzazz).
 
 ## Context
 
-`holiday.html`, served at `/holiday`, is a holiday card the owner emails
-as a link. It shares the nav and footer with the other pages and meets the
-same checks.
+Two holiday cards the owner emails as links (owner, 5 December 2026: "one
+card for schools and one card for colleagues"): `holiday.html` at
+`/holiday` for school leaders, and `holiday-colleagues.html` at
+`/holiday/colleagues` for colleagues, partners and funders. They share
+`js/holiday.js`, the `.holiday-*` styles and the gift artwork, and the nav and footer of the other pages, and meet
+the same checks.
 
 ## Decisions
 
-1. It is reached only from the owner's email: no nav, footer, sitemap or
-   `llms.txt` entry, and it carries `noindex`.
+1. The cards differ only in words. The schools card thanks school leaders
+   and looks ahead to the platform; the colleagues card thanks colleagues
+   who trust parents to choose, and leaves out the founder-facing platform
+   line (CLAUDE.md §2, the partner pyramid). Each has its own share image
+   and email GIF. Both are reached only from the owner's email: no nav,
+   footer, sitemap or `llms.txt` entry, and both carry `noindex`.
 2. Four bands, ink and paper in turn: the hero, "Our year", "Our favorite
    things" and "Thank you" above the ink footer.
 3. The card arrives in an envelope (owner, 5 December 2026): a paper
@@ -29,7 +36,7 @@ same checks.
    drop in and stack into a gift, a bow pops on top, then "Happy holidays"
    pops in word by word. The snow stops when the hero is off screen or
    the tab is hidden.
-4. Two owner-approved breaks from the house style, on this page only:
+4. Two owner-approved breaks from the house style, on these pages only:
    - The two hero words are display type up to 7.5rem, above `--step-4`.
      The `h1` stays at `--step-4`; the size sits on `.holiday-word`.
    - The gift is the mark's artwork, so it carries the mark's blue and
@@ -52,7 +59,8 @@ same checks.
      tap goes `opening`, then `open`.
 8. Email cannot run the page, so `tools/build-holiday-gif.mjs` records the
    hero with Playwright and turns it into `images/holiday-card.gif`
-   (600x400, under 1.5 MB) with ffmpeg. The GIF opens on the finished
+   (600x400, under 2 MB, one per card: `holiday-card.gif` and
+   `holiday-card-colleagues.gif`) with ffmpeg. The GIF opens on the finished
    card, because Outlook on the desktop shows only the first frame, then
    replays the envelope opening and the build, and loops. It leaves out
    "Tap the seal to open", which a GIF cannot honor. The email links the GIF to `/holiday`.

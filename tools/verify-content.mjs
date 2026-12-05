@@ -12,7 +12,7 @@ import { suiteHashFault, suiteScale, scaleDrift, headingFaults } from './lib/typ
 
 const read = (f) => readFileSync(join(ROOT, f), 'utf8');
 const html = read('index.html');
-const OTHER_PAGES = ['about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'holiday.html'];
+const OTHER_PAGES = ['about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'holiday.html', 'holiday-colleagues.html'];
 const others = OTHER_PAGES.map((f) => ({ f, html: read(f) }));
 const TOOL_PAGES = ['enrollment/index.html'];
 const tools = TOOL_PAGES.map((f) => ({ f, html: read(f) }));
