@@ -850,7 +850,9 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
 .holiday-moments a { display: inline-block; font-weight: 700; margin-top: var(--sp-2); }
 
 .holiday-promise { text-align: center; font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: var(--lh-2); letter-spacing: var(--ls-2); margin-top: var(--sp-7); }
-.holiday-gift + #year { border-top: 1px solid var(--line); }
+.section.holiday-why { padding-top: 0; text-align: center; }
+.holiday-why p:first-child { color: var(--ink); font-size: var(--step-1); line-height: var(--lh-1); letter-spacing: var(--ls-1); margin: 0; }
+.holiday-gift + #year, .holiday-why + #year { border-top: 1px solid var(--line); }
 .holiday-band { background: var(--ink); }
 .holiday-band .label { color: var(--accent); }
 .holiday-band h2 { color: var(--paper); }
