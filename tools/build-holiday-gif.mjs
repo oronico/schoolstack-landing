@@ -34,7 +34,7 @@ for (const card of CARDS) {
   await context.close();
 
   const video = join(work, readdirSync(work).find((f) => f.endsWith('.webm')));
-  const filters = 'fps=10,scale=600:-1:flags=lanczos';
+  const filters = 'fps=8,scale=600:-1:flags=lanczos';
   execFileSync('ffmpeg', [
     '-y', '-i', video,
     '-filter_complex',

@@ -21,8 +21,10 @@ the same checks.
    line (CLAUDE.md §2, the partner pyramid). Each has its own share image
    and email GIF. Both are reached only from the owner's email: no nav,
    footer, sitemap or `llms.txt` entry, and both carry `noindex`.
-2. Four bands, ink and paper in turn: the hero, "Our year", "Our favorite
-   things" and "Thank you" above the ink footer.
+2. Five bands: the ink hero, "Our gift to you" (the three free tools, as
+   the home page's tool cards, closing on the 2027 platform line), "Our
+   year", "Our favorite things" on ink, and "Thank you" above the ink
+   footer. The colleagues card asks them to pass the tools on.
 3. The card arrives in an envelope (owner, 5 December 2026): a paper
    envelope with an accent flap, sealed with the mark. A tap on the seal,
    or six seconds, opens it: the flap folds back, the card slides out and
@@ -39,6 +41,9 @@ the same checks.
 4. Two owner-approved breaks from the house style, on these pages only:
    - The two hero words are display type up to 7.5rem, above `--step-4`.
      The `h1` stays at `--step-4`; the size sits on `.holiday-word`.
+   - The white wordmark shows at about three times `--logo-h` under
+     "From all of us at", and the navy wordmark is printed on the envelope
+     (owner: "make SchoolStack bigger").
    - The gift is the mark's artwork, so it carries the mark's blue and
      green in the SVG, as the logo does.
 5. Every line in "Our year" restates something the site already says. The
