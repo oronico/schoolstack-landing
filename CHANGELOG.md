@@ -7,6 +7,9 @@ prepared for review; Netlify deploys on merge to `main`.
 - Owner request: the cards no longer call the free tools or the three
   favorites "gifts". The tools band reads "Yours, free" (schools) and
   "Free for schools" (colleagues); the favorites band reads "Tap to open".
+- Enrollment Audit and the year-end giving guide move up beside the tools,
+  under "Also from this year". "Our year" keeps the three numbers and one
+  line on the design partner schools.
 
 ## 2026-12-05: Holiday card
 - Owner request: a digital holiday card at `/holiday`, emailed out. Snow

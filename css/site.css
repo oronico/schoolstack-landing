@@ -848,6 +848,9 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
 .holiday-moments { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
 .holiday-moments strong, .fav-body strong { display: block; font-family: var(--font-display); font-size: var(--step-1); line-height: var(--lh-1); letter-spacing: var(--ls-1); margin-bottom: var(--sp-2); }
 .holiday-moments a { display: inline-block; font-weight: 700; margin-top: var(--sp-2); }
+.holiday-also { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.holiday-also-label { margin: var(--sp-7) 0 var(--sp-4); }
+#year .holiday-partners { margin-bottom: 0; }
 
 .holiday-promise { text-align: center; font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: var(--lh-2); letter-spacing: var(--ls-2); margin-top: var(--sp-7); }
 .section.holiday-why { padding-top: 0; text-align: center; }
@@ -906,11 +909,8 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
   .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .holiday-lede { animation: rise 700ms ease-out 1600ms both; }
   .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .holiday-cue { animation: rise 600ms ease-out 2000ms both; }
   .holiday-hero:not([data-state="sealed"]):not([data-state="opening"]) .holiday-cue svg { animation: nudge 1.6s ease-in-out 2.6s infinite; }
-  #year[data-state] .holiday-moments > li { transition: opacity 500ms ease-out, transform 500ms cubic-bezier(0.16, 1, 0.3, 1); }
-  #year[data-state] .holiday-moments > li:nth-child(2) { transition-delay: 100ms; }
-  #year[data-state] .holiday-moments > li:nth-child(3) { transition-delay: 200ms; }
-  #year[data-state] .holiday-moments > li:nth-child(4) { transition-delay: 300ms; }
-  #year[data-state="waiting"] .holiday-moments > li { opacity: 0; transform: translateY(var(--sp-5)); }
+  #year[data-state] .holiday-partners { transition: opacity 500ms ease-out, transform 500ms cubic-bezier(0.16, 1, 0.3, 1); }
+  #year[data-state="waiting"] .holiday-partners { opacity: 0; transform: translateY(var(--sp-5)); }
   .holiday-hero[data-state="sealed"] .envelope { animation: rise 700ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
   .holiday-hero[data-state="sealed"] .env-seal { animation: seal-pulse 1.8s ease-in-out 900ms infinite; }
   .holiday-hero[data-state="opening"] .env-seal { animation: fade-out 200ms ease-out forwards; }

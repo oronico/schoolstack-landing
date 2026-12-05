@@ -25,6 +25,10 @@ the same checks.
    the home page's tool cards, closing on the 2027 platform line), "Our
    year", "Our favorite things" on ink, and "Thank you" above the ink
    footer. The colleagues card asks them to pass the tools on.
+   Under the tool cards, "Also from this year" links Enrollment Audit and
+   the year-end giving guide (owner, 5 December 2026). The word "free"
+   stays with the three tools: CLAUDE.md section 7 keeps it off
+   Enrollment Audit.
 3. The card arrives in an envelope (owner, 5 December 2026): a paper
    envelope with an accent flap, sealed with the mark. A tap on the seal,
    or six seconds, opens it: the flap folds back, the card slides out and
@@ -47,8 +51,8 @@ the same checks.
    - The gift is the mark's artwork, so it carries the mark's blue and
      green in the SVG, as the logo does.
 5. Every line in "Our year" restates something the site already says. The
-   numbers count up when the band scrolls into view, and the moment cards
-   rise in. The three favorites are the owner's (5 December
+   numbers count up when the band scrolls into view, and the design
+   partner line rises in. The three favorites are the owner's (5 December
    2026): school visits, founders' back-office asks, and governors opting
    in to the education freedom tax credit, wrapped to tap open. The page
    calls nothing a gift (owner, 5 December 2026): the tools were already
