@@ -36,8 +36,9 @@ same checks.
      green in the SVG, as the logo does.
 5. Every line in "Our year" restates something the site already says. The
    numbers count up when the band scrolls into view, and the moment cards
-   rise in. The favorites are the house's own words, wrapped as three
-   gifts a visitor taps to open.
+   rise in. The three favorites are the owner's (5 December
+   2026): school visits, founders' back-office asks, and governors opting
+   in to the education freedom tax credit, wrapped as gifts to tap open.
 6. With `prefers-reduced-motion: reduce`, nothing moves: the snow is one
    still frame, the numbers stay put, and a gift opens without its
    animation. Without script, the gifts show open and the numbers show in
