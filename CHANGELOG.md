@@ -3,6 +3,11 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-12-06: Access covers the education freedom tax credit only
+- Owner correction: Access is about the education freedom tax credit, not
+  ESAs or vouchers. The Access card on the home page and both holiday
+  cards, and its line in `llms.txt`, now say so.
+
 ## 2026-12-05: Holiday card icons
 - Owner request: Enrollment Audit and the year-end giving guide each
   carry an icon on both cards.
