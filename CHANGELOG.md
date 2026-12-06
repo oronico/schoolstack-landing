@@ -3,6 +3,23 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-12-06: Before-you-open guide
+- Owner request: `/launch`, twelve business moves for a founder before a
+  school opens, each framed by the fix it saves later. Includes a chart of
+  accounts for a school and the bank and SBA loan basics. Linked from the
+  footer on every page. ADR 0022.
+- Owner request: strong SEO and a "Small schools are small businesses"
+  band naming the National Microschooling Center and the VELA Education
+  Fund. Search-led title and description, Article, breadcrumb and FAQ
+  structured data, its own share card, and links in from the readiness
+  checklist and the giving guide.
+- Owner request: the guide uses the owner's business health lines
+  (staffing, facility, net income, days of cash, founder pay, debt
+  service coverage), counts only paying students toward break-even, and
+  move 12 is now "Before you borrow".
+- CLAUDE.md §7 now allows cash versus accrual on `/launch` as a general
+  choice; how SchoolStack handles it stays off the site.
+
 ## 2026-12-06: Tool card lines
 - Owner request: tighter lines for the three tool cards on the home page
   and both holiday cards. Space: "Who lives near our school, and which

@@ -125,7 +125,7 @@ test('consentWiring names what a page is missing to show the cookie banner', () 
 });
 
 test('every page loads the cookie banner', () => {
-  for (const p of ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'holiday.html', 'holiday-colleagues.html', '404.html', 'enrollment/index.html']) {
+  for (const p of ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'launch.html', 'holiday.html', 'holiday-colleagues.html', '404.html', 'enrollment/index.html']) {
     assert.deepEqual(consentWiring(readFileSync(join(ROOT, p), 'utf8')), [], p);
   }
 });
@@ -140,7 +140,7 @@ test('privacyCookieFaults holds the policy to the banner', () => {
 });
 
 test('every page shares the home page nav and footer', () => {
-  for (const p of ['about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'holiday.html', 'holiday-colleagues.html']) {
+  for (const p of ['about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'launch.html', 'holiday.html', 'holiday-colleagues.html']) {
     assert.deepEqual(chromeDrift(page(), readFileSync(join(ROOT, p), 'utf8')), [], p);
   }
 });
@@ -191,7 +191,7 @@ test('retiredAnchorLinks catches a link to a retired id, on the page and from an
 });
 
 test('no page links a retired id, and each retired id still exists on the home page', () => {
-  for (const f of ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'holiday.html', 'holiday-colleagues.html']) {
+  for (const f of ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'launch.html', 'holiday.html', 'holiday-colleagues.html']) {
     assert.deepEqual(retiredAnchorLinks(readFileSync(join(ROOT, f), 'utf8')), [], f);
   }
   const ids = elementIds(page());
@@ -259,4 +259,17 @@ test('indentedPreLines passes a <pre> whose lines start at the left edge, howeve
 
 test('every copy-ready block on giving.html starts each line at the left edge', () => {
   assert.deepEqual(indentedPreLines(readFileSync(join(ROOT, 'giving.html'), 'utf8')), []);
+});
+
+test('each question in the /launch structured data names a section on the page', () => {
+  const html = readFileSync(join(ROOT, 'launch.html'), 'utf8');
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const faq = ld['@graph'].find((d) => d['@type'] === 'FAQPage');
+  const ids = elementIds(html);
+  assert.ok(faq.mainEntity.length >= 12);
+  for (const q of faq.mainEntity) {
+    const id = q['@id'].split('#')[1];
+    assert.ok(q['@id'].startsWith('https://schoolstack.ai/launch#'), q['@id']);
+    assert.ok(ids.has(id), `#${id} is in the JSON-LD but not on the page`);
+  }
 });

@@ -27,7 +27,7 @@ nothing to do while it waited, and no page answered the founder question
    system of record, Advanced is never required, nonprofits review it for
    Form 990 categories, and the accounting partner moves other platforms'
    books (unnamed, through allison@schoolstack.ai). Cash versus accrual
-   stays off it, as everywhere on the site.
+   stays off it; only `/launch` teaches it, as a general choice (ADR 0022).
 5. It reuses the site's share card rather than carrying its own.
 6. Its close says what is true today: design partner schools use
    SchoolStack, and it opens to more schools in 2027.

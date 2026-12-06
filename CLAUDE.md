@@ -221,8 +221,10 @@ skill. The form itself: see the `early-list-form` skill.
   Advanced as required. The owner's guidance for nonprofits: review Advanced
   for the categorization Form 990 preparation needs. The FAQ says so.
 - **The QBO integration rolls out with the design partner pilot** and opens
-  to all schools with the platform in 2027. **Cash versus accrual is
-  internal**: never put it on the site.
+  to all schools with the platform in 2027. **How SchoolStack handles
+  cash versus accrual is internal**: never put it on the site. The one
+  exception is move 8 of `/launch`, which teaches the general choice to
+  founders and says nothing of the product (owner, 6 December 2026).
 - **Design partner schools use the platform today, it rolls out in phases,
   and it opens to all schools in 2027.** Say "all schools", not "more
   schools", and keep "closed" off the page. The only count is "Shaped by
