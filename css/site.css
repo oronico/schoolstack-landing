@@ -851,6 +851,7 @@ footer { background: var(--ink); color: var(--paper); padding: var(--sp-6) 0; }
 .holiday-moments strong { display: block; font-family: var(--font-display); font-size: var(--step-1); line-height: var(--lh-1); letter-spacing: var(--ls-1); margin-bottom: var(--sp-2); }
 .holiday-moments a { display: inline-block; font-weight: 700; margin-top: var(--sp-2); }
 .holiday-also { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.holiday-also svg { display: block; margin-bottom: var(--sp-3); }
 .holiday-also-label { margin: var(--sp-7) 0 var(--sp-4); }
 #year .holiday-partners { margin-bottom: 0; }
 

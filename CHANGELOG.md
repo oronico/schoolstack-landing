@@ -3,6 +3,10 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-12-05: Holiday card icons
+- Owner request: Enrollment Audit and the year-end giving guide each
+  carry an icon on both cards.
+
 ## 2026-12-05: Holiday card wording
 - Owner request: the cards no longer call the free tools "gifts". The
   tools band reads "Yours, free" (schools) and
