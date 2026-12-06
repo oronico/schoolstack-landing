@@ -125,7 +125,7 @@ test('consentWiring names what a page is missing to show the cookie banner', () 
 });
 
 test('every page loads the cookie banner', () => {
-  for (const p of ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'holiday.html', 'holiday-colleagues.html', '404.html', 'enrollment/index.html']) {
+  for (const p of ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'launch.html', 'holiday.html', 'holiday-colleagues.html', '404.html', 'enrollment/index.html']) {
     assert.deepEqual(consentWiring(readFileSync(join(ROOT, p), 'utf8')), [], p);
   }
 });
@@ -140,7 +140,7 @@ test('privacyCookieFaults holds the policy to the banner', () => {
 });
 
 test('every page shares the home page nav and footer', () => {
-  for (const p of ['about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'holiday.html', 'holiday-colleagues.html']) {
+  for (const p of ['about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'launch.html', 'holiday.html', 'holiday-colleagues.html']) {
     assert.deepEqual(chromeDrift(page(), readFileSync(join(ROOT, p), 'utf8')), [], p);
   }
 });
@@ -191,7 +191,7 @@ test('retiredAnchorLinks catches a link to a retired id, on the page and from an
 });
 
 test('no page links a retired id, and each retired id still exists on the home page', () => {
-  for (const f of ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'holiday.html', 'holiday-colleagues.html']) {
+  for (const f of ['index.html', 'about.html', 'privacy.html', 'terms.html', 'giving.html', 'ready.html', 'launch.html', 'holiday.html', 'holiday-colleagues.html']) {
     assert.deepEqual(retiredAnchorLinks(readFileSync(join(ROOT, f), 'utf8')), [], f);
   }
   const ids = elementIds(page());
