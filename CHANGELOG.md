@@ -3,6 +3,15 @@
 Changes to schoolstack.ai, newest first. Dates are when the change was
 prepared for review; Netlify deploys on merge to `main`.
 
+## 2026-12-06: Tool card lines
+- Owner request: tighter lines for the three tool cards on the home page
+  and both holiday cards. Space: "Who lives near our school, and which
+  community partners should we meet?" Budget: "How do we build a
+  five-year financial model?" Access: "How can our school use the
+  education freedom tax credit?"
+- Owner correction: Access is about the education freedom tax credit, not
+  ESAs or vouchers. Its line in `llms.txt` now says so.
+
 ## 2026-12-05: Holiday card icons
 - Owner request: Enrollment Audit and the year-end giving guide each
   carry an icon on both cards.

@@ -190,5 +190,5 @@ test('each claim the November 2026 walk retired is a fault if it comes back', ()
   const wrap = (p) => `<html><body><p>${p}</p><p>Estimates are for planning only and are not loan eligibility.</p></body></html>`;
   assert.ok(voiceFaults(wrap(lines[0])).faults.some((f) => /retired/.test(f)));
   assert.equal(retiredClaimFaults('community organizations, and a web search for the local zoning office').length, 0);
-  assert.equal(retiredClaimFaults('Who lives near my school, and how much space do we need?').length, 0);
+  assert.equal(retiredClaimFaults('Who lives near our school, and which community partners should we meet?').length, 0);
 });
