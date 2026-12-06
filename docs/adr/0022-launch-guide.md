@@ -91,3 +91,31 @@ National Microschooling Center and the VELA Education Fund.
    `tools/og-launch.html` in the giving card's design (ADR 0015).
 6. The readiness checklist (item 3) and the giving guide (step 1) link to
    the matching moves, with anchor text that names the topic.
+
+## Update, 6 December 2026: the owner's lines
+
+The owner set lines for a healthy school business on 6 December 2026 and
+asked that the guide use only the lines she set, not those still
+proposed.
+
+1. Move 10 carries a table of her lines: staffing typically 60% of
+   revenue; facility (rent, utilities, shared upkeep charges and property
+   taxes) 15% the target and 20% the ceiling; net income 10% or more;
+   days of cash on hand 30 the floor, 45 the target, 60 very good; and a
+   living wage for the founder from day one, shown as a goal she may
+   adopt, not a line she is held to.
+2. Move 10 puts the founder in the people line of the budget, which
+   follows from paying her as staff.
+3. Move 9 counts only students who pay in full toward break-even (owner).
+4. Move 12 is "Before you borrow", the owner's name for the check. It
+   shows debt service coverage (1.10x minimum, 1.15x workable, 1.20x
+   ideal) and 30 days of cash after the loan closes (owner), with the
+   planning-only line beside them. The page never says a school is ready
+   for a loan; each lender sets its own terms.
+5. Each line is shown as a number and a line, never a grade (owner: "a
+   measure below its line is something to work on").
+6. Lines the owner has not yet accepted stay off the page: counting
+   part-pay students, the stress test, what a loan should buy, and the
+   names of the stages.
+7. The FAQ graph gains two questions, `#lines` and `#coverage`, each
+   pointing at its table.

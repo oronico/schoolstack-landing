@@ -196,7 +196,7 @@
             "name": "How should a school set tuition?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Know your cost per student, check what families pay nearby and what ESAs, vouchers or scholarships cover, set the price at or above your cost per student, budget discounts and aid as their own line, plan a yearly increase, and check your break-even enrollment."
+              "text": "Know your cost per student, check what families pay nearby and what ESAs, vouchers or scholarships cover, set the price at or above your cost per student, budget discounts and aid as their own line, plan a yearly increase, and check your break-even enrollment. Count only students who pay in full toward break-even."
             }
           },
           {
@@ -205,7 +205,16 @@
             "name": "How do you build a school budget?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Start with the enrollment you are confident of, add income by source, then people, space, everything else and a reserve. Spread it across twelve months in the months money arrives, and compare budget to actual every month."
+              "text": "Start with the enrollment you are confident of, add income by source, then people, yourself among them, space, everything else and a reserve. Spread it across twelve months in the months money arrives, and compare budget to actual every month. SchoolStack’s lines: staffing typically 60% of revenue, facility 15% the target and 20% the ceiling, net income 10% or more, and 30 days of cash on hand the floor, 45 the target, 60 very good."
+            }
+          },
+          {
+            "@type": "Question",
+            "@id": "https://schoolstack.ai/launch#lines",
+            "name": "How much cash should a school keep on hand?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SchoolStack’s line for days of cash on hand is 30 the floor, 45 the target and 60 very good. Days of cash is the cash in the bank divided by what the school spends in an average day."
             }
           },
           {
@@ -215,6 +224,15 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Leases and loans run for years, so the people offering them ask what the next five look like. The model also shows when you break even, when you need the next teacher or room, and how much debt the school can carry."
+            }
+          },
+          {
+            "@type": "Question",
+            "@id": "https://schoolstack.ai/launch#coverage",
+            "name": "How do lenders decide whether a school can make a loan payment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They measure debt service coverage: the cash the school earns in a year before loan payments, divided by the year’s loan payments, new loan included. SchoolStack’s line is 1.10x minimum, 1.15x workable and 1.20x ideal, with at least 30 days of cash after the loan closes. Each lender sets its own terms."
             }
           },
           {
@@ -511,7 +529,7 @@
         <li><strong>Set the price</strong> at or above your cost per student. Where the market sits lower, close the gap with gifts or grants on purpose, not by accident.</li>
         <li><strong>Budget discounts and aid</strong> as their own line (account 4900): sibling discounts, staff children, financial aid.</li>
         <li><strong>Plan a yearly increase</strong> and say so in your enrollment contract, so a raise is expected, not a surprise.</li>
-        <li><strong>Check your break-even:</strong> the students it takes to cover a year at that price.</li>
+        <li><strong>Check your break-even:</strong> the paying students it takes to cover a year at that price. Count only students who pay in full. Free seats, most often for your own and your staff&rsquo;s children, do not count.</li>
       </ol>
       <p>SchoolStack Budget works out cost per student and break-even from the budget you build in it, free for your school. <a href="/go/budget" target="_blank" rel="noopener noreferrer">Open Budget</a></p>
       <p class="step-next"><a href="#budget">Next: Build your budget</a></p>
@@ -528,11 +546,25 @@
       <ol class="guide-list">
         <li><strong>Start with enrollment.</strong> Use the number you are confident of, not the one you hope for.</li>
         <li><strong>Add income by source,</strong> matching your income accounts: tuition, each funding program, gifts, grants.</li>
-        <li><strong>Add people first,</strong> with payroll taxes and benefits. For most schools it is the biggest cost.</li>
+        <li><strong>Add people first,</strong> with payroll taxes and benefits, and you among them. For most schools it is the biggest cost.</li>
         <li><strong>Add space,</strong> then everything else, then a reserve.</li>
         <li><strong>Spread it across twelve months.</strong> Put each payment in the month it arrives. Funding programs pay on their own schedule, and tuition paid over ten months still has to cover payroll in July and August.</li>
         <li><strong>Compare budget to actual every month,</strong> right after you reconcile.</li>
       </ol>
+      <h3 id="lines">The lines to measure your budget against</h3>
+      <table class="guide-table guide-compare">
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">SchoolStack&rsquo;s line</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Staffing</th><td>Typically 60% of revenue</td></tr>
+          <tr><th scope="row">Facility: rent, utilities, shared upkeep charges and property taxes</th><td>15% of revenue the target, less is better; 20% the ceiling</td></tr>
+          <tr><th scope="row">Net income</th><td>Tuition or public per-pupil funds cover all operating costs, with 10% or more left over</td></tr>
+          <tr><th scope="row">Days of cash on hand</th><td>30 the floor, 45 the target, 60 very good</td></tr>
+          <tr><th scope="row">Your own pay</th><td>A living wage from day one, as for every full-time member of staff. A goal you may choose to adopt</td></tr>
+        </tbody>
+      </table>
+      <p class="guide-note">Days of cash on hand: the cash in the bank divided by what the school spends in an average day. A number below its line is something to work on, not a grade.</p>
       <p class="step-next"><a href="#five-year">Next: Build a five-year model</a></p>
     </details>
   </section>
@@ -553,7 +585,7 @@
         <li>Any loan payments, and a growing reserve.</li>
       </ul>
       <p>Start from your one-year budget and roll it forward. SchoolStack Budget builds a five-year model for a small school, free. <a href="/go/budget" target="_blank" rel="noopener noreferrer">Open Budget</a></p>
-      <p class="step-next"><a href="#borrow">Next: Get ready to borrow</a></p>
+      <p class="step-next"><a href="#borrow">Next: Before you borrow</a></p>
     </details>
   </section>
 
@@ -561,18 +593,30 @@
     <details class="step-fold">
       <summary>
         <span class="step-num"><span class="sr-only">Step </span>12</span>
-        <span class="step-head"><h2 id="borrow-heading">Get ready to borrow before you need to</h2><span class="step-meta">Saves you: a loan application that stalls on missing records.</span></span>
+        <span class="step-head"><h2 id="borrow-heading">Before you borrow</h2><span class="step-meta">Saves you: a loan application that stalls on missing records.</span></span>
       </summary>
       <h3>How to get a business loan: what a lender looks at</h3>
       <ul class="guide-list">
         <li>Financial statements and tax returns, often for two or three years.</li>
         <li>Reconciled books, a current budget and a five-year model.</li>
         <li>Enrollment, and how many families return each year.</li>
-        <li>Cash left after paying the loan, with room to spare.</li>
+        <li>Whether the school earns enough to make the payment (below).</li>
         <li>Your personal credit and, often, your personal guarantee.</li>
         <li>Collateral, and the lease or the building.</li>
       </ul>
       <p>Moves 1 to 11 build most of this list as you go.</p>
+      <h3 id="coverage">Can the school make the payment?</h3>
+      <p>Lenders measure it as debt service coverage: the cash the school earns in a year before loan payments, divided by the year&rsquo;s loan payments, new loan included.</p>
+      <table class="guide-table guide-compare">
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">SchoolStack&rsquo;s line</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Debt service coverage</th><td>1.10x minimum, 1.15x workable, 1.20x ideal</td></tr>
+          <tr><th scope="row">Days of cash after the loan closes</th><td>30 the floor</td></tr>
+        </tbody>
+      </table>
+      <p class="guide-note">Estimates are for planning only and are not loan eligibility. Each lender sets its own terms.</p>
       <h3 id="bank-or-sba">Bank loan or SBA loan</h3>
       <p>An SBA 7(a) loan is still a bank loan. The bank lends the money; the Small Business Administration guarantees part of it, so the bank can say yes to a borrower it would otherwise turn down, often on longer terms.</p>
       <table class="guide-table guide-compare">

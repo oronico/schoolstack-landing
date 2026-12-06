@@ -13,6 +13,10 @@ prepared for review; Netlify deploys on merge to `main`.
   Fund. Search-led title and description, Article, breadcrumb and FAQ
   structured data, its own share card, and links in from the readiness
   checklist and the giving guide.
+- Owner request: the guide uses the owner's business health lines
+  (staffing, facility, net income, days of cash, founder pay, debt
+  service coverage), counts only paying students toward break-even, and
+  move 12 is now "Before you borrow".
 - CLAUDE.md §7 now allows cash versus accrual on `/launch` as a general
   choice; how SchoolStack handles it stays off the site.
 
