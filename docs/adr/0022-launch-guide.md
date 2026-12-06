@@ -63,3 +63,31 @@ later, and they do not know what they do not know.
     start new pages, the short moves never split, and a move's title
     never sits alone at the foot of a page. Only the chart of accounts
     and move 12 run across a page break.
+
+## Update, 6 December 2026: search and the why band
+
+The owner asked for strong SEO and for the page to say why SchoolStack
+does this: small schools are small businesses, and SchoolStack's focus
+is business skills for K-12 founders, beside communities such as the
+National Microschooling Center and the VELA Education Fund.
+
+1. A "Small schools are small businesses" band sits between the hero and
+   the moves. It names the two organizations with links to their sites,
+   as communities, not partners. The links could not be opened from the
+   build sandbox; a person checks them before merge (CLAUDE.md §6).
+2. The title, description and share text lead with "how to start a
+   school", the words founders search for. The H1 keeps the founder
+   voice; the label above it carries the search phrase.
+3. The JSON-LD is one graph: Article, BreadcrumbList and FAQPage. Each
+   question is one a founder searches, its answer is the page's own
+   wording, and its `@id` is the anchor of the section that answers it.
+   A unit test fails if a question points at an id the page lacks. Google
+   shows FAQ rich results only for a few kinds of site, so the graph is
+   for search and answer engines reading the page, not for a rich result.
+4. Moves 2, 3, 4, 9 and 10 open with the question they answer, and move
+   12's subheads are the questions, so a search snippet can quote the
+   answer that follows.
+5. The page has its own share card, `og-launch.png`, from
+   `tools/og-launch.html` in the giving card's design (ADR 0015).
+6. The readiness checklist (item 3) and the giving guide (step 1) link to
+   the matching moves, with anchor text that names the topic.

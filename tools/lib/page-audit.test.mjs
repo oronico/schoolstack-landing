@@ -260,3 +260,16 @@ test('indentedPreLines passes a <pre> whose lines start at the left edge, howeve
 test('every copy-ready block on giving.html starts each line at the left edge', () => {
   assert.deepEqual(indentedPreLines(readFileSync(join(ROOT, 'giving.html'), 'utf8')), []);
 });
+
+test('each question in the /launch structured data names a section on the page', () => {
+  const html = readFileSync(join(ROOT, 'launch.html'), 'utf8');
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const faq = ld['@graph'].find((d) => d['@type'] === 'FAQPage');
+  const ids = elementIds(html);
+  assert.ok(faq.mainEntity.length >= 12);
+  for (const q of faq.mainEntity) {
+    const id = q['@id'].split('#')[1];
+    assert.ok(q['@id'].startsWith('https://schoolstack.ai/launch#'), q['@id']);
+    assert.ok(ids.has(id), `#${id} is in the JSON-LD but not on the page`);
+  }
+});
